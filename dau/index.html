@@ -8,7 +8,9 @@
 <!-- El ilanındaki QR'ın açtığı sayfa (TR ilan: /dau/, EN ilan: /dau/#en). Arama sonuçlarına girmesi gerekmez.
      Kod 1 Aralık 2026'da sona eriyor (App Store / Play bitiş tarihi). Sonrasında sayfayı
      KALDIRMA: masalarda kalan ilanlar okunmaya devam eder; "teklif sona erdi" metnine çevir.
-     Kod ya da tarih değişirse: iki dildeki metinler + dört mağaza bağlantısı birlikte güncellenmeli. -->
+     Kod ya da tarih değişirse: iki dildeki metinler + dört mağaza bağlantısı birlikte güncellenmeli.
+     ⚠️ İKİ KOD VAR: App Store STUXIODAU (I harfi, ilanda basılı), Google Play STUX10DAU (1 ve 0 RAKAM; Play Console'dan okundu 3 Kas).
+     Play I ile 1'i aynı sayıyor ve STUXIODAU'yu vermedi; Android'de data-android-code devreye girer. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#08090C">
 
@@ -93,6 +95,10 @@
 }
 .code-text { font: 700 clamp(1.35rem, 1rem + 2.4vw, 1.75rem)/1 var(--mono); letter-spacing: 0.14em; color: var(--focus); user-select: all; }
 .copy { flex: none; }
+/* Play kodu App Store kodundan farklı (1 ve 0 rakamları; Play I/1 ve O/0'ı aynı sayıp STUXIODAU'yu vermedi). iPhone'da gizli. */
+.code-alt { margin-top: 0.7rem; font-size: var(--fs-meta); line-height: 1.45; color: var(--text-2); text-align: center; }
+.code-alt b { font-family: var(--mono); color: var(--focus); letter-spacing: 0.06em; }
+.is-ios .code-alt { display: none; }
 .copy.is-done { border-color: rgba(61, 190, 130, 0.55); color: var(--ok); }
 .offer-facts { margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; }
 .offer-fact { font: 500 0.7rem/1 var(--mono); letter-spacing: 0.05em; color: var(--text-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 0.42rem 0.65rem; }
@@ -193,9 +199,10 @@
   <section class="code-card rise" style="--d:1">
     <p class="code-label">Kodun</p>
     <div class="code-box">
-      <span class="code-text" data-offer-code>STUXIODAU</span>
+      <span class="code-text" data-offer-code data-android-code="STUX10DAU">STUXIODAU</span>
       <button class="btn btn-ghost btn-sm copy" type="button" data-copy data-label="Kopyala" data-done="Kopyalandı ✓">Kopyala</button>
     </div>
+    <p class="code-alt" data-code-alt>Google Play kodu: <b>STUX10DAU</b> — X'ten sonra <b>1 ve 0 (sıfır) rakamları</b>. İlandaki kod yalnız App Store'da geçerli.</p>
     <div class="offer-facts">
       <span class="offer-fact">İlk 1000 kişi</span>
       <span class="offer-fact">Son kullanım: 1 Aralık 2026</span>
@@ -204,7 +211,7 @@
     <div class="offer-stores">
       <a class="btn btn-ghost" data-store="ios" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6806873464&amp;code=STUXIODAU" target="_blank" rel="noopener">
         <span><small>iPhone</small>App Store'da kodu kullan</span><span class="arr">→</span></a>
-      <a class="btn btn-ghost" data-store="android" href="https://play.google.com/redeem?code=STUXIODAU" target="_blank" rel="noopener">
+      <a class="btn btn-ghost" data-store="android" href="https://play.google.com/redeem?code=STUX10DAU" target="_blank" rel="noopener">
         <span><small>Android</small>Google Play'de kodu kullan</span><span class="arr">→</span></a>
     </div>
     <p class="secure">
@@ -297,9 +304,10 @@
   <section class="code-card rise" style="--d:1">
     <p class="code-label">Your code</p>
     <div class="code-box">
-      <span class="code-text" data-offer-code>STUXIODAU</span>
+      <span class="code-text" data-offer-code data-android-code="STUX10DAU">STUXIODAU</span>
       <button class="btn btn-ghost btn-sm copy" type="button" data-copy data-label="Copy" data-done="Copied ✓">Copy</button>
     </div>
+    <p class="code-alt" data-code-alt>Google Play code: <b>STUX10DAU</b> — the <b>digits 1 and 0 (zero)</b> after X. The code on the flyer works on the App Store only.</p>
     <div class="offer-facts">
       <span class="offer-fact">First 1,000 people</span>
       <span class="offer-fact">Redeem by 1 December 2026</span>
@@ -308,7 +316,7 @@
     <div class="offer-stores">
       <a class="btn btn-ghost" data-store="ios" href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6806873464&amp;code=STUXIODAU" target="_blank" rel="noopener">
         <span><small>iPhone</small>Redeem on the App Store</span><span class="arr">→</span></a>
-      <a class="btn btn-ghost" data-store="android" href="https://play.google.com/redeem?code=STUXIODAU" target="_blank" rel="noopener">
+      <a class="btn btn-ghost" data-store="android" href="https://play.google.com/redeem?code=STUX10DAU" target="_blank" rel="noopener">
         <span><small>Android</small>Redeem on Google Play</span><span class="arr">→</span></a>
     </div>
     <p class="secure">
@@ -448,6 +456,13 @@
     var ua = navigator.userAgent || "";
     var mine = (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? "ios"
              : /Android/i.test(ua) ? "android" : "";
+    if (mine) document.documentElement.classList.add("is-" + mine);
+    // Android'de kod alanı (ve Kopyala) Play kodunu gösterir: iki mağazanın kodu farklı.
+    if (mine === "android") {
+        document.querySelectorAll("[data-android-code]").forEach(function (el) {
+            el.textContent = el.getAttribute("data-android-code");
+        });
+    }
     if (mine) {
         document.querySelectorAll('[data-store="' + mine + '"]').forEach(function (btn) {
             btn.classList.add("is-mine", "btn-primary");
