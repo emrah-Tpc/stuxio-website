@@ -48,7 +48,7 @@
 <!-- ══════════════════ TÜRKÇE ══════════════════ -->
 <div data-lang="tr" class="is-active">
   <h1>Gizlilik Politikası</h1>
-  <p class="updated">Son güncelleme: 27 Ekim 2026</p>
+  <p class="updated">Son güncelleme: 4 Kasım 2026</p>
 
   <p>Bu politika, <strong>Stuxio</strong> mobil ve masaüstü uygulaması ile
   <strong>stuxio.net</strong> web sitesinde kişisel verilerin nasıl işlendiğini açıklar.
@@ -56,9 +56,10 @@
 
   <div class="callout">
     <p><strong>Kısaca:</strong> Yalnızca uygulamanın çalışması için gereken verileri
-    işliyoruz. Reklam ağı, davranışsal izleme veya pazarlama analitiği kullanmıyoruz.
-    Uygulamanın çökmelerini tespit edebilmek için yalnızca bir hata takip hizmeti
-    (Sentry) kullanıyoruz. Verilerinizi satmıyoruz. Hesabınızı uygulama içinden
+    işliyoruz. Çökmeleri tespit etmek için bir hata takip hizmeti (Sentry), Android
+    uygulamasında ise reklamlarımızın etkisini ölçmek için Google Analytics for Firebase
+    kullanıyoruz. Uygulama içinde reklam göstermiyoruz ve verilerinizi satmıyoruz. Ders,
+    görev ve not içerikleriniz bu hizmetlere gönderilmez. Hesabınızı uygulama içinden
     kalıcı olarak silebilirsiniz.</p>
   </div>
 
@@ -178,11 +179,36 @@
   <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry'nin Gizlilik
   Politikası</a>nı inceleyebilirsiniz.</p>
 
+  <h3>Kullanım ölçümü ve reklam performansı (yalnız Android)</h3>
+  <p>Android uygulamasının 1.5.9 ve sonraki sürümlerinde Google LLC'nin
+  <strong>Google Analytics for Firebase</strong> hizmetini kullanıyoruz. Amacımız, uygulamanın
+  genel olarak nasıl kullanıldığını görmek ve Google Ads'teki reklamlarımızın uygulamayı
+  indirip gerçekten kullanmaya başlayan kişilere ulaşıp ulaşmadığını ölçmektir.</p>
+  <p>Toplanan veriler: uygulama kurulumuna özel rastgele bir kimlik, Android Reklam Kimliği,
+  cihaz modeli, işletim sistemi ve uygulama sürümü, dil, yaklaşık ülke/bölge ve uygulama içi
+  kullanım olayları. Bu olaylar şunlardır: uygulamanın ilk açılışı, oturum başlangıcı, ekran
+  görüntülemeleri, mağaza üzerinden yapılan satın almalar, hesap açılışı (yalnız yöntemi:
+  e-posta, Google veya Apple) ve yeni bir hesabın ilk 10 dakikalık çalışmasını tamamlaması
+  (yalnız toplam dakika).</p>
+  <p>Adınız, e-posta adresiniz ve hesap kimliğiniz bu hizmete <strong>gönderilmez</strong>;
+  ders ve alan adlarınız, görevleriniz, notlarınız ve çalışma içeriğiniz de aktarılmaz. Google
+  Analytics IP adresini yaklaşık konumu belirlemek için kullanır, ancak kaydetmez.</p>
+  <p>Bu ölçüm verileri, reklamlarımızın performansını ölçmek ve kampanyalarımızı iyileştirmek
+  (benzer kişilere ulaşmak dahil) amacıyla bağlı Google Ads hesabımızla paylaşılır. Google bu
+  verileri kendi politikalarına göre işler; ayrıntı için
+  <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google'ın,
+  hizmetlerini kullanan uygulamalardan gelen verileri nasıl kullandığı</a> ve
+  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik
+  Politikası</a>.</p>
+  <p>Android Reklam Kimliğinizi cihaz ayarlarından (Ayarlar → Gizlilik → Reklamlar) sıfırlayabilir
+  veya silebilirsiniz; silindiğinde reklam ölçümünde bu kimlik kullanılamaz. iOS ve Windows
+  uygulamalarında bu hizmet kullanılmaz.</p>
+
   <h3>İşlemediğimiz veriler</h3>
   <ul>
     <li>Konum bilgisi, rehber, fotoğraf, mikrofon veya kamera verisi</li>
-    <li>Reklam kimliği (IDFA / Android Reklam Kimliği)</li>
-    <li>Davranışsal izleme, profilleme veya pazarlama analitiği verisi</li>
+    <li>iOS Reklam Kimliği (IDFA). Android Reklam Kimliği yalnız yukarıda açıklanan reklam ölçümü için kullanılır.</li>
+    <li>Uygulama içinde reklam gösterimi; verilerinizin reklam ağlarına veya veri simsarlarına satılması</li>
     <li>Ödeme kartı bilgisi — satın alma yapılırsa işlem tamamen Apple veya Google mağazası üzerinden yürür; kart bilgileriniz bize ulaşmaz</li>
   </ul>
 
@@ -199,6 +225,7 @@
   <ul>
     <li><strong>Sözleşmenin ifası:</strong> hesap verileri ve çalışma içeriğiniz — bunlar olmadan hizmet sunulamaz.</li>
     <li><strong>Meşru menfaat:</strong> güvenlik kayıtları — hesabınızı ve altyapıyı kötüye kullanıma karşı korumak.</li>
+    <li><strong>Meşru menfaat:</strong> kullanım ölçümü ve reklam performansı (yalnız Android) — ürünü geliştirmek ve tanıtımının etkisini ölçmek.</li>
     <li><strong>Hukuki yükümlülük:</strong> mevzuatın saklamayı zorunlu kıldığı hâller.</li>
   </ul>
 
@@ -220,11 +247,14 @@
     gün, platform ve hesap kimliğinden oluşur; bağlı olduğu hesap kimliksizleştirildiği için
     sizi tanımlar nitelikte kalmaz ve yalnızca istatistik amacıyla kullanılır.</li>
     <li><strong>Doğrulama kodları:</strong> kısa ömürlüdür ve süresi dolduğunda geçersizleşir.</li>
+    <li><strong>Google Analytics ölçüm verileri (yalnız Android):</strong> olay düzeyindeki
+    veriler 2 ay sonra otomatik olarak silinir; toplu raporlar kimlik içermeyen istatistik olarak
+    kalır. Bu veriler Google'ın sunucularında, Avrupa Birliği dışında (ör. ABD) işlenebilir.</li>
   </ul>
 
   <h2>6. Paylaşım</h2>
-  <p>Verilerinizi satmıyoruz ve pazarlama amacıyla üçüncü taraflara vermiyoruz. Hizmeti
-  ayakta tutmak için yalnızca aşağıdaki sağlayıcılardan yararlanıyoruz:</p>
+  <p>Verilerinizi satmıyoruz. Hizmeti ayakta tutmak ve reklamlarımızın etkisini ölçmek için
+  yalnızca aşağıdaki sağlayıcılardan yararlanıyoruz:</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Sağlayıcı</th><th>Amaç</th><th>Aktarılan veri</th></tr></thead>
@@ -235,6 +265,7 @@
       <tr><td>Apple Push Notification service (iOS) ve Google Firebase Cloud Messaging (Android)</td><td>Bildirimlerin cihazınıza iletilmesi</td><td>Bildirim jetonu ve bildirim metni. Metin haftalık toplam süre ya da seri gün sayısı gibi özet bilgiler içerebilir; e-posta adresiniz, ders ve alan adlarınız, görevleriniz ve notlarınız aktarılmaz.</td></tr>
       <tr><td>Google</td><td>Yalnızca Google ile giriş kullanılırsa kimlik doğrulama</td><td>Google hesap kimliği, e-posta</td></tr>
       <tr><td>Sentry (hata takibi, AB/Frankfurt)</td><td>Çökmelerin tespiti ve uygulama kararlılığı</td><td>Çökme günlükleri ve tanılama verisi (kimliğinizle ilişkilendirilmez)</td></tr>
+      <tr><td>Google Analytics for Firebase ve Google Ads (yalnız Android)</td><td>Kullanım ölçümü ve reklam performansının ölçülmesi</td><td>Kuruluma özel rastgele kimlik, Android Reklam Kimliği, cihaz ve uygulama bilgisi, yukarıda listelenen kullanım olayları. Adınız, e-postanız ve çalışma içeriğiniz aktarılmaz.</td></tr>
       <tr><td>Cloudflare</td><td>stuxio.net web sitesinin sunulması</td><td>Site ziyaretine ait teknik veriler</td></tr>
       <tr><td>Apple / Google mağazaları</td><td>Uygulama dağıtımı ve satın alma</td><td>Mağazanın kendi politikası geçerlidir</td></tr>
     </tbody>
@@ -303,17 +334,18 @@
 <!-- ══════════════════ ENGLISH ══════════════════ -->
 <div data-lang="en">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 27 October 2026</p>
+  <p class="updated">Last updated: 4 November 2026</p>
 
   <p>This policy explains how personal data is handled in the <strong>Stuxio</strong> mobile
   and desktop application and on the <strong>stuxio.net</strong> website. By using the app
   you agree to this policy.</p>
 
   <div class="callout">
-    <p><strong>In short:</strong> we process only the data the app needs to work. There are
-    no ad networks, no behavioural tracking and no marketing analytics. We use a single
-    crash-reporting service (Sentry) so we can detect and fix crashes. We do not sell your
-    data. You can permanently delete your account from inside the app.</p>
+    <p><strong>In short:</strong> we process only the data the app needs to work. We use a
+    crash-reporting service (Sentry) to detect crashes and, in the Android app, Google
+    Analytics for Firebase to measure how well our ads work. We do not show ads in the app and
+    we do not sell your data. Your subjects, tasks and notes are never sent to these services.
+    You can permanently delete your account from inside the app.</p>
   </div>
 
   <h2>1. Controller</h2>
@@ -362,11 +394,36 @@
   <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry's Privacy
   Policy</a>.</p>
 
+  <h3>Usage measurement and ad performance (Android only)</h3>
+  <p>From version 1.5.9 of the Android app we use <strong>Google Analytics for Firebase</strong>
+  (Google LLC). We use it to understand, in aggregate, how the app is used and to measure
+  whether our Google Ads campaigns reach people who install the app and actually start using
+  it.</p>
+  <p>Data collected: a random identifier specific to the app installation, the Android
+  Advertising ID, device model, operating system and app version, language, approximate
+  country/region and in-app usage events. These events are: first app open, session start,
+  screen views, purchases made through the store, account creation (only the method: email,
+  Google or Apple) and a new account completing its first 10 minutes of study (only the total
+  minutes).</p>
+  <p>Your name, email address and account identifier are <strong>not sent</strong> to this
+  service, and neither are your subject and workspace names, tasks, notes or study content.
+  Google Analytics uses the IP address to estimate location but does not store it.</p>
+  <p>This measurement data is shared with our linked Google Ads account to measure ad
+  performance and improve our campaigns (including reaching similar people). Google processes
+  it under its own policies; see
+  <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how
+  Google uses information from apps that use its services</a> and the
+  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy
+  Policy</a>.</p>
+  <p>You can reset or delete your Android Advertising ID in your device settings (Settings →
+  Privacy → Ads); once deleted it cannot be used for ad measurement. This service is not used
+  in the iOS and Windows apps.</p>
+
   <h3>What we do not process</h3>
   <ul>
     <li>Location, contacts, photos, microphone or camera data</li>
-    <li>Advertising identifiers (IDFA / Android Advertising ID)</li>
-    <li>Behavioural tracking, profiling or marketing analytics data</li>
+    <li>The iOS Advertising Identifier (IDFA). The Android Advertising ID is used only for the ad measurement described above.</li>
+    <li>Showing ads inside the app; selling your data to ad networks or data brokers</li>
     <li>Payment card details — any purchase is handled entirely by the Apple or Google store; card details never reach us</li>
   </ul>
 
@@ -384,6 +441,7 @@
   <ul>
     <li><strong>Performance of a contract:</strong> account data and your content — the service cannot be provided without them.</li>
     <li><strong>Legitimate interests:</strong> security records — protecting your account and our infrastructure from abuse.</li>
+    <li><strong>Legitimate interests:</strong> usage measurement and ad performance (Android only) — improving the product and measuring the effect of our promotion.</li>
     <li><strong>Legal obligation:</strong> where retention is required by law.</li>
   </ul>
 
@@ -404,11 +462,15 @@
     record contains only the day, the platform and an account identifier; since the account row
     itself is anonymised the record no longer identifies you and is used for statistics only.</li>
     <li><strong>Verification codes:</strong> short-lived and invalid after expiry.</li>
+    <li><strong>Google Analytics measurement data (Android only):</strong> event-level data is
+    deleted automatically after 2 months; aggregated reports remain as statistics without
+    identifiers. This data may be processed on Google's servers outside the European Union
+    (e.g. in the United States).</li>
   </ul>
 
   <h2>6. Sharing</h2>
-  <p>We do not sell your data and do not share it with third parties for marketing. We rely
-  on the following providers to run the service:</p>
+  <p>We do not sell your data. We rely on the following providers to run the service and to
+  measure the effect of our ads:</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th>Provider</th><th>Purpose</th><th>Data shared</th></tr></thead>
@@ -419,6 +481,7 @@
       <tr><td>Apple Push Notification service (iOS) and Google Firebase Cloud Messaging (Android)</td><td>Delivering notifications to your device</td><td>Push token and notification text. The text may include summary figures such as your weekly total study time or streak length; your email address, subject and workspace names, tasks and notes are not transferred.</td></tr>
       <tr><td>Google</td><td>Authentication, only if Google sign-in is used</td><td>Google account identifier, email</td></tr>
       <tr><td>Sentry (crash reporting, EU/Frankfurt)</td><td>Crash detection and app stability</td><td>Crash logs and diagnostic data (not linked to your identity)</td></tr>
+      <tr><td>Google Analytics for Firebase and Google Ads (Android only)</td><td>Usage measurement and ad performance</td><td>Installation-specific random identifier, Android Advertising ID, device and app information, the usage events listed above. Your name, email and study content are not transferred.</td></tr>
       <tr><td>Cloudflare</td><td>Serving the stuxio.net website</td><td>Technical data about the visit</td></tr>
       <tr><td>Apple / Google stores</td><td>App distribution and purchases</td><td>Their own policies apply</td></tr>
     </tbody>
