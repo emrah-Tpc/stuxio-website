@@ -48,7 +48,7 @@
 <!-- ══════════════════ TÜRKÇE ══════════════════ -->
 <div data-lang="tr" class="is-active">
   <h1>Hesap ve veri silme</h1>
-  <p class="updated">Uygulama: Stuxio · Son güncelleme: 2 Ağustos 2026</p>
+  <p class="updated">Uygulama: Stuxio · Son güncelleme: 12 Kasım 2026</p>
 
   <p>Stuxio hesabınızı ve hesabınıza bağlı verileri istediğiniz zaman kalıcı olarak
   silebilirsiniz. İki yol vardır; ikisi de aynı sonucu verir.</p>
@@ -79,14 +79,18 @@
   <h2>Silinen veriler</h2>
   <p>Hesap silindiğinde aşağıdakiler <strong>kalıcı olarak</strong> silinir:</p>
   <ul>
-    <li>Çalışma alanlarınız (dersler/projeler)</li>
-    <li>Tüm görevleriniz</li>
+    <li>Çalışma alanlarınız (dersler/projeler) ve notları</li>
+    <li>Tüm görevleriniz ve görev notlarınız</li>
     <li>Tüm çalışma oturumlarınız ve süre kayıtlarınız</li>
     <li>Uygulama içi bildirimleriniz</li>
     <li>Varsa destek kayıtlarınız</li>
+    <li>Bildirim kayıtlarınız (bildirim jetonu ve gönderim geçmişi)</li>
+    <li>Yazdığınız geri bildirim metinleri</li>
     <li>Adınız ve profil bilgileriniz</li>
     <li>Cihazınızdaki yerel kopya (uygulama silme sırasında temizler)</li>
   </ul>
+  <p><strong>Çalışma grupları:</strong> tüm gruplardan çıkarılırsınız ve gruplardaki süreleriniz
+  de silinir. Kurduğunuz bir grupta başka üye varsa grup en eski üyeye devredilir, yoksa grup silinir.</p>
 
   <h2>Saklanan veriler ve süresi</h2>
   <div class="table-wrap">
@@ -104,9 +108,24 @@
         <td>Sınırlı süre</td>
       </tr>
       <tr>
-        <td>Mağaza satın alma kayıtları</td>
-        <td>Apple ve Google'ın kendi sistemlerinde tutulur; bizim erişimimizde değildir</td>
-        <td>İlgili mağazanın politikasına tabidir</td>
+        <td>Abonelik ve satın alma kaydı (plan, tarihler, sipariş numarası)</td>
+        <td>Muhasebe ve iade tartışmaları. <strong>Hesabınızla bağı koparılır</strong>; bağlı olduğu hesap kimliksizleştirildiği için sizi tanımlamaz. Mağazanın kendi kaydı ayrıca Apple veya Google'da durur.</td>
+        <td>Süresiz — kimliksiz</td>
+      </tr>
+      <tr>
+        <td>Kullanım kaydı (hangi gün, hangi platformdan açıldığı)</td>
+        <td>Geçmiş günlerin etkin kullanıcı sayısı geriye dönük değişmesin diye. Yalnız gün ve platform; kimliksizleştirilmiş hesaba bağlı.</td>
+        <td>Süresiz — kimliksiz</td>
+      </tr>
+      <tr>
+        <td>Yıldız puanı ve geri bildirim konusu (metin silinir)</td>
+        <td>Sürümler arası memnuniyet istatistiği</td>
+        <td>Süresiz — kimliksiz</td>
+      </tr>
+      <tr>
+        <td>Google Analytics ölçüm verisi (yalnız Android)</td>
+        <td>Reklam performansı ölçümü; adınız, e-postanız ve hesap kimliğiniz zaten gönderilmez</td>
+        <td>Olay düzeyinde 2 ay, sonra otomatik silinir</td>
       </tr>
     </tbody>
   </table>
@@ -130,7 +149,7 @@
 <!-- ══════════════════ ENGLISH ══════════════════ -->
 <div data-lang="en">
   <h1>Account and data deletion</h1>
-  <p class="updated">App: Stuxio · Last updated: 2 August 2026</p>
+  <p class="updated">App: Stuxio · Last updated: 12 November 2026</p>
 
   <p>You can permanently delete your Stuxio account and its data at any time. There are two
   routes; both have the same result.</p>
@@ -161,14 +180,18 @@
   <h2>What is deleted</h2>
   <p>When the account is deleted, the following are removed <strong>permanently</strong>:</p>
   <ul>
-    <li>Your workspaces (subjects/projects)</li>
-    <li>All of your tasks</li>
+    <li>Your workspaces (subjects/projects) and their notes</li>
+    <li>All of your tasks and task notes</li>
     <li>All study sessions and time records</li>
     <li>Your in-app notifications</li>
     <li>Any support records</li>
+    <li>Your notification records (push token and delivery history)</li>
+    <li>Feedback text you wrote</li>
     <li>Your name and profile details</li>
     <li>The local copy on your device (wiped by the app during deletion)</li>
   </ul>
+  <p><strong>Study groups:</strong> you are removed from every group and your time in those groups
+  is deleted too. A group you created is handed over to its longest-standing member, or deleted if it has none.</p>
 
   <h2>What is kept, and for how long</h2>
   <div class="table-wrap">
@@ -186,9 +209,24 @@
         <td>Limited period</td>
       </tr>
       <tr>
-        <td>Store purchase records</td>
-        <td>Held in Apple's and Google's own systems, outside our access</td>
-        <td>Subject to that store's policy</td>
+        <td>Subscription and purchase record (plan, dates, order number)</td>
+        <td>Accounting and refund disputes. <strong>Its link to your account is removed</strong>; the account it points to is anonymised, so it does not identify you. The store keeps its own record at Apple or Google as well.</td>
+        <td>Indefinite — anonymous</td>
+      </tr>
+      <tr>
+        <td>Usage record (which day the app was opened, and on which platform)</td>
+        <td>So past daily active user counts do not change retroactively. Day and platform only, tied to the anonymised account.</td>
+        <td>Indefinite — anonymous</td>
+      </tr>
+      <tr>
+        <td>Star rating and feedback topic (the text is deleted)</td>
+        <td>Satisfaction statistics across app versions</td>
+        <td>Indefinite — anonymous</td>
+      </tr>
+      <tr>
+        <td>Google Analytics measurement data (Android only)</td>
+        <td>Measuring ad performance; your name, email and account ID are never sent</td>
+        <td>Event-level data 2 months, then deleted automatically</td>
       </tr>
     </tbody>
   </table>
