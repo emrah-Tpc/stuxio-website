@@ -26,6 +26,7 @@ export async function GET() {
   const yazilar = (await yayindakiYazilar()).filter((y) => !y.data.draft);
   const satirlar: { loc: string; lastmod?: string }[] = [
     ...STATIK.map(([dosya, yol]) => ({ loc: SITE + yol, lastmod: gitTarihi(dosya) })),
+    { loc: `${SITE}/yks-puan-hesaplama`, lastmod: gitTarihi('src/lib/yks-puan.ts') },
     ...SINAVLAR.map((x) => ({ loc: `${SITE}/${x.anahtar}-kac-gun-kaldi`, lastmod: gitTarihi('src/lib/sinavlar.ts') })),
   ];
   if (yazilar.length) {

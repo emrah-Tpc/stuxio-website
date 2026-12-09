@@ -1,0 +1,168 @@
+---
+// YKS puan hesaplama. Hesap tamamen tarayıcıda; hiçbir giriş sunucuya gitmez, kaydedilmez.
+import Base from '../layouts/Base.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+import { KATSAYI, DAGILIM, SORU } from '../lib/yks-puan';
+
+const bolumler = [
+  { baslik: 'TYT', testler: [['tr', 'Türkçe'], ['sos', 'Sosyal Bilimler'], ['tmat', 'Temel Matematik'], ['fen', 'Fen Bilimleri']] },
+  { baslik: 'AYT · Matematik ve Fen', testler: [['amat', 'Matematik'], ['fiz', 'Fizik'], ['kim', 'Kimya'], ['bio', 'Biyoloji']] },
+  { baslik: 'AYT · Edebiyat ve Sosyal', testler: [['edb', 'Türk Dili ve Edebiyatı'], ['tar1', 'Tarih-1'], ['cog1', 'Coğrafya-1'], ['tar2', 'Tarih-2'], ['cog2', 'Coğrafya-2'], ['fel', 'Felsefe Grubu'], ['din', 'Din Kültürü / Ek Felsefe']] },
+  { baslik: 'YDT', testler: [['ydt', 'Yabancı Dil']] },
+] as const;
+
+const sss = [
+  { s: 'YKS puanı nasıl hesaplanır?', c: 'Her testte net, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunur. ÖSYM netleri o yılın ortalama ve standart sapmasıyla standart puana çevirir, puan türüne göre ağırlıklandırır ve 100–500 aralığına dönüştürür.' },
+  { s: 'Puan türlerinde TYT ve AYT ağırlığı nedir?', c: 'SAY, EA ve SÖZ puanlarında TYT yüzde 40, AYT testleri yüzde 60 ağırlıktadır. DİL puanında TYT yüzde 40, YDT yüzde 60 ağırlıktadır.' },
+  { s: 'OBP puana nasıl eklenir?', c: 'Diploma notu 5 ile çarpılarak OBP bulunur (250–500). OBP 0,12 ile çarpılıp sınav puanına eklenir. Bir önceki yıl bir programa yerleşenlerde bu katsayı yarıya iner.' },
+  { s: 'Bu hesaplama kesin sonuç verir mi?', c: 'Hayır. Gerçek puan, sınav yılındaki ortalama ve standart sapmaya bağlıdır ve bunlar sınavdan sonra belli olur. Bu araç 2026 verisiyle tahmin yapar; sonuç birkaç puan ile on beş puan arasında sapabilir.' },
+];
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'YKS puan hesaplama', url: 'https://stuxio.net/yks-puan-hesaplama', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
+];
+const desc = 'TYT, AYT ve YDT doğru-yanlış sayılarını gir; net, TYT, SAY, EA, SÖZ, DİL puanın ve OBP ile yerleştirme puanın anında hesaplansın. ÖSYM 2026 verisiyle tahmini sıralama.';
+---
+<Base title="YKS puan hesaplama 2027 (TYT, AYT, YDT) ve tahmini sıralama" description={desc} path="/yks-puan-hesaplama" jsonLd={jsonLd}>
+  <section class="container hesap-sayfa">
+    <p class="kirinti t-meta">Sınav araçları <span aria-hidden="true">/</span> YKS</p>
+    <h1>YKS puan hesaplama</h1>
+    <p class="blog-lead">Doğru ve yanlış sayılarını gir; netlerin, puanların ve 2026 dağılımına göre tahmini sıralaman anında hesaplanır. Girdiklerin bu cihazdan çıkmaz.</p>
+    <p class="uyari">Tahminidir, resmî değildir. Gerçek puan sınav yılının ortalamalarına göre ÖSYM tarafından hesaplanır.</p>
+
+    <form class="hesap" id="hesap" autocomplete="off" onsubmit="return false">
+      <div class="hesap-girdi">
+        {bolumler.map((b) => (
+          <fieldset>
+            <legend>{b.baslik}</legend>
+            <div class="satir satir-bas" aria-hidden="true"><span></span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>
+            {b.testler.map(([id, ad]) => (
+              <div class="satir" data-test={id}>
+                <label for={`d-${id}`}>{ad} <small>{SORU[id]} soru</small></label>
+                <input id={`d-${id}`} type="number" inputmode="numeric" min="0" max={SORU[id]} placeholder="0" aria-label={`${ad} doğru`} />
+                <input id={`y-${id}`} type="number" inputmode="numeric" min="0" max={SORU[id]} placeholder="0" aria-label={`${ad} yanlış`} />
+                <output id={`n-${id}`}>0</output>
+              </div>
+            ))}
+          </fieldset>
+        ))}
+        <fieldset>
+          <legend>Diploma notu (OBP)</legend>
+          <div class="obp">
+            <label for="diploma">Diploma notu <small>50–100</small></label>
+            <input id="diploma" type="number" inputmode="decimal" min="50" max="100" step="0.01" placeholder="örn. 85" />
+            <label class="kutu"><input id="kirik" type="checkbox" /> Geçen yıl bir programa yerleştim</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="hesap-sonuc" id="sonuc" aria-live="polite">
+        <p class="t-meta">Tahmini sonuç</p>
+        <table>
+          <thead><tr><th>Puan türü</th><th>Ham</th><th>Yerleştirme</th><th>Sıralama*</th></tr></thead>
+          <tbody>
+            {['TYT', 'SAY', 'EA', 'SOZ', 'DIL'].map((t) => (
+              <tr data-tur={t}><td>{t === 'SOZ' ? 'SÖZ' : t === 'DIL' ? 'DİL' : t}</td><td class="ham">—</td><td class="yer">—</td><td class="sira">—</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="dipnot">* Diploma notu girildiyse yerleştirme, girilmediyse ham puanın 2026 sınavındaki karşılığı. Kendi yılındaki sıralama farklı olur.</p>
+        <button type="reset" class="btn btn-ghost btn-sm">Temizle</button>
+      </aside>
+      <a class="mini-sonuc" href="#sonuc" hidden><span id="mini-metin"></span><span class="arr">↓</span></a>
+    </form>
+
+    <h2>Nasıl hesaplanıyor?</h2>
+    <div class="doc">
+      <p>Hesaplama ÖSYM'nin 2026-YKS Kılavuzu'ndaki yöntemi izler: her testte net bulunur, son sınıf adaylarının ortalaması ve standart sapmasıyla standart puana çevrilir, puan türünün ağırlıklarıyla birleştirilir ve 100–500 aralığına dönüştürülür. Ortalama ve standart sapma olarak ÖSYM'nin <a href="https://www.osym.gov.tr/2026yks-sinav-sonuclarina-iliskin-sayisal-bilgiler" rel="noopener" target="_blank">2026-YKS sayısal bilgileri</a> kullanılır; 2027 sınavında bu değerler değişeceği için sonuç bir tahmindir.</p>
+      <table>
+        <thead><tr><th>Puan türü</th><th>Ağırlıklar</th></tr></thead>
+        <tbody>
+          <tr><td>TYT</td><td>Türkçe %33, Temel Matematik %33, Sosyal %17, Fen %17</td></tr>
+          <tr><td>SAY</td><td>TYT %40, Matematik %30, Fizik %10, Kimya %10, Biyoloji %10</td></tr>
+          <tr><td>EA</td><td>TYT %40, Matematik %30, Edebiyat %18, Tarih-1 %7, Coğrafya-1 %5</td></tr>
+          <tr><td>SÖZ</td><td>TYT %40, Edebiyat %18, Tarih-1 %7, Coğrafya-1 %5, Tarih-2 %8, Coğrafya-2 %8, Felsefe %9, Din Kültürü / Ek Felsefe %5</td></tr>
+          <tr><td>DİL</td><td>TYT %40, YDT %60</td></tr>
+        </tbody>
+      </table>
+      <p class="dim">Kaynak: ÖSYM 2026-YKS Kılavuzu, Tablo 1C ve 1E. Puan hesaplanması için TYT'de Türkçe ya da Temel Matematik'ten, diğer türlerde ilgili AYT/YDT testlerinden en az 0,5 net gerekir.</p>
+
+      <h2>Sık sorulanlar</h2>
+      {sss.map((q) => <><h3>{q.s}</h3><p>{q.c}</p></>)}
+    </div>
+
+    <IndirKutusu
+      baslik="Netin, çalıştığın saatle birlikte artar."
+      metin="Stuxio her dersi ne kadar çalıştığını tutar; hangi derse az zaman ayırdığını haftalık grafikte görürsün."
+      kaynak="yks-puan" />
+  </section>
+
+  <script is:inline define:vars={{ K: KATSAYI, DAG: DAGILIM, SORU }}>
+    var TURLER = { TYT: ['tr','sos','tmat','fen'] };
+    // Puanın hesaplanması için 0,5 net şartı (Kılavuz Tablo 1D). AYT testleri birleşik testler üzerinden.
+    var SART = {
+      SAY: [['amat'], ['fiz','kim','bio']],
+      EA:  [['amat'], ['edb','tar1','cog1']],
+      SOZ: [['edb','tar1','cog1'], ['tar2','cog2','fel','din']],
+      DIL: [['ydt']],
+    };
+    var form = document.getElementById('hesap');
+    function sayi(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
+    function sira(puan, liste, ust, adim) {
+      // liste[i] = (ust - i*adim) ve üstü aday sayısı. Doğrusal ara değer.
+      if (puan >= ust) return liste[0];
+      var i = Math.floor((ust - puan) / adim);
+      if (i >= liste.length - 1) return liste[liste.length - 1];
+      var ust1 = ust - i * adim, oran = (ust1 - puan) / adim;
+      return Math.round(liste[i] + (liste[i + 1] - liste[i]) * oran);
+    }
+    var fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+    var fmtSira = new Intl.NumberFormat('tr-TR');
+    function hesapla() {
+      var net = {};
+      Object.keys(SORU).forEach(function (t) {
+        var d = Math.min(sayi('d-' + t), SORU[t]);
+        var y = Math.min(sayi('y-' + t), SORU[t] - d);
+        net[t] = d - y / 4;
+        document.getElementById('n-' + t).textContent = (d || y) ? fmt.format(net[t]) : '0';
+        document.querySelector('[data-test="' + t + '"]').classList.toggle('asim', sayi('d-' + t) + sayi('y-' + t) > SORU[t]);
+      });
+      var dip = sayi('diploma'), obp = dip >= 50 ? Math.min(Math.max(dip * 5, 250), 500) : 0;
+      var obpK = document.getElementById('kirik').checked ? 0.06 : 0.12;
+      var tytVar = Math.max(net.tr, net.tmat) >= 0.5;
+      var bos = Object.keys(net).every(function (t) { return net[t] === 0; });
+      ['TYT', 'SAY', 'EA', 'SOZ', 'DIL'].forEach(function (tur) {
+        var tr = document.querySelector('[data-tur="' + tur + '"]');
+        var ok = tytVar && (tur === 'TYT' || SART[tur].some(function (g) {
+          return g.reduce(function (s, t) { return s + net[t]; }, 0) >= 0.5;
+        }));
+        if (bos || !ok) { tr.querySelector('.ham').textContent = '—'; tr.querySelector('.yer').textContent = '—'; tr.querySelector('.sira').textContent = '—'; tr.classList.add('yok'); return; }
+        tr.classList.remove('yok');
+        var k = K[tur], p = k.sabit;
+        Object.keys(k.k).forEach(function (t) { p += k.k[t] * net[t]; });
+        p = Math.min(Math.max(p, 100), 500);
+        var yer = p + obp * obpK;
+        tr.querySelector('.ham').textContent = fmt.format(p);
+        tr.querySelector('.yer').textContent = obp ? fmt.format(yer) : '—';
+        var s = obp ? sira(yer, DAG.yerlesme[tur], 550, 20) : sira(p, DAG.sinav[tur], 500, 20);
+        tr.querySelector('.sira').textContent = '≈ ' + fmtSira.format(s);
+      });
+    }
+    // Telefonda sonuç tablosu girdilerin altında kalıyor: alttaki şerit hesaplanan ilk üç puanı canlı gösterir.
+    var mini = document.querySelector('.mini-sonuc'), miniMetin = document.getElementById('mini-metin');
+    function miniGuncelle() {
+      var parca = [];
+      document.querySelectorAll('[data-tur]').forEach(function (tr) {
+        var h = tr.querySelector('.ham').textContent;
+        if (h !== '—') parca.push(tr.firstElementChild.textContent + ' ' + h.split(',')[0]);
+      });
+      miniMetin.textContent = parca.slice(0, 3).join(' · ');
+      mini.hidden = parca.length === 0;
+    }
+    form.addEventListener('input', function () { hesapla(); miniGuncelle(); });
+    form.addEventListener('reset', function () { setTimeout(miniGuncelle, 0); });
+    form.addEventListener('reset', function () { setTimeout(hesapla, 0); });
+    hesapla();
+  </script>
+</Base>

@@ -113,3 +113,61 @@
 .sayac.kucuk .sayac-birim { font-size: 1rem; }
 .sayac.kucuk .sayac-hafta { grid-column: 1 / -1; font-size: 0.72rem; }
 .gomulu-imza { font: 500 0.72rem/1 var(--mono); color: var(--brand-2); text-decoration: none; }
+
+/* ── Puan hesaplama ────────────────────────────────────────────────────── */
+.hesap-sayfa { padding-top: clamp(40px, 6vw, 88px); padding-bottom: var(--sp-8); }
+.hesap-sayfa > h1 { font-size: clamp(2rem, 1.35rem + 2.2vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.12; }
+.hesap-sayfa > h2, .hesap-sayfa .doc h2 { margin: var(--sp-8) 0 var(--sp-4); font-size: 1.35rem; letter-spacing: -0.02em; }
+.hesap-sayfa .doc { padding: 0; max-width: 760px; }
+.uyari { margin-top: var(--sp-4); color: var(--focus); font: 500 0.82rem/1.5 var(--mono); }
+.hesap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-6); align-items: start; margin-top: var(--sp-6); }
+.hesap fieldset { border: 1px solid var(--line-2); border-radius: 10px; padding: var(--sp-4) var(--sp-5) var(--sp-3); margin: 0 0 var(--sp-4); min-width: 0; }
+.hesap legend { padding: 0 var(--sp-2); font-weight: 650; color: var(--text); }
+.satir { display: grid; grid-template-columns: minmax(0, 1fr) 68px 68px 64px; gap: var(--sp-2); align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.satir-bas { border-top: 0; padding: 0 0 4px; font: 500 0.7rem/1 var(--mono); color: var(--text-3); }
+.satir-bas span { text-align: center; }
+.satir label { color: var(--text-2); font-size: 0.95rem; line-height: 1.25; }
+.satir label small, .obp label small { display: block; color: var(--text-3); font: 0.7rem/1.4 var(--mono); }
+.hesap input[type=number] {
+    width: 100%; height: 44px; box-sizing: border-box; background: var(--bg-2); color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 7px; text-align: center; font: 500 1rem var(--mono);
+    -moz-appearance: textfield;
+}
+.hesap input[type=number]::-webkit-outer-spin-button, .hesap input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.hesap input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; border-color: transparent; }
+.satir output { text-align: center; font: 500 0.95rem var(--mono); color: var(--text); }
+.satir.asim input { border-color: var(--err); }
+.obp { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: var(--sp-3); align-items: center; padding: 6px 0; }
+.kutu { grid-column: 1 / -1; display: flex; gap: var(--sp-2); align-items: center; color: var(--text-2); font-size: 0.92rem; min-height: 44px; }
+.kutu input { width: 18px; height: 18px; accent-color: var(--brand); }
+.hesap-sonuc { position: sticky; top: 84px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); padding: var(--sp-5); }
+.hesap-sonuc > .t-meta { color: var(--text-3); margin-bottom: var(--sp-3); }
+.hesap-sonuc table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.hesap-sonuc th { text-align: left; font: 500 0.68rem/1.2 var(--mono); color: var(--text-3); padding: 0 0 8px; }
+.hesap-sonuc td { padding: 10px 0; border-top: 1px solid var(--line); font-family: var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.hesap-sonuc td:first-child { font-family: var(--sans); font-weight: 650; }
+.hesap-sonuc .yer { color: var(--focus); }
+.hesap-sonuc tr.yok td:not(:first-child) { color: var(--text-3); }
+.dipnot { color: var(--text-3); font-size: 0.78rem; line-height: 1.5; margin: var(--sp-3) 0 var(--sp-4); }
+@media (max-width: 900px) {
+    .hesap { grid-template-columns: 1fr; }
+    /* Telefonda sonuç alta sabit şerit değil, girdilerin ÜSTÜNE değil sonuna gelir; hesap canlı. */
+    .hesap-sonuc { position: static; order: 2; }
+}
+@media (max-width: 420px) {
+    .hesap fieldset { padding: var(--sp-3) var(--sp-3) var(--sp-2); }
+    .satir { grid-template-columns: minmax(0, 1fr) 54px 54px 48px; gap: 6px; }
+    .satir label { font-size: 0.88rem; }
+}
+.mini-sonuc { display: none; }
+@media (max-width: 900px) {
+    .mini-sonuc:not([hidden]) {
+        display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3);
+        position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40;
+        min-height: 48px; padding: 0 var(--sp-4); border-radius: 10px; text-decoration: none;
+        background: var(--surface-2); border: 1px solid var(--line-3); color: var(--text);
+        font: 500 0.9rem/1.2 var(--mono); box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    }
+    .mini-sonuc .arr { color: var(--focus); }
+    .hesap-sayfa { padding-bottom: calc(var(--sp-8) + 64px); }
+}
