@@ -1,6 +1,6 @@
 ---
 title: "LGS'de 3 yanlış 1 doğruyu götürür: işaretlemek mi, boş bırakmak mı?"
-description: "LGS'de 3 yanlış 1 doğruyu götürür. Rastgele işaretlemenin beklenen kazancı sıfırdır; bir şık elenince işaretlemek kazandırır. Hesabı ve ders katsayılarının etkisi."
+description: "LGS'de 3 yanlış 1 doğruyu götürür. Rastgele işaretlemenin beklenen kazancı sıfır; bir şık elenince işaretlemek kazandırır. Hesabı ve katsayıların etkisi."
 date: 2027-01-06
 category: lgs
 author: Stuxio ekibi

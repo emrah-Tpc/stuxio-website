@@ -1,6 +1,6 @@
 ---
 title: "Pomodoro tekniği: ders çalışırken 25+5 ve 50+10 nasıl uygulanır?"
-description: "Pomodoro, çalışmayı kısa ve kesintisiz bloklara bölüp aralara mola koyan bir yöntem. Ders çalışırken klasik 25+5'i ne zaman, 50+10'u ne zaman kullanacağını anlatıyoruz."
+description: "Pomodoro, çalışmayı kesintisiz bloklara bölüp aralara mola koyan bir yöntem. Ders çalışırken 25+5'i ne zaman, 50+10'u ne zaman kullanacağını anlatıyoruz."
 date: 2026-12-30
 category: calisma-teknikleri
 author: Stuxio ekibi

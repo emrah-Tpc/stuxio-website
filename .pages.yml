@@ -1,10 +1,13 @@
 # Pages CMS (app.pagescms.org) — yazar paneli. Kod bilmeden, tarayıcıdan yazı ekler.
-# Yazar yalnız bu depoya GitHub üzerinden erişir; Cloudflare'e, uygulama paneline ya da
-# başka hiçbir yere erişimi olmaz.
 #
-# AKIŞ: yazar yeni yazıyı "Taslak" işaretli kaydeder → sitede görünmez. Emrah okur,
-# Taslak işaretini kaldırıp kaydeder → bir sonraki dağıtımda yayında.
-# (İstenirse yazar ayrı bir dalda çalışır, yayın birleştirme ile olur.)
+# ERİŞİM (10 Ara 2026 kararı): sitede giriş/kayıt YOK. Yazar, Pages CMS'e e-posta ile
+# "Collaborator" olarak davet edilir; GitHub hesabı gerekmez, yalnız bu dosyada açılan
+# içeriği görür ve düzenler. Cloudflare'e, uygulamaya, panele erişimi yoktur.
+# Kısa adres: stuxio.net/yazar → app.pagescms.org (public/_redirects).
+#
+# AKIŞ: yazar "icerik" dalında yazar, "Taslak" işaretli kaydeder → sitede görünmez.
+# Emrah okur, Taslak işaretini kaldırır, icerik → main birleştirir → Cloudflare yayınlar.
+# Yazar rehberi: YAZAR-REHBERI.md (panelde salt okunur).
 media:
   input: public/assets/blog
   output: /assets/blog
@@ -14,15 +17,26 @@ content:
     type: collection
     path: src/content/blog
     filename: "{fields.slug}.md"
+    operations: { delete: false }
     view:
       fields: [title, date, draft]
       primary: title
       sort: [date, title]
     fields:
-      - { name: slug, label: "Adres (küçük harf, tire ile; ör. yks-gunde-kac-saat)", type: string, required: true, hidden: false }
-      - { name: title, label: Başlık, type: string, required: true }
-      - { name: description, label: "Özet (Google'da görünen, 70–160 karakter)", type: text, required: true }
-      - { name: date, label: Yayın tarihi, type: date, required: true }
+      - name: slug
+        label: Adres
+        type: string
+        required: true
+        description: "Yalnız küçük harf, rakam ve tire; Türkçe harf yok. Örnek: yks-gunde-kac-saat. Yayından sonra değiştirme."
+        pattern: { regex: '^[a-z0-9]+(-[a-z0-9]+)*$', message: "Yalnız küçük harf, rakam ve tire (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u)." }
+      - { name: title, label: Başlık, type: string, required: true, description: "60 karakter civarı; okurun Google'a yazacağı soruya yakın." }
+      - name: description
+        label: Özet
+        type: text
+        required: true
+        description: "Google'da başlığın altında görünür; sorunun kısa cevabı. 70–160 karakter."
+        pattern: { regex: '^[\s\S]{70,160}$', message: "Özet 70 ile 160 karakter arasında olmalı." }
+      - { name: date, label: Yayın tarihi, type: date, required: true, description: "Plandaki tarih; Emrah değiştirebilir." }
       - { name: updated, label: Güncelleme tarihi, type: date }
       - name: category
         label: Kategori
@@ -36,8 +50,22 @@ content:
             - { value: odak-motivasyon, label: Odak ve motivasyon }
             - { value: tercih, label: Tercih }
       - { name: author, label: Yazar, type: string, default: Stuxio ekibi }
-      - { name: kapakVurgu, label: "Kapak rakamı (isteğe bağlı, en çok 10 karakter; ör. 25+5, 4:1)", type: string }
-      - { name: cover, label: "Kapak görseli (boşsa kapak otomatik üretilir)", type: image }
+      - name: kapakVurgu
+        label: Kapak rakamı
+        type: string
+        description: "İsteğe bağlı, en çok 10 karakter: 25+5, 4:1, 22 hafta. Kapak görseli bundan otomatik üretilir."
+        pattern: { regex: '^.{0,10}$', message: "En çok 10 karakter." }
+      - { name: cover, label: Kapak görseli, type: image, description: "Genellikle BOŞ bırak; boşsa kapak otomatik üretilir." }
       - { name: coverAlt, label: Kapak görseli açıklaması, type: string }
-      - { name: draft, label: "Taslak (işaretliyken yayınlanmaz)", type: boolean, default: true }
-      - { name: body, label: Yazı, type: rich-text }
+      - { name: draft, label: Taslak, type: boolean, default: true, description: "İşaretliyken sitede görünmez. İşareti yalnız Emrah kaldırır." }
+      - name: body
+        label: Yazı
+        type: rich-text
+        description: "İlk iki cümle sorunun cevabı; her sayıya kaynak bağlantısı; 2–4 iç bağlantı; sonda 'Kısaca' başlığı. Ayrıntı: Yazar rehberi."
+  - name: rehber
+    label: Yazar rehberi
+    type: file
+    path: YAZAR-REHBERI.md
+    fields:
+      - { name: title, label: Başlık, type: string, readonly: true, hidden: true }
+      - { name: body, label: Rehber, type: rich-text, readonly: true }

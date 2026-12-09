@@ -29,6 +29,18 @@ projesinin derleme ayarı değişmeli:
 
 Ayar değişmeden birleştirilirse site boş/yanlış yayınlanır.
 
+## Yazar erişimi (sitede giriş/kayıt YOK)
+
+Yazar, Pages CMS'e **e-posta ile Collaborator** olarak davet edilir: GitHub hesabı gerekmez,
+yalnız `.pages.yml`'de açılan blog yazılarını ve salt okunur `YAZAR-REHBERI.md`'yi görür.
+Kısa adres `stuxio.net/yazar` (`public/_redirects`). Yazar `icerik` dalında çalışır; yayın =
+Emrah'ın Taslak işaretini kaldırıp `icerik` → `main` birleştirmesi.
+
+Bir kez yapılacak (Emrah): app.pagescms.org'a GitHub ile gir → Pages CMS GitHub App'ini yalnız
+`stuxio-website` deposuna kur → `icerik` dalını aç → projede Collaborators → Invite.
+
+⚠️ Depo herkese açık: taslaklar sitede görünmez ama GitHub'da okunur.
+
 ## Yazı akışı
 
 1. Yazar Pages CMS'te yazar, "Taslak" işaretli kaydeder (sitede görünmez).

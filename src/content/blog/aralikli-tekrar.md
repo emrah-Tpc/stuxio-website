@@ -1,6 +1,6 @@
 ---
 title: "Aralıklı tekrar: konuları unutmamak için tekrar takvimi"
-description: "Bir konuyu tek seferde uzun uzun tekrar etmek yerine aralıklarla tekrar etmek, öğrendiğini daha uzun tutar. Sınav hazırlığına uyan basit bir tekrar takvimi ve nasıl tutulacağı."
+description: "Konuyu tek seferde değil aralıklarla tekrar etmek, öğrendiğini daha uzun tutar. Sınav hazırlığına uyan basit bir tekrar takvimi ve nasıl tutulacağı."
 date: 2027-02-01
 category: calisma-teknikleri
 author: Stuxio ekibi

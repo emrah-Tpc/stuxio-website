@@ -18,8 +18,9 @@ Yayından sonra Search Console'daki gösterim/tıklama sırayı düzeltecek.
 2. **Uydurma sayı yok.** "Öğrencilerin %70'i…" gibi her sayı için kaynak bağlantısı (ÖSYM, MEB, hakemli
    araştırma). Kaynak yoksa cümle sayısız yazılır.
 3. **Resmî tarih ve kural yalnız resmî kaynaktan** (osym.gov.tr, meb.gov.tr), bağlantısıyla.
-4. **Stuxio hakkında yalnız doğrulanmış bilgi.** Liste: StudyTime deposu
-   `.claude/skills/stuxio-social/product-facts.md`. Fiyat, kullanıcı sayısı, puan, "yakında" yazılmaz.
+4. **Stuxio hakkında yalnız doğrulanmış bilgi.** Yazarın göreceği liste `YAZAR-REHBERI.md` içinde
+   (asıl kaynak: StudyTime deposu `.claude/skills/stuxio-social/product-facts.md`; o değişince rehberi de güncelle).
+   Fiyat, kullanıcı sayısı, puan, "yakında" yazılmaz.
 5. **Sağlık konusunda tavsiye yok** (kaygı, uyku): genel öneri + "gerekirse rehber öğretmenine / uzmana" yönlendirmesi.
 6. Uzunluk konunun gerektirdiği kadar: 600–1.800 kelime. Doldurma paragraf yok; cevap kısa ise yazı da kısa.
 7. Her yazıda 2–4 iç bağlantı (aşağıdaki "Bağlantı" sütunu).
