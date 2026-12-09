@@ -21,7 +21,7 @@ Yayından sonra Search Console'daki gösterim/tıklama sırayı düzeltecek.
 4. **Stuxio hakkında yalnız doğrulanmış bilgi.** Liste: StudyTime deposu
    `.claude/skills/stuxio-social/product-facts.md`. Fiyat, kullanıcı sayısı, puan, "yakında" yazılmaz.
 5. **Sağlık konusunda tavsiye yok** (kaygı, uyku): genel öneri + "gerekirse rehber öğretmenine / uzmana" yönlendirmesi.
-6. Uzunluk konunun gerektirdiği kadar: 900–1.800 kelime. Doldurma paragraf yok.
+6. Uzunluk konunun gerektirdiği kadar: 600–1.800 kelime. Doldurma paragraf yok; cevap kısa ise yazı da kısa.
 7. Her yazıda 2–4 iç bağlantı (aşağıdaki "Bağlantı" sütunu).
 8. Başlık 60 karakter civarı, özet (description) 70–160 karakter.
 
