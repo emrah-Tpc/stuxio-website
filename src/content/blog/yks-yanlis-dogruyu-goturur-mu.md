@@ -1,14 +1,19 @@
 ---
 slug: yks-yanlis-dogruyu-goturur-mu
-title: "YKS'de yanlış doğruyu götürür mü? Ne zaman işaretlemeli, ne zaman boş bırakmalı"
-description: "YKS'de 4 yanlış 1 doğruyu götürür. Rastgele işaretlemenin beklenen kazancı sıfırdır; tek bir şıkkı bile eleyebiliyorsan işaretlemek kazandırır. Hesabıyla."
+title: >-
+  YKS'de yanlış doğruyu götürür mü? Ne zaman işaretlemeli, ne zaman boş
+  bırakmalı
+description: >-
+  YKS'de 4 yanlış 1 doğruyu götürür. Rastgele işaretlemenin beklenen kazancı
+  sıfırdır; tek bir şıkkı bile eleyebiliyorsan işaretlemek kazandırır.
+  Hesabıyla.
 date: 2026-12-28
+updated: 2026-12-10
 category: yks
 author: Stuxio ekibi
-kapakVurgu: "4:1"
+kapakVurgu: 4:1
 draft: true
 ---
-
 Evet: YKS'de **4 yanlış 1 doğruyu götürür**. ÖSYM'nin kılavuzuna göre her testte ham puan, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunur ([2026-YKS Kılavuzu, 3.10.1](https://www.osym.gov.tr/2026yuksekogretim-kurumlari-sinavi-yks-kilavuzu)). Boş bırakılan soru ise ne ekler ne götürür.
 
 Kısa kural: **hiçbir şıkkı eleyemiyorsan işaretlemek ortalamada ne kazandırır ne kaybettirir; tek bir şıkkı bile kesin eleyebiliyorsan işaretlemek kazandırır.** Hesabı aşağıda.
