@@ -1,17 +1,18 @@
 ---
 import { KATEGORILER } from '../lib/kategoriler';
 import { okumaSuresi, tarihYaz, isoGun, type Yazi } from '../lib/yazilar';
-interface Props { yazi: Yazi }
-const { yazi } = Astro.props;
+interface Props { yazi: Yazi; oneCikan?: boolean }
+const { yazi, oneCikan = false } = Astro.props;
 const { title, description, date, category, draft } = yazi.data;
 ---
-<article class="yazi-karti">
+<article class:list={["yazi-karti", { "one-cikan": oneCikan }]}>
   <p class="yk-meta t-meta">
     <a href={`/blog/kategori/${category}`}>{KATEGORILER[category].ad}</a>
     <span aria-hidden="true">·</span>
     <time datetime={isoGun(date)}>{tarihYaz(date)}</time>
     <span aria-hidden="true">·</span>
     <span>{okumaSuresi(yazi)} dk</span>
+    {oneCikan && <span class="yeni">En yeni</span>}
     {draft && <span class="taslak">TASLAK</span>}
   </p>
   <h2 class="yk-baslik"><a href={`/blog/${yazi.id}`}>{title}</a></h2>

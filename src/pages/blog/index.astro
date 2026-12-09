@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import YaziKarti from '../../components/YaziKarti.astro';
 import { KATEGORILER } from '../../lib/kategoriler';
 import { yayindakiYazilar } from '../../lib/yazilar';
+import { SINAVLAR } from '../../lib/sinavlar';
 
 const yazilar = await yayindakiYazilar();
 const kullanilan = new Set(yazilar.map((y) => y.data.category));
@@ -22,9 +23,35 @@ const desc = 'Sınava hazırlanırken işe yarayan çalışma teknikleri, YKS ve
       </nav>
     )}
   </section>
-  <section class="container yazi-listesi">
-    {yazilar.length === 0
-      ? <p class="bos">İlk yazılar hazırlanıyor.</p>
-      : yazilar.map((y) => <YaziKarti yazi={y} />)}
-  </section>
+  {/* Geniş ekranda iki sütun: solda yazılar (en yenisi öne çıkar), sağda sitedeki sınav araçları.
+      Gün sayısı derleme anında yazılır, tarayıcıda Türkiye saatine göre yeniden hesaplanır. */}
+  <div class="container blog-govde">
+    <section class="yazi-listesi" aria-label="Yazılar">
+      {yazilar.length === 0
+        ? <p class="bos">İlk yazılar hazırlanıyor.</p>
+        : yazilar.map((y, i) => <YaziKarti yazi={y} oneCikan={i === 0} />)}
+    </section>
+    <aside class="arac-ray" aria-labelledby="arac-baslik">
+      <h2 id="arac-baslik" class="t-meta">Sınav araçları</h2>
+      <ul class="arac-sayac">
+        {SINAVLAR.map((s) => (
+          <li><a href={`/${s.anahtar}-kac-gun-kaldi`}>
+            <span class="as-sayi" data-hedef={s.ilkGun}>{Math.max(0, Math.ceil((Date.parse(s.ilkGun + 'T00:00:00+03:00') - Date.now()) / 864e5))}</span>
+            <span class="as-ad">gün kaldı<b>{s.ad} {s.yil}</b></span>
+          </a></li>
+        ))}
+      </ul>
+      <ul class="arac-link">
+        <li><a href="/yks-puan-hesaplama">YKS puan hesaplama</a></li>
+        <li><a href="/lgs-puan-hesaplama">LGS puan hesaplama</a></li>
+      </ul>
+    </aside>
+  </div>
+  <script is:inline>
+    document.querySelectorAll('.as-sayi[data-hedef]').forEach(function (e) {
+      var bugun = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+      var g = Math.round((Date.parse(e.dataset.hedef) - Date.parse(bugun)) / 864e5);
+      e.textContent = Math.max(0, g);
+    });
+  </script>
 </Base>

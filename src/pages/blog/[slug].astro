@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { yaziHtml } from '../../lib/yazi-html';
 import Base from '../../layouts/Base.astro';
 import IndirKutusu from '../../components/IndirKutusu.astro';
 import YaziKarti from '../../components/YaziKarti.astro';
@@ -14,6 +15,8 @@ export async function getStaticPaths() {
 const { yazi, yazilar } = Astro.props;
 const { title, description, date, updated, category, author, cover, coverAlt, draft } = yazi.data;
 const { Content, headings } = await render(yazi);
+// Derlenmiş HTML varsa (glob yükleyici üretir) yapı eklenmiş hâliyle basılır; yoksa düz Content.
+const html = yazi.rendered?.html ? yaziHtml(yazi.rendered.html) : null;
 const kat = KATEGORILER[category];
 const yol = `/blog/${yazi.id}`;
 const icindekiler = headings.filter((h) => h.depth === 2);
@@ -72,19 +75,49 @@ const jsonLd = [
 
     {cover && <img class="yazi-kapak" src={cover} alt={coverAlt ?? ''} loading="eager" decoding="async" />}
 
+    {/* Telefonda katlanır içindekiler; geniş ekranda yerini sağdaki sabit sütun alır. */}
     {icindekiler.length >= 3 && (
-      <nav class="icindekiler" aria-label="Bu yazıda">
-        <p class="t-meta">Bu yazıda</p>
+      <details class="icindekiler icindekiler-dar">
+        <summary class="t-meta">Bu yazıda · {icindekiler.length} bölüm</summary>
         <ol>{icindekiler.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-      </nav>
+      </details>
     )}
 
     <div class="yazi-govde doc">
-      <Content />
+      {html ? <Fragment set:html={html} /> : <Content />}
     </div>
 
-    <IndirKutusu kaynak={`blog-${yazi.id}`} />
+    {icindekiler.length >= 3 && (
+      <aside class="yazi-ray" aria-label="Bu yazıda">
+        <nav class="icindekiler icindekiler-genis">
+          <p class="t-meta">Bu yazıda</p>
+          <ol>{icindekiler.map((h) => <li><a href={`#${h.slug}`} data-bolum={h.slug}>{h.text}</a></li>)}</ol>
+        </nav>
+      </aside>
+    )}
+
+    <div class="yazi-son">
+      <IndirKutusu kaynak={`blog-${yazi.id}`} />
+    </div>
   </article>
+
+  {/* Okunan bölümü yan sütunda işaretler. Ekranın üst üçte birine giren son H2 "şu an"dır. */}
+  <script is:inline>
+    (function () {
+      var linkler = document.querySelectorAll('.icindekiler-genis a[data-bolum]');
+      if (!linkler.length || !('IntersectionObserver' in window)) return;
+      var basliklar = Array.prototype.map.call(linkler, function (a) { return document.getElementById(a.dataset.bolum); }).filter(Boolean);
+      function isaretle() {
+        var sinir = window.innerHeight * 0.33, aktif = null;
+        basliklar.forEach(function (h) { if (h.getBoundingClientRect().top < sinir) aktif = h.id; });
+        linkler.forEach(function (a) { a.toggleAttribute('aria-current', a.dataset.bolum === aktif); });
+      }
+      var io = new IntersectionObserver(isaretle, { rootMargin: '0px 0px -60% 0px' });
+      basliklar.forEach(function (h) { io.observe(h); });
+      addEventListener('scroll', isaretle, { passive: true });
+      isaretle();
+    })();
+  </script>
 
   {ilgili.length > 0 && (
     <section class="container yazi-listesi ilgili" aria-labelledby="ilgili-baslik">
