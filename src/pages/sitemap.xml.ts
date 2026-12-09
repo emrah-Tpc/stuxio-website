@@ -16,7 +16,7 @@ const STATIK: [string, string][] = [
 
 function gitTarihi(dosya: string): string | undefined {
   try {
-    const t = execFileSync('git', ['log', '--follow', '-1', '--format=%cs', '--', dosya], { encoding: 'utf8' }).trim();
+    const t = execFileSync('git', ['log', '--follow', '--diff-filter=AM', '-1', '--format=%cs', '--', dosya], { encoding: 'utf8' }).trim();
     return t || undefined;
   } catch { return undefined; }
 }
