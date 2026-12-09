@@ -15,8 +15,8 @@ const yaziTipi = (dosya: string) => create(fs.readFileSync(path.join(KOK, 'publi
 
 // Her aile iki dosya: latin (temel) + latin-ext (ğ ş İ). Harf hangisindeyse oradan alınır.
 const AILE = {
-  baslik: [yaziTipi('schibsted-grotesk-latin.woff2'), yaziTipi('schibsted-grotesk-latin-ext.woff2')],
-  mono: [yaziTipi('jetbrains-mono-latin.woff2'), yaziTipi('jetbrains-mono-latin-ext.woff2')],
+  baslik: [yaziTipi('geist-latin.woff2'), yaziTipi('geist-latin-ext.woff2')],
+  mono: [yaziTipi('geist-mono-latin.woff2'), yaziTipi('geist-mono-latin-ext.woff2')],
 };
 // Kontur kalınlığı (em cinsinden): 400 → başlıkta ~600, monoda ~500 görünümü.
 const KONTUR: Record<string, number> = { baslik: 0.03, mono: 0.014 };

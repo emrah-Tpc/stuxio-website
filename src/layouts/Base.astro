@@ -42,8 +42,8 @@ const og = ogImage.startsWith('http') ? ogImage : site + ogImage;
 <link rel="alternate" type="application/rss+xml" title="Stuxio blog" href="/blog/rss.xml">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/blog.css">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk-latin-ext.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin-ext.woff2" crossorigin>
 {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 <slot name="head" />
 </head>
