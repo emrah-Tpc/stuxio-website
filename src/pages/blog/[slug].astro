@@ -64,7 +64,9 @@ const jsonLd = [
       <h1>{title}</h1>
       <p class="yazi-ozet">{description}</p>
       <p class="yazi-meta t-meta">
-        <span>{author}</span>
+        {/* Etiket büyük harfe çevriliyor; sayfa Türkçe olduğundan "Stuxio" → "STUXİO" olurdu.
+            Marka adı lang="en" ile korunur (STUXIO); kişi adları Türkçe kuralla kalır. */}
+        <span>{author.split(/(Stuxio)/).map((p) => p === 'Stuxio' ? <span lang="en">Stuxio</span> : p)}</span>
         <span aria-hidden="true">·</span>
         <time datetime={isoGun(date)}>{tarihYaz(date)}</time>
         {updated && <><span aria-hidden="true">·</span><span>Güncellendi: <time datetime={isoGun(updated)}>{tarihYaz(updated)}</time></span></>}
