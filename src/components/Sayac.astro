@@ -1,0 +1,28 @@
+---
+// Kalan gün sayacı. Sayı derlemede hesaplanır (JS kapalıyken de doğruya yakın),
+// sayfa açılınca tarayıcı Türkiye saatine göre yeniden hesaplar — derleme eski kalsa da doğru.
+interface Props { hedef: string; kucuk?: boolean }
+const { hedef, kucuk = false } = Astro.props;
+const gunFarki = (h: string) => {
+  const bugun = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+  const b = Date.UTC(bugun.getFullYear(), bugun.getMonth(), bugun.getDate());
+  return Math.round((Date.parse(h + 'T00:00:00Z') - b) / 86400000);
+};
+const g = gunFarki(hedef);
+---
+<div class:list={['sayac', { kucuk }]} data-hedef={hedef}>
+  <span class="sayac-sayi">{Math.max(g, 0)}</span>
+  <span class="sayac-birim">{g > 0 ? 'gün kaldı' : g === 0 ? 'Sınav bugün' : 'Sınav yapıldı'}</span>
+  <span class="sayac-hafta">{g > 0 ? `≈ ${Math.floor(g / 7)} hafta ${g % 7} gün` : ''}</span>
+</div>
+<script is:inline>
+  document.querySelectorAll('.sayac[data-hedef]').forEach(function (el) {
+    var s = new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' });
+    var t = new Date(s);
+    var b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+    var g = Math.round((Date.parse(el.dataset.hedef + 'T00:00:00Z') - b) / 86400000);
+    el.querySelector('.sayac-sayi').textContent = Math.max(g, 0);
+    el.querySelector('.sayac-birim').textContent = g > 0 ? 'gün kaldı' : g === 0 ? 'Sınav bugün' : 'Sınav yapıldı';
+    el.querySelector('.sayac-hafta').textContent = g > 0 ? '≈ ' + Math.floor(g / 7) + ' hafta ' + (g % 7) + ' gün' : '';
+  });
+</script>

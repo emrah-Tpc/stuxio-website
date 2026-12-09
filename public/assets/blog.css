@@ -86,3 +86,30 @@
     .bnav .btn { --h: 32px; padding: 0 0.7rem; font-size: 0.8rem; }
     .indir-kutusu { padding: var(--sp-5); }
 }
+
+/* ── Sınav sayacı ──────────────────────────────────────────────────────── */
+.sinav-sayfa { max-width: 760px; padding-top: clamp(40px, 6vw, 88px); padding-bottom: var(--sp-8); }
+.sinav-sayfa h1 { font-size: clamp(2rem, 1.35rem + 2.2vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.12; }
+.sinav-sayfa h2 { margin: var(--sp-8) 0 var(--sp-4); font-size: 1.35rem; letter-spacing: -0.02em; }
+.sinav-sayfa .doc { padding: 0; max-width: none; }
+.sinav-sayfa .doc h3 { margin-top: var(--sp-5); }
+/* Uygulamadaki sayaç dili: kehribar mono rakam, altında kıl çizgi. */
+.sayac { display: grid; gap: var(--sp-2); margin: var(--sp-7) 0 0; padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line-2); }
+.sayac-sayi { font: 500 clamp(5rem, 3rem + 12vw, 10rem)/0.9 var(--mono); letter-spacing: -0.04em; color: var(--focus); font-variant-numeric: tabular-nums; }
+.sayac-birim { font-size: 1.3rem; font-weight: 600; color: var(--text); }
+.sayac-hafta { font: 450 0.85rem/1.4 var(--mono); color: var(--text-3); }
+.kaynak { color: var(--text-3); margin-top: var(--sp-3); line-height: 1.6; }
+.kaynak a { color: var(--brand-2); }
+.gomu-kod { background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: var(--sp-4); overflow-x: auto; margin: var(--sp-4) 0 var(--sp-3); }
+.gomu-kod code { font: 0.8rem/1.6 var(--mono); color: var(--text-2); white-space: pre-wrap; word-break: break-all; }
+.diger-sayaclar { display: grid; gap: var(--sp-2); margin-top: var(--sp-7); }
+.diger-sayaclar a { color: var(--brand-2); }
+
+/* Gömülü sayaç (iframe içinde, 320×150). */
+.gomulu { background: var(--bg); padding: 14px 16px; min-height: 0; }
+.gomulu-baslik { font: 500 0.72rem/1.3 var(--mono); color: var(--text-3); }
+.sayac.kucuk { margin: 6px 0 4px; padding: 0; border: 0; gap: 2px; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
+.sayac.kucuk .sayac-sayi { font-size: 3.2rem; }
+.sayac.kucuk .sayac-birim { font-size: 1rem; }
+.sayac.kucuk .sayac-hafta { grid-column: 1 / -1; font-size: 0.72rem; }
+.gomulu-imza { font: 500 0.72rem/1 var(--mono); color: var(--brand-2); text-decoration: none; }

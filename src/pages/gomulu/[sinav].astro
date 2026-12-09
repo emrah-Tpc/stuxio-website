@@ -1,0 +1,20 @@
+---
+// Başka sitelere <iframe> ile gömülen küçük sayaç. Arama motorunda listelenmez;
+// tek bağlantı ana sayfaya döner (gömen sitelerden gelen ziyaret ve marka görünürlüğü).
+import Sayac from '../../components/Sayac.astro';
+import { SINAVLAR, gunYaz, type Sinav } from '../../lib/sinavlar';
+export function getStaticPaths() {
+  return SINAVLAR.map((s) => ({ params: { sinav: s.anahtar }, props: { s } }));
+}
+const { s } = Astro.props as { s: Sinav };
+---
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>{s.yil} {s.ad} sayacı</title>
+<link rel="canonical" href={`https://stuxio.net/${s.anahtar}-kac-gun-kaldi`}>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/blog.css"></head>
+<body class="gomulu">
+  <p class="gomulu-baslik">{s.yil} {s.ad} · {gunYaz(s.ilkGun)}</p>
+  <Sayac hedef={s.ilkGun} kucuk />
+  <a class="gomulu-imza" href={`https://stuxio.net/${s.anahtar}-kac-gun-kaldi`} target="_blank" rel="noopener">Stuxio sınav sayacı</a>
+</body></html>

@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Sayac from '../components/Sayac.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+import { SINAVLAR, gunYaz, type Sinav } from '../lib/sinavlar';
+
+export function getStaticPaths() {
+  return SINAVLAR.map((s) => ({ params: { sinav: s.anahtar }, props: { s } }));
+}
+const { s } = Astro.props as { s: Sinav };
+const yol = `/${s.anahtar}-kac-gun-kaldi`;
+const baslik = `${s.yil} ${s.ad}'ye kaç gün kaldı?`;
+const desc = `${s.yil} ${s.ad} sayacı: ${gunYaz(s.ilkGun)} tarihine kalan gün, oturum tarihleri ve sitene ekleyebileceğin ücretsiz sayaç.`;
+const gomuKod = `<iframe src="https://stuxio.net/gomulu/${s.anahtar}" width="320" height="150" style="border:0" title="${s.ad} sayacı" loading="lazy"></iframe>`;
+const digerleri = SINAVLAR.filter((x) => x.anahtar !== s.anahtar);
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'Event', name: `${s.yil} ${s.ad}`, startDate: s.ilkGun, endDate: s.oturumlar[s.oturumlar.length - 1].tarih,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+    location: { '@type': 'Place', name: 'Türkiye geneli sınav merkezleri', address: { '@type': 'PostalAddress', addressCountry: 'TR' } },
+    organizer: { '@type': 'Organization', name: s.anahtar === 'lgs' ? 'Millî Eğitim Bakanlığı' : 'ÖSYM', url: s.kaynak.url } },
+];
+---
+<Base title={baslik} description={desc} path={yol} jsonLd={jsonLd}>
+  <section class="container sinav-sayfa">
+    <p class="kirinti t-meta">Sınav sayaçları <span aria-hidden="true">/</span> {s.ad}</p>
+    <h1>{baslik}</h1>
+    <p class="blog-lead">{s.uzunAd}: <strong>{gunYaz(s.ilkGun)}</strong></p>
+
+    <Sayac hedef={s.ilkGun} />
+
+    <h2>Oturum tarihleri</h2>
+    <div class="doc"><table>
+      <thead><tr><th>Oturum</th><th>Tarih</th></tr></thead>
+      <tbody>
+        {s.oturumlar.map((o) => <tr><td>{o.ad}</td><td>{gunYaz(o.tarih)}</td></tr>)}
+        {s.sonuc && <tr><td>Sonuçlar</td><td>{gunYaz(s.sonuc)}</td></tr>}
+      </tbody>
+    </table></div>
+    <p class="kaynak t-meta">Kaynak: <a href={s.kaynak.url} rel="noopener" target="_blank">{s.kaynak.ad}</a>. Tarih değişirse bu sayfa güncellenir; kesin bilgi için resmî duyuruyu esas al.</p>
+
+    <h2>Sık sorulanlar</h2>
+    <div class="doc">
+      {s.sss.map((q) => <><h3>{q.s}</h3><p>{q.c}</p></>)}
+    </div>
+
+    <h2>Sayacı sitene ekle</h2>
+    <p class="blog-lead">Okulunun, dershanenin ya da blogunun sayfasına bu kodu yapıştır; sayaç her gün kendiliğinden güncellenir.</p>
+    <pre class="gomu-kod"><code>{gomuKod}</code></pre>
+    <button class="btn btn-ghost btn-sm" type="button" data-kopyala={gomuKod}>Kodu kopyala</button>
+
+    <IndirKutusu
+      baslik={`Kalan ${s.ad} günlerini ölçerek geçir.`}
+      metin="Stuxio'da sınav sayacı ana ekranında durur; her gün kaç saat çalıştığını ders ders görürsün."
+      kaynak={`sayac-${s.anahtar}`} />
+
+    <nav class="diger-sayaclar" aria-label="Diğer sayaçlar">
+      {digerleri.map((d) => <a href={`/${d.anahtar}-kac-gun-kaldi`}>{d.yil} {d.ad}'ye kaç gün kaldı?</a>)}
+    </nav>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('[data-kopyala]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        navigator.clipboard.writeText(b.dataset.kopyala).then(function () { b.textContent = 'Kopyalandı'; });
+      });
+    });
+  </script>
+</Base>

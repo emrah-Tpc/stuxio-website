@@ -4,6 +4,7 @@
 // <priority> ve <changefreq> bilerek yok: Google ikisini de yok sayıyor.
 import { execFileSync } from 'node:child_process';
 import { yayindakiYazilar, isoGun } from '../lib/yazilar';
+import { SINAVLAR } from '../lib/sinavlar';
 
 const SITE = 'https://stuxio.net';
 const STATIK: [string, string][] = [
@@ -25,6 +26,7 @@ export async function GET() {
   const yazilar = (await yayindakiYazilar()).filter((y) => !y.data.draft);
   const satirlar: { loc: string; lastmod?: string }[] = [
     ...STATIK.map(([dosya, yol]) => ({ loc: SITE + yol, lastmod: gitTarihi(dosya) })),
+    ...SINAVLAR.map((x) => ({ loc: `${SITE}/${x.anahtar}-kac-gun-kaldi`, lastmod: gitTarihi('src/lib/sinavlar.ts') })),
   ];
   if (yazilar.length) {
     satirlar.push({ loc: `${SITE}/blog`, lastmod: isoGun(yazilar[0].data.updated ?? yazilar[0].data.date) });
