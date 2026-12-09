@@ -1,0 +1,126 @@
+---
+// LGS puan hesaplama: net, ağırlıklı net ve TAHMİNİ PUAN ARALIĞI. Hesap tarayıcıda, hiçbir şey gönderilmez.
+import Base from '../layouts/Base.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+import { LGS_KATSAYI, LGS_SORU, LGS_AGIRLIK } from '../lib/lgs-puan';
+
+const bolumler = [
+  { baslik: 'Sözel bölüm', testler: [['tr', 'Türkçe'], ['ink', 'T.C. İnkılap Tarihi ve Atatürkçülük'], ['din', 'Din Kültürü ve Ahlak Bilgisi'], ['dil', 'Yabancı Dil']] },
+  { baslik: 'Sayısal bölüm', testler: [['mat', 'Matematik'], ['fen', 'Fen Bilimleri']] },
+] as const;
+
+const sss = [
+  { s: 'LGS puanı nasıl hesaplanır?', c: 'Her testte net, doğru sayısından yanlış sayısının üçte biri çıkarılarak bulunur; yani 3 yanlış 1 doğruyu götürür. MEB netleri o yılın ortalama ve standart sapmasıyla standart puana çevirir, ağırlık katsayılarıyla toplar ve 100–500 aralığına dönüştürür.' },
+  { s: 'LGS ders katsayıları nedir?', c: 'MEB\'in 2026 raporuna göre Türkçe, Matematik ve Fen Bilimleri 4; T.C. İnkılap Tarihi ve Atatürkçülük, Din Kültürü ve Ahlak Bilgisi ve Yabancı Dil 1 katsayılıdır.' },
+  { s: 'Neden tek bir puan değil de aralık gösteriliyor?', c: 'MEB, puanı hesaplamak için gereken test ortalamalarını ve standart sapmalarını yayımlamıyor. Bu yüzden netten puana kesin dönüşüm dışarıdan yapılamaz; tek sayı veren her hesaplayıcı da tahmin yapar. Biz tahminin belirsizliğini aralık olarak gösteriyoruz.' },
+  { s: 'Tam puan için kaç net gerekir?', c: '90 sorunun tamamını doğru yanıtlamak, yani 90 net gerekir. 2026 sınavında 452 öğrenci 500 tam puan aldı.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'LGS puan hesaplama', url: 'https://stuxio.net/lgs-puan-hesaplama', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
+];
+const desc = 'LGS doğru-yanlış sayılarını gir; ders netlerin, MEB katsayılarıyla ağırlıklı netin ve tahmini puan aralığın anında hesaplansın. 3 yanlış 1 doğruyu götürür.';
+---
+<Base title="LGS puan hesaplama 2027: net ve tahmini puan aralığı" description={desc} path="/lgs-puan-hesaplama" jsonLd={jsonLd}>
+  <section class="container hesap-sayfa">
+    <p class="kirinti t-meta">Sınav araçları <span aria-hidden="true">/</span> LGS</p>
+    <h1>LGS puan hesaplama</h1>
+    <p class="blog-lead">Doğru ve yanlış sayılarını gir; netlerin, ağırlıklı netin ve tahmini puan aralığın anında hesaplanır. Girdiklerin bu cihazdan çıkmaz.</p>
+    <p class="uyari">Puan tahminidir, resmî değildir. MEB test ortalamalarını yayımlamadığı için tek sayı yerine aralık gösteriyoruz.</p>
+
+    <form class="hesap" id="hesap" autocomplete="off" onsubmit="return false">
+      <div class="hesap-girdi">
+        {bolumler.map((b) => (
+          <fieldset>
+            <legend>{b.baslik}</legend>
+            <div class="satir satir-bas" aria-hidden="true"><span></span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>
+            {b.testler.map(([id, ad]) => (
+              <div class="satir" data-test={id}>
+                <label for={`d-${id}`}>{ad} <small>{LGS_SORU[id]} soru · katsayı {LGS_AGIRLIK[id]}</small></label>
+                <input id={`d-${id}`} type="number" inputmode="numeric" min="0" max={LGS_SORU[id]} placeholder="0" aria-label={`${ad} doğru`} />
+                <input id={`y-${id}`} type="number" inputmode="numeric" min="0" max={LGS_SORU[id]} placeholder="0" aria-label={`${ad} yanlış`} />
+                <output id={`n-${id}`}>0</output>
+              </div>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+
+      <aside class="hesap-sonuc" id="sonuc" aria-live="polite">
+        <p class="t-meta">Sonuç</p>
+        <dl class="lgs-sonuc">
+          <div><dt>Toplam net</dt><dd id="toplam">0</dd></div>
+          <div><dt>Ağırlıklı net <small>en fazla 270</small></dt><dd id="agirlikli">0</dd></div>
+          <div class="ana"><dt>Tahmini puan</dt><dd id="aralik">—</dd></div>
+        </dl>
+        <p class="dipnot">Aralık, MEB'in açıklamadığı iki bilinmeyene dair iki uç varsayımdan gelir. Net arttıkça aralık daralır.</p>
+        <button type="reset" class="btn btn-ghost btn-sm">Temizle</button>
+      </aside>
+      <a class="mini-sonuc" href="#sonuc" hidden><span id="mini-metin"></span><span class="arr">↓</span></a>
+    </form>
+
+    <h2>Nasıl hesaplanıyor?</h2>
+    <div class="doc">
+      <p>Yöntem MEB'in <a href="https://www.meb.gov.tr/2026-lgs-kapsaminda-merkezi-sinav-raporu-yayimlandi/haber/41333/tr" rel="noopener" target="_blank">2026 Merkezî Sınav Raporu</a>'ndaki formüldür: net bulunur, standart puana çevrilir, aşağıdaki katsayılarla toplanır ve 100–500 aralığına dönüştürülür. Standart puan için gereken ortalama ve standart sapma yayımlanmadığından, raporda yer alan madde güçlüğü ve güvenirlik değerlerinden tahmin edilir.</p>
+      <table>
+        <thead><tr><th>Test</th><th>Soru</th><th>Katsayı</th></tr></thead>
+        <tbody>
+          <tr><td>Türkçe</td><td>20</td><td>4</td></tr>
+          <tr><td>Matematik</td><td>20</td><td>4</td></tr>
+          <tr><td>Fen Bilimleri</td><td>20</td><td>4</td></tr>
+          <tr><td>T.C. İnkılap Tarihi ve Atatürkçülük</td><td>10</td><td>1</td></tr>
+          <tr><td>Din Kültürü ve Ahlak Bilgisi</td><td>10</td><td>1</td></tr>
+          <tr><td>Yabancı Dil</td><td>10</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <p class="dim">Kaynak: MEB 2026 LGS Kapsamında Merkezî Sınav Raporu, Tablo 7.</p>
+
+      <h2>Sık sorulanlar</h2>
+      {sss.map((q) => <><h3>{q.s}</h3><p>{q.c}</p></>)}
+    </div>
+
+    <IndirKutusu
+      baslik="Netler, düzenli çalışılan saatlerle artar."
+      metin="Stuxio her dersi ne kadar çalıştığını tutar; Matematik'e mi Türkçe'ye mi az zaman ayırdığını haftalık grafikte görürsün."
+      kaynak="lgs-puan" />
+
+    <nav class="diger-sayaclar" aria-label="İlgili araçlar">
+      <a href="/lgs-kac-gun-kaldi">LGS'ye kaç gün kaldı?</a>
+      <a href="/yks-puan-hesaplama">YKS puan hesaplama</a>
+    </nav>
+  </section>
+
+  <script is:inline define:vars={{ K: LGS_KATSAYI, SORU: LGS_SORU, W: LGS_AGIRLIK }}>
+    var form = document.getElementById('hesap');
+    var fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+    function sayi(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
+    function puan(k, net) {
+      var p = k.sabit;
+      Object.keys(k.k).forEach(function (t) { p += k.k[t] * net[t]; });
+      return Math.round(Math.min(Math.max(p, 100), 500));
+    }
+    function hesapla() {
+      var net = {}, toplam = 0, agirlikli = 0, girildi = false;
+      Object.keys(SORU).forEach(function (t) {
+        var d = Math.min(sayi('d-' + t), SORU[t]);
+        var y = Math.min(sayi('y-' + t), SORU[t] - d);
+        net[t] = d - y / 3;
+        if (d || y) girildi = true;
+        toplam += net[t]; agirlikli += W[t] * net[t];
+        document.getElementById('n-' + t).textContent = (d || y) ? fmt.format(net[t]) : '0';
+        document.querySelector('[data-test="' + t + '"]').classList.toggle('asim', sayi('d-' + t) + sayi('y-' + t) > SORU[t]);
+      });
+      document.getElementById('toplam').textContent = fmt.format(toplam);
+      document.getElementById('agirlikli').textContent = fmt.format(agirlikli);
+      var a = puan(K.alt, net), b = puan(K.ust, net), lo = Math.min(a, b), hi = Math.max(a, b);
+      var metin = !girildi ? '—' : lo === hi ? String(lo) : lo + '–' + hi;
+      document.getElementById('aralik').textContent = metin;
+      var mini = document.querySelector('.mini-sonuc');
+      document.getElementById('mini-metin').textContent = girildi ? fmt.format(toplam) + ' net · ≈ ' + metin + ' puan' : '';
+      mini.hidden = !girildi;
+    }
+    form.addEventListener('input', hesapla);
+    form.addEventListener('reset', function () { setTimeout(hesapla, 0); });
+    hesapla();
+  </script>
+</Base>

@@ -171,3 +171,9 @@
     .mini-sonuc .arr { color: var(--focus); }
     .hesap-sayfa { padding-bottom: calc(var(--sp-8) + 64px); }
 }
+.lgs-sonuc { display: grid; gap: 0; margin: 0; }
+.lgs-sonuc > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); padding: 12px 0; border-top: 1px solid var(--line); }
+.lgs-sonuc dt { color: var(--text-2); font-size: 0.92rem; }
+.lgs-sonuc dt small { display: block; color: var(--text-3); font: 0.7rem/1.4 var(--mono); }
+.lgs-sonuc dd { margin: 0; font: 500 1.05rem var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.lgs-sonuc .ana dd { font-size: 1.6rem; color: var(--focus); }

@@ -56,6 +56,7 @@ const jsonLd = [
 
     <nav class="diger-sayaclar" aria-label="Diğer sayaçlar">
       {s.anahtar === 'yks' && <a href="/yks-puan-hesaplama">YKS puan hesaplama: netlerinle tahmini puanın</a>}
+      {s.anahtar === 'lgs' && <a href="/lgs-puan-hesaplama">LGS puan hesaplama: netlerinle tahmini puan aralığın</a>}
       {digerleri.map((d) => <a href={`/${d.anahtar}-kac-gun-kaldi`}>{d.yil} {d.ad}'ye kaç gün kaldı?</a>)}
     </nav>
   </section>
