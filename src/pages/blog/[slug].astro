@@ -19,6 +19,7 @@ const { Content, headings } = await render(yazi);
 const html = yazi.rendered?.html ? yaziHtml(yazi.rendered.html) : null;
 const kat = KATEGORILER[category];
 const yol = `/blog/${yazi.id}`;
+const kapak = cover ?? `/blog/kapak/${yazi.id}.png`;
 const icindekiler = headings.filter((h) => h.depth === 2);
 
 // İlgili yazılar: önce aynı kategori, yetmezse en yeniler. En fazla 3.
@@ -39,7 +40,7 @@ const jsonLd = [
     dateModified: isoGun(updated ?? date),
     inLanguage: 'tr',
     mainEntityOfPage: `https://stuxio.net${yol}`,
-    image: `https://stuxio.net${cover ?? '/assets/brand/og-cover.jpg'}`,
+    image: `https://stuxio.net${kapak}`,
     author: author === 'Stuxio ekibi'
       ? { '@type': 'Organization', name: 'Stuxio', url: 'https://stuxio.net/' }
       : { '@type': 'Person', name: author },
@@ -56,7 +57,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={title} description={description} path={yol} ogType="article" ogImage={cover} noindex={draft} jsonLd={jsonLd}>
+<Base title={title} description={description} path={yol} ogType="article" ogImage={kapak} noindex={draft} jsonLd={jsonLd}>
   <article class="container yazi">
     <header class="yazi-bas">
       <p class="kirinti t-meta"><a href="/blog">Blog</a> <span aria-hidden="true">/</span> <a href={`/blog/kategori/${category}`}>{kat.ad}</a></p>

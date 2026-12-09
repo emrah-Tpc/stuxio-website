@@ -4,6 +4,7 @@ description: "YKS'de 4 yanlış 1 doğruyu götürür. Rastgele işaretlemenin b
 date: 2026-12-28
 category: yks
 author: Stuxio ekibi
+kapakVurgu: "4:1"
 draft: true
 ---
 

@@ -4,6 +4,7 @@ description: "Herkese uyan tek bir saat yok; ama doğru sayıyı bulmanın yolu 
 date: 2026-12-21
 category: calisma-teknikleri
 author: Stuxio ekibi
+kapakVurgu: "?:??"
 draft: true
 ---
 

@@ -4,6 +4,7 @@ description: "Pomodoro, çalışmayı kısa ve kesintisiz bloklara bölüp arala
 date: 2026-12-30
 category: calisma-teknikleri
 author: Stuxio ekibi
+kapakVurgu: "25+5"
 draft: true
 ---
 

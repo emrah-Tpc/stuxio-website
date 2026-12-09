@@ -36,7 +36,8 @@ content:
             - { value: odak-motivasyon, label: Odak ve motivasyon }
             - { value: tercih, label: Tercih }
       - { name: author, label: Yazar, type: string, default: Stuxio ekibi }
-      - { name: cover, label: Kapak görseli, type: image }
+      - { name: kapakVurgu, label: "Kapak rakamı (isteğe bağlı, en çok 10 karakter; ör. 25+5, 4:1)", type: string }
+      - { name: cover, label: "Kapak görseli (boşsa kapak otomatik üretilir)", type: image }
       - { name: coverAlt, label: Kapak görseli açıklaması, type: string }
       - { name: draft, label: "Taslak (işaretliyken yayınlanmaz)", type: boolean, default: true }
       - { name: body, label: Yazı, type: rich-text }

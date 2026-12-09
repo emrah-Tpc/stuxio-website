@@ -18,6 +18,9 @@ const blog = defineCollection({
     author: z.string().default('Stuxio ekibi'),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    // Otomatik kapakta başlığın üstünde büyük kehribar yazılan kısa sayı/sembol (ör. "25+5", "4:1").
+    // Boş bırakılırsa kapak yalnız başlıkla üretilir. cover verilirse otomatik kapak kullanılmaz.
+    kapakVurgu: z.string().max(10).optional(),
     draft: z.boolean().default(true),
   }),
 });

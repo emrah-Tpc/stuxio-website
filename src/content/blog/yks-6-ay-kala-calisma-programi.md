@@ -4,6 +4,7 @@ description: "2027 YKS'ye yaklaşık 27 hafta var. Kalan süreyi üç döneme ay
 date: 2026-12-14
 category: yks
 author: Stuxio ekibi
+kapakVurgu: "27 hafta"
 draft: true
 ---
 

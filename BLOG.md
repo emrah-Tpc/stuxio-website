@@ -36,3 +36,15 @@ Ayar değişmeden birleştirilirse site boş/yanlış yayınlanır.
 3. Cloudflare yeniden derler, yazı yayında; sitemap ve RSS kendiliğinden güncellenir.
 
 Her yazının sonuna tek bir indirme kutusu otomatik eklenir (`/indir?k=blog-<adres>`).
+
+## Kapak görselleri (otomatik)
+
+Her yazının kapağı derlemede kendiliğinden üretilir: `/blog/kapak/<adres>.png` (1200×630).
+Paylaşım kartında (WhatsApp, X, Instagram), Google Discover'da ve şema görselinde bu kullanılır.
+
+- Kapakta: Stuxio simgesi, kategori, zaman cetveli çizgisi, başlık.
+- `kapakVurgu` (isteğe bağlı, en çok 10 karakter): başlığın üstünde büyük kehribar yazılan sayı ya da
+  sembol. Yazının tek akılda kalan sayısı olmalı: `25+5`, `4:1`, `27 hafta`. Uydurma istatistik yazılmaz.
+- `cover` verilirse otomatik kapak yerine o görsel kullanılır (gerçekten bir şey anlatan görsel için).
+- Üretici: `src/lib/kapak.ts`. Yazı tipleri sistemden değil `public/assets/fonts/` dosyalarından
+  okunup vektöre çevrilir; Cloudflare derleme sunucusunda da aynı çıkar. Paketler: `sharp`, `fontkitten`.
