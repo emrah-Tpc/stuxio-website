@@ -28,6 +28,7 @@ export async function GET() {
     ...STATIK.map(([dosya, yol]) => ({ loc: SITE + yol, lastmod: gitTarihi(dosya) })),
     { loc: `${SITE}/yks-puan-hesaplama`, lastmod: gitTarihi('src/lib/yks-puan.ts') },
     { loc: `${SITE}/lgs-puan-hesaplama`, lastmod: gitTarihi('src/lib/lgs-puan.ts') },
+    { loc: `${SITE}/haftalik-calisma-plani`, lastmod: gitTarihi('src/pages/haftalik-calisma-plani.astro') },
     ...SINAVLAR.map((x) => ({ loc: `${SITE}/${x.anahtar}-kac-gun-kaldi`, lastmod: gitTarihi('src/lib/sinavlar.ts') })),
   ];
   if (yazilar.length) {

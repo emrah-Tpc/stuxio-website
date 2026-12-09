@@ -77,6 +77,8 @@ LGS'ye hazırlanırken okul devam ediyor; şablon buna göre kurulur. Aşağıda
 | Cumartesi | **Deneme** | Deneme analizi | — |
 | Pazar | Analizden çıkan konular | Gelecek haftanın planı | — |
 
+Bu haftayı [haftalık plan aracında](/haftalik-calisma-plani?sablon=lgs) kendi saatlerine göre düzenleyip yazdırabilir, görsel olarak kaydedebilir ya da takvimine ekleyebilirsin.
+
 Şablonun mantığı:
 
 1. **Her gün en az bir blok 4 katsayılı derslerden.** Türkçe paragraf ve Matematik soru çözümü, haftada bir uzun oturum yerine her gün az da olsa yapıldığında daha düzenli ilerler.

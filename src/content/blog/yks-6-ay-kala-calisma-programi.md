@@ -70,6 +70,8 @@ Her hafta aynı iskelet, içi o haftanın konularıyla dolar. Aşağıdaki tablo
 | Cumartesi | **Deneme** | Deneme analizi | — |
 | Pazar | Hafif: eksik konu listesi + gelecek haftanın planı | — | — |
 
+Bu haftayı [haftalık plan aracında](/haftalik-calisma-plani?sablon=yks) kendi saatlerine göre düzenleyip yazdırabilir, görsel olarak kaydedebilir ya da takvimine ekleyebilirsin.
+
 Şablonun iki sabit kuralı var:
 
 1. **Deneme günü dokunulmaz.** Deneme, analizi yapılmadıkça yalnızca bir sayıdır. Analiz aynı gün ya da ertesi sabah yapılır.

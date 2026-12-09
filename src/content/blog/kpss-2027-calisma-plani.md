@@ -78,6 +78,8 @@ Aşağıdaki tablo bir **örnek**: blok sayısını kendi iş ya da ders saatine
 | Cumartesi | Uzun blok: haftanın zayıf konusu | Soru çözümü |
 | Pazar | Deneme (2. dönemden itibaren) ya da tekrar | Gelecek haftanın planı |
 
+Bu haftayı [haftalık plan aracında](/haftalik-calisma-plani?sablon=kpss) kendi saatlerine göre düzenleyip yazdırabilir, görsel olarak kaydedebilir ya da takvimine ekleyebilirsin.
+
 Şablonun mantığı:
 
 1. **Her akşam bir Genel Kültür, bir Genel Yetenek bloğu.** P3'te ikisi eşit; birini haftalarca bırakmak, açığı sona biriktirir.

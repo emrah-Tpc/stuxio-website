@@ -1,0 +1,382 @@
+---
+// Haftalık çalışma planı aracı. Her şey tarayıcıda: plan bu cihazda (localStorage) saklanır,
+// hiçbir yere gönderilmez. Dışa aktarma: yazdır/PDF (print CSS), PNG (canvas), takvim (.ics).
+// ?sablon=yks|lgs|kpss → kayıtlı plan yoksa o örnek hafta yüklenir (blog yazılarından bağlantı).
+import Base from '../layouts/Base.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+
+const sss = [
+  { s: 'Haftalık çalışma planı nasıl hazırlanır?', c: 'Önce haftada gerçekten kaç saat çalışabildiğini belirle, sonra bu süreyi derslere puana etkisine ve kendi eksiklerine göre dağıt. Her güne 2–3 blok koy, haftada bir deneme ve bir tekrar günü ayır, Pazar günü gelecek haftayı planla.' },
+  { s: 'Planım kaydediliyor mu?', c: 'Plan yalnız bu tarayıcıda saklanır; sayfayı kapatıp açtığında kaldığın yerden devam edersin. Hiçbir sunucuya gönderilmez. Başka bir cihazda kullanmak için görsel ya da takvim dosyası olarak indir.' },
+  { s: 'Planı telefonumun takvimine nasıl eklerim?', c: '"Takvime ekle" düğmesi bir .ics dosyası indirir. Dosyayı açtığında iPhone Takvim, Google Takvim ya da Outlook blokları seçtiğin hafta sayısı boyunca her hafta tekrarlayan etkinlikler olarak ekler.' },
+  { s: 'Örnek haftalar nereden geliyor?', c: 'YKS, LGS ve KPSS örnekleri blog yazılarımızdaki haftalık şablonlardan alındı. Başlangıç saatleri ve blok süreleri varsayılandır; kendi okul ya da iş saatine göre değiştir.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Haftalık çalışma planı', url: 'https://stuxio.net/haftalik-calisma-plani', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
+];
+const desc = 'Haftalık ders çalışma planını hazırla: YKS, LGS ve KPSS için örnek haftalar, saat saat bloklar, ders dağılımı. PDF, görsel ya da takvim olarak indir. Ücretsiz.';
+---
+<Base title="Haftalık çalışma planı hazırla: PDF, görsel ve takvim olarak indir" description={desc} path="/haftalik-calisma-plani" jsonLd={jsonLd}>
+  <section class="container plan-sayfa">
+    <p class="kirinti t-meta">Araçlar <span aria-hidden="true">/</span> Çalışma planı</p>
+    <h1>Haftalık çalışma planı</h1>
+    <p class="blog-lead">Sınavını seç, örnek haftadan başla ya da boş bir haftayı kendin doldur. Saatler mola payıyla kendiliğinden hesaplanır; bitince yazdır, görsel olarak kaydet ya da takvimine ekle. Plan bu cihazda kalır.</p>
+
+    <div class="plan-arac" role="group" aria-label="Plan ayarları">
+      <label>Sınav
+        <select id="sinav">
+          <option value="yks">YKS</option>
+          <option value="lgs">LGS</option>
+          <option value="kpss">KPSS</option>
+          <option value="diger">Diğer</option>
+        </select>
+      </label>
+      <label>Bloklar arası mola
+        <span class="birimli"><input id="mola" type="number" inputmode="numeric" min="0" max="60" step="5" value="10" /> dk</span>
+      </label>
+      <button type="button" class="btn btn-ghost btn-sm" id="ornek">Örnek haftayı yükle</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="temizle">Haftayı boşalt</button>
+    </div>
+
+    <details class="plan-dersler">
+      <summary>Dersleri düzenle</summary>
+      <ul id="ders-listesi"></ul>
+      <button type="button" class="btn btn-ghost btn-sm" id="ders-ekle">+ Ders ekle</button>
+    </details>
+
+    <div class="plan-govde">
+      <div class="plan-hafta" id="hafta" aria-live="off">
+        <noscript><p>Bu araç JavaScript ile çalışır.</p></noscript>
+      </div>
+
+      <aside class="plan-ozet" aria-live="polite">
+        <p class="t-meta">Bu hafta</p>
+        <p class="po-toplam"><span id="toplam">0 dk</span><small id="ortalama"></small></p>
+        <ul id="dagilim" class="po-dagilim"></ul>
+        <div class="plan-disa">
+          <button type="button" class="btn btn-primary btn-sm" id="yazdir">Yazdır / PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="gorsel">Görsel olarak indir</button>
+          <div class="pd-takvim">
+            <button type="button" class="btn btn-ghost btn-sm" id="takvim">Takvime ekle (.ics)</button>
+            <label><select id="hafta-sayisi" aria-label="Kaç hafta tekrarlansın">
+              <option value="4">4 hafta</option>
+              <option value="8" selected>8 hafta</option>
+              <option value="12">12 hafta</option>
+              <option value="26">26 hafta</option>
+            </select></label>
+          </div>
+        </div>
+        <p class="dipnot" id="durum" role="status"></p>
+      </aside>
+    </div>
+
+    <!-- Yazdırma görünümü: ekranda gizli, yalnız @media print'te görünür -->
+    <div id="yazdir-alan" class="yazdir-alan" aria-hidden="true"></div>
+
+    <div class="doc plan-doc">
+      <h2>Planı kurarken</h2>
+      <ul>
+        <li><strong>Önce gerçek süreyi bil.</strong> Plana yazdığın saat, gerçekten çalışabildiğin saatten fazlaysa plan ilk hafta dağılır. Ölçmenin yolu: <a href="/blog/gunde-kac-saat-ders-calismali">Günde kaç saat ders çalışmalı?</a></li>
+        <li><strong>Zamanı puana etkisine göre dağıt.</strong> Sağdaki ders dağılımı, hangi derse ne kadar ayırdığını gösterir. LGS'de ağırlıklı netin büyük kısmı Türkçe, Matematik ve Fen'den gelir: <a href="/blog/lgs-5-ay-kala-calisma-plani">LGS'ye 5 ay kala</a>.</li>
+        <li><strong>Blokları 25+5 ya da 50+10 düzeninde kur.</strong> Mola süresini yukarıdan ayarlayabilirsin: <a href="/blog/pomodoro-teknigi-ders-calisma">Pomodoro tekniği</a>.</li>
+        <li><strong>Haftada bir deneme, bir tekrar.</strong> Deneme günü dokunulmaz; analizden çıkan konular bir sonraki haftanın planına girer: <a href="/blog/tyt-netleri-neden-artmiyor">Netim neden artmıyor?</a></li>
+      </ul>
+
+      <h2>Sık sorulanlar</h2>
+      {sss.map((q) => (<><h3>{q.s}</h3><p>{q.c}</p></>))}
+    </div>
+
+    <IndirKutusu
+      baslik="Planı yaptın; şimdi uygulandığını gör."
+      metin="Stuxio'da kronometreyi derse bağlarsın; gerçekten çalıştığın süre derslere kendiliğinden işlenir ve haftalık grafikte görünür. Ücretsiz başla."
+      kaynak="haftalik-plan"
+    />
+  </section>
+
+  <script>
+    import { GUNLER, GUN_KISA, RENKLER, DERSLER, SINAV_ADLARI, bosPlan, ornekPlan, zamanla, saatYazi, type Plan, type SinavAnahtari } from '../lib/plan';
+
+    const ANAHTAR = 'stuxio-haftalik-plan';
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
+    const el = (etiket: string, sinif?: string, metin?: string) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; if (metin != null) e.textContent = metin; return e; };
+
+    let plan: Plan;
+    const params = new URLSearchParams(location.search);
+    const sablon = params.get('sablon') as SinavAnahtari | null;
+    try { const k = localStorage.getItem(ANAHTAR); plan = k ? JSON.parse(k) : null as any; } catch { plan = null as any; }
+    const gecerliSablon = sablon && sablon !== 'diger' && sablon in DERSLER ? (sablon as Exclude<SinavAnahtari, 'diger'>) : null;
+    const kayitliDolu = !!plan && plan.surum === 1 && plan.gunler.some((g) => g.bloklar.length);
+    let ilkMesaj = '';
+    if (!plan || plan.surum !== 1 || (gecerliSablon && !kayitliDolu)) plan = gecerliSablon ? ornekPlan(gecerliSablon) : bosPlan('yks');
+    else if (gecerliSablon) ilkMesaj = `Kayıtlı planın açıldı. ${SINAV_ADLARI[gecerliSablon]} örnek haftası için sınavı ${SINAV_ADLARI[gecerliSablon]} seçip "Örnek haftayı yükle"ye bas.`;
+
+    const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(plan)); } catch {} };
+    const dersBul = (id: string) => plan.dersler.find((d) => d.id === id);
+    const durum = (m: string) => { $('#durum').textContent = m; };
+
+    // ── Çizim ────────────────────────────────────────────────────────────────
+    function ciz() {
+      ($('#sinav') as HTMLSelectElement).value = plan.sinav;
+      ($('#mola') as HTMLInputElement).value = String(plan.mola);
+      $<HTMLButtonElement>('#ornek').hidden = plan.sinav === 'diger';
+      dersleriCiz();
+      const hafta = $('#hafta'); hafta.replaceChildren();
+      plan.gunler.forEach((g, gi) => {
+        const kart = el('article', 'plan-gun'); kart.dataset.gun = String(gi);
+        const bas = el('header', 'pg-bas');
+        bas.append(el('h2', '', GUNLER[gi]));
+        const saat = el('label', 'pg-saat'); saat.append('Başlangıç ');
+        const giris = el('input') as HTMLInputElement; giris.type = 'time'; giris.value = g.baslangic; giris.dataset.alan = 'baslangic'; giris.setAttribute('aria-label', `${GUNLER[gi]} başlangıç saati`);
+        saat.append(giris); bas.append(saat, el('span', 'pg-toplam'));
+        kart.append(bas);
+        const liste = el('ol', 'pg-bloklar');
+        g.bloklar.forEach((bl, bi) => {
+          const li = el('li', 'blok'); li.dataset.blok = String(bi);
+          li.style.setProperty('--renk', RENKLER[dersBul(bl.ders)?.renk ?? 7]);
+          li.append(el('span', 'bl-saat'));
+          const sec = el('select') as HTMLSelectElement; sec.dataset.alan = 'ders'; sec.setAttribute('aria-label', 'Ders');
+          for (const d of plan.dersler) { const o = el('option', '', d.ad) as HTMLOptionElement; o.value = d.id; sec.append(o); }
+          if (!dersBul(bl.ders)) { const o = el('option', '', '(silinmiş ders)') as HTMLOptionElement; o.value = bl.ders; sec.append(o); }
+          sec.value = bl.ders;
+          const konu = el('input') as HTMLInputElement; konu.type = 'text'; konu.maxLength = 60; konu.placeholder = 'Konu (isteğe bağlı)'; konu.value = bl.konu; konu.dataset.alan = 'konu'; konu.setAttribute('aria-label', 'Konu');
+          const sure = el('span', 'birimli');
+          const sg = el('input') as HTMLInputElement; sg.type = 'number'; sg.inputMode = 'numeric'; sg.min = '5'; sg.max = '300'; sg.step = '5'; sg.value = String(bl.sure); sg.dataset.alan = 'sure'; sg.setAttribute('aria-label', 'Süre (dakika)');
+          sure.append(sg, ' dk');
+          const islem = el('span', 'bl-islem');
+          const yukari = el('button', 'bl-dugme', '↑') as HTMLButtonElement; yukari.type = 'button'; yukari.dataset.islem = 'yukari'; yukari.setAttribute('aria-label', 'Yukarı taşı'); yukari.disabled = bi === 0;
+          const asagi = el('button', 'bl-dugme', '↓') as HTMLButtonElement; asagi.type = 'button'; asagi.dataset.islem = 'asagi'; asagi.setAttribute('aria-label', 'Aşağı taşı'); asagi.disabled = bi === g.bloklar.length - 1;
+          const sil = el('button', 'bl-dugme bl-sil', '×') as HTMLButtonElement; sil.type = 'button'; sil.dataset.islem = 'sil'; sil.setAttribute('aria-label', 'Bloğu sil');
+          islem.append(yukari, asagi, sil);
+          li.append(sec, konu, sure, islem);
+          liste.append(li);
+        });
+        kart.append(liste);
+        const ekle = el('button', 'pg-ekle', '+ Blok ekle') as HTMLButtonElement; ekle.type = 'button'; ekle.dataset.islem = 'ekle';
+        kart.append(ekle);
+        hafta.append(kart);
+      });
+      guncelle();
+    }
+
+    function dersleriCiz() {
+      const ul = $('#ders-listesi'); ul.replaceChildren();
+      plan.dersler.forEach((d, i) => {
+        const li = el('li'); li.style.setProperty('--renk', RENKLER[d.renk]);
+        const renk = el('button', 'dr-renk') as HTMLButtonElement; renk.type = 'button'; renk.dataset.ders = String(i); renk.dataset.islem = 'renk'; renk.setAttribute('aria-label', `${d.ad} rengini değiştir`);
+        const ad = el('input') as HTMLInputElement; ad.value = d.ad; ad.maxLength = 30; ad.dataset.ders = String(i); ad.setAttribute('aria-label', 'Ders adı');
+        const sil = el('button', 'bl-dugme bl-sil', '×') as HTMLButtonElement; sil.type = 'button'; sil.dataset.ders = String(i); sil.dataset.islem = 'ders-sil'; sil.setAttribute('aria-label', `${d.ad} dersini sil`);
+        li.append(renk, ad, sil); ul.append(li);
+      });
+    }
+
+    // Odak kaybolmasın diye yazarken yeniden çizmiyoruz; yalnız saatler ve özet güncellenir.
+    function guncelle() {
+      const dkDers = new Map<string, number>(); let toplam = 0, aktifGun = 0;
+      plan.gunler.forEach((g, gi) => {
+        const kart = document.querySelector(`[data-gun="${gi}"]`)!;
+        const zaman = zamanla(g, plan.mola);
+        kart.querySelectorAll<HTMLElement>('.bl-saat').forEach((s, bi) => { s.textContent = `${zaman[bi].bas}–${zaman[bi].bit}`; });
+        const gunDk = g.bloklar.reduce((a, b) => a + b.sure, 0);
+        const son = zaman.at(-1)?.bit;
+        const tasma = son && son > '24:00';
+        kart.querySelector('.pg-toplam')!.textContent = gunDk ? saatYazi(gunDk) + (tasma ? ' · gece yarısını geçiyor' : '') : 'Boş gün';
+        kart.classList.toggle('tasiyor', !!tasma);
+        if (gunDk) aktifGun++;
+        toplam += gunDk;
+        for (const b of g.bloklar) dkDers.set(b.ders, (dkDers.get(b.ders) ?? 0) + b.sure);
+      });
+      $('#toplam').textContent = saatYazi(toplam);
+      $('#ortalama').textContent = aktifGun ? `çalışılan gün başına ${saatYazi(Math.round(toplam / aktifGun))}` : '';
+      const ul = $('#dagilim'); ul.replaceChildren();
+      const sirali = [...dkDers].sort((a, b) => b[1] - a[1]); const enCok = sirali[0]?.[1] ?? 1;
+      for (const [id, dk] of sirali) {
+        const d = dersBul(id); const li = el('li');
+        li.style.setProperty('--renk', RENKLER[d?.renk ?? 7]); li.style.setProperty('--oran', String(dk / enCok));
+        li.append(el('span', 'pd-ad', d?.ad ?? '—'), el('span', 'pd-dk', `${saatYazi(dk)} · %${Math.round((dk / toplam) * 100)}`), el('span', 'pd-cubuk'));
+        ul.append(li);
+      }
+      if (!sirali.length) ul.append(el('li', 'pd-bos', 'Henüz blok yok. Bir güne blok ekle ya da örnek haftayı yükle.'));
+      kaydet();
+    }
+
+    // ── Olaylar ──────────────────────────────────────────────────────────────
+    $('#hafta').addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement; const kart = t.closest<HTMLElement>('[data-gun]'); if (!kart) return;
+      const g = plan.gunler[+kart.dataset.gun!]; const li = t.closest<HTMLElement>('[data-blok]');
+      if (t.dataset.alan === 'baslangic') { if (t.value) g.baslangic = t.value; }
+      else if (li) {
+        const bl = g.bloklar[+li.dataset.blok!];
+        if (t.dataset.alan === 'konu') bl.konu = t.value;
+        if (t.dataset.alan === 'sure') { const v = Math.round(+t.value); if (v >= 5 && v <= 300) bl.sure = v; }
+        if (t.dataset.alan === 'ders') { bl.ders = t.value; li.style.setProperty('--renk', RENKLER[dersBul(t.value)?.renk ?? 7]); }
+      }
+      guncelle();
+    });
+    $('#hafta').addEventListener('click', (e) => {
+      const d = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-islem]'); if (!d) return;
+      const gi = +d.closest<HTMLElement>('[data-gun]')!.dataset.gun!; const g = plan.gunler[gi];
+      const bi = +(d.closest<HTMLElement>('[data-blok]')?.dataset.blok ?? -1);
+      const islem = d.dataset.islem;
+      if (islem === 'ekle') {
+        const son = g.bloklar.at(-1);
+        g.bloklar.push({ ders: son?.ders ?? plan.dersler[0]?.id ?? 'tekrar', konu: '', sure: son?.sure ?? 50 });
+      } else if (islem === 'sil') g.bloklar.splice(bi, 1);
+      else if (islem === 'yukari' && bi > 0) [g.bloklar[bi - 1], g.bloklar[bi]] = [g.bloklar[bi], g.bloklar[bi - 1]];
+      else if (islem === 'asagi' && bi < g.bloklar.length - 1) [g.bloklar[bi + 1], g.bloklar[bi]] = [g.bloklar[bi], g.bloklar[bi + 1]];
+      ciz();
+      // Odak, işlem yapılan yerin yakınında kalsın (klavye kullanıcıları için)
+      const kart = document.querySelector(`[data-gun="${gi}"]`)!;
+      const hedef = islem === 'ekle' ? kart.querySelector<HTMLElement>('.blok:last-child select')
+        : islem === 'sil' ? kart.querySelector<HTMLElement>('.pg-ekle')
+        : kart.querySelector<HTMLElement>(`[data-blok="${islem === 'yukari' ? bi - 1 : bi + 1}"] [data-islem="${islem}"]`) ?? kart.querySelector<HTMLElement>('.pg-ekle');
+      hedef?.focus();
+    });
+
+    $('#sinav').addEventListener('change', (e) => {
+      const yeni = (e.target as HTMLSelectElement).value as SinavAnahtari;
+      const dolu = plan.gunler.some((g) => g.bloklar.length);
+      if (dolu && !confirm(`Ders listesi ${SINAV_ADLARI[yeni]} için değişecek ve bu haftanın blokları silinecek. Devam edilsin mi?`)) { (e.target as HTMLSelectElement).value = plan.sinav; return; }
+      plan = bosPlan(yeni); ciz(); durum('');
+    });
+    $('#mola').addEventListener('input', (e) => { const v = +(e.target as HTMLInputElement).value; if (v >= 0 && v <= 60) { plan.mola = v; guncelle(); } });
+    $('#ornek').addEventListener('click', () => {
+      if (plan.sinav === 'diger') return;
+      if (plan.gunler.some((g) => g.bloklar.length) && !confirm('Örnek hafta, şu anki planın yerine geçecek. Devam edilsin mi?')) return;
+      plan = ornekPlan(plan.sinav); ciz(); durum('Örnek hafta yüklendi. Saatleri ve süreleri kendine göre değiştir.');
+    });
+    $('#temizle').addEventListener('click', () => {
+      if (!confirm('Bu haftanın bütün blokları silinecek. Devam edilsin mi?')) return;
+      plan.gunler.forEach((g) => (g.bloklar = [])); ciz(); durum('');
+    });
+
+    $('#ders-listesi').addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement; const d = plan.dersler[+t.dataset.ders!]; if (!d) return;
+      d.ad = t.value.trim() || 'Ders';
+      document.querySelectorAll<HTMLSelectElement>('#hafta select').forEach((s) => s.querySelectorAll('option').forEach((o) => { if (o.value === d.id) o.textContent = d.ad; }));
+      guncelle();
+    });
+    $('#ders-listesi').addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-islem]'); if (!b) return;
+      const i = +b.dataset.ders!; const d = plan.dersler[i];
+      if (b.dataset.islem === 'renk') { d.renk = (d.renk + 1) % RENKLER.length; ciz(); $<HTMLElement>(`#ders-listesi [data-ders="${i}"][data-islem="renk"]`).focus(); }
+      if (b.dataset.islem === 'ders-sil') {
+        const kullaniliyor = plan.gunler.some((g) => g.bloklar.some((x) => x.ders === d.id));
+        if (kullaniliyor && !confirm(`${d.ad} plandaki bloklarda kullanılıyor; o bloklar da silinecek. Devam edilsin mi?`)) return;
+        plan.gunler.forEach((g) => (g.bloklar = g.bloklar.filter((x) => x.ders !== d.id)));
+        plan.dersler.splice(i, 1); ciz();
+      }
+    });
+    $('#ders-ekle').addEventListener('click', () => {
+      const id = 'd' + Date.now().toString(36);
+      plan.dersler.push({ id, ad: 'Yeni ders', renk: plan.dersler.length % RENKLER.length });
+      ciz(); const girisler = document.querySelectorAll<HTMLInputElement>('#ders-listesi input'); const son = girisler[girisler.length - 1]; son.focus(); son.select();
+    });
+
+    // ── Dışa aktarma ─────────────────────────────────────────────────────────
+    const satirlar = () => plan.gunler.map((g, gi) => ({ gun: GUNLER[gi], kisa: GUN_KISA[gi], zaman: zamanla(g, plan.mola), bloklar: g.bloklar }));
+    const toplamDk = () => plan.gunler.reduce((a, g) => a + g.bloklar.reduce((x, b) => x + b.sure, 0), 0);
+    const bos = () => !plan.gunler.some((g) => g.bloklar.length);
+
+    function yazdirAlaniniKur() {
+      const alan = $('#yazdir-alan'); alan.replaceChildren();
+      alan.append(el('h1', '', `Haftalık çalışma planı · ${SINAV_ADLARI[plan.sinav]}`), el('p', 'ya-ozet', `Haftalık toplam: ${saatYazi(toplamDk())} · bloklar arası ${plan.mola} dk mola`));
+      const tablo = el('div', 'ya-tablo');
+      for (const s of satirlar()) {
+        const sutun = el('div', 'ya-gun'); sutun.append(el('h2', '', s.gun));
+        s.bloklar.forEach((b, i) => {
+          const k = el('div', 'ya-blok'); k.style.setProperty('--renk', RENKLER[dersBul(b.ders)?.renk ?? 7]);
+          k.append(el('span', 'ya-saat', `${s.zaman[i].bas}–${s.zaman[i].bit}`), el('strong', '', dersBul(b.ders)?.ad ?? ''));
+          if (b.konu) k.append(el('span', 'ya-konu', b.konu));
+          sutun.append(k);
+        });
+        if (!s.bloklar.length) sutun.append(el('p', 'ya-bos', '—'));
+        tablo.append(sutun);
+      }
+      alan.append(tablo, el('p', 'ya-alt', 'stuxio.net/haftalik-calisma-plani'));
+    }
+    $('#yazdir').addEventListener('click', () => { if (bos()) return durum('Önce plana blok ekle.'); yazdirAlaniniKur(); window.print(); });
+    addEventListener('beforeprint', yazdirAlaniniKur);
+
+    function indir(blob: Blob, ad: string) {
+      const u = URL.createObjectURL(blob); const a = el('a') as HTMLAnchorElement; a.href = u; a.download = ad; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000);
+    }
+
+    // Görsel: yatay 1600 px genişlik, gün sütunları. Mevcut temanın renkleriyle çizilir.
+    $('#gorsel').addEventListener('click', async () => {
+      if (bos()) return durum('Önce plana blok ekle.');
+      await document.fonts.ready;
+      const cs = getComputedStyle(document.documentElement); const v = (n: string) => cs.getPropertyValue(n).trim();
+      const R = { zemin: v('--bg'), yuzey: v('--surface'), cizgi: v('--line-2'), metin: v('--text'), metin2: v('--text-2'), metin3: v('--text-3'), vurgu: v('--focus') };
+      const S = satirlar(); const W = 1600, P = 56, SUT = (W - P * 2 - 6 * 14) / 7, BLOK = 96, ARA = 10, UST = 196;
+      const enCok = Math.max(1, ...S.map((s) => s.bloklar.length));
+      const H = UST + 48 + enCok * (BLOK + ARA) + 110;
+      const c = document.createElement('canvas'); const olcek = 2; c.width = W * olcek; c.height = H * olcek;
+      const x = c.getContext('2d')!; x.scale(olcek, olcek);
+      x.fillStyle = R.zemin; x.fillRect(0, 0, W, H);
+      const yaz = (t: string, px: number, py: number, font: string, renk: string, maks?: number) => {
+        x.font = font; x.fillStyle = renk; let s = t;
+        if (maks) while (x.measureText(s).width > maks && s.length > 1) s = s.slice(0, -2) + '…';
+        x.fillText(s, px, py);
+      };
+      yaz(`${SINAV_ADLARI[plan.sinav]} · HAFTALIK PLAN`, P, P + 14, '500 15px "Geist Mono"', R.vurgu);
+      yaz('Haftalık çalışma planım', P, P + 64, '600 44px Geist', R.metin);
+      yaz(`Toplam ${saatYazi(toplamDk())} · bloklar arası ${plan.mola} dk mola`, P, P + 104, '400 20px Geist', R.metin2);
+      S.forEach((s, i) => {
+        const sx = P + i * (SUT + 14);
+        yaz(s.gun, sx, UST, '600 19px Geist', R.metin);
+        const gdk = s.bloklar.reduce((a, b) => a + b.sure, 0);
+        yaz(gdk ? saatYazi(gdk) : 'Boş', sx, UST + 24, '400 14px "Geist Mono"', R.metin3);
+        s.bloklar.forEach((b, j) => {
+          const by = UST + 48 + j * (BLOK + ARA);
+          x.fillStyle = R.yuzey; x.strokeStyle = R.cizgi; x.lineWidth = 1;
+          x.beginPath(); x.roundRect(sx, by, SUT, BLOK, 10); x.fill(); x.stroke();
+          x.fillStyle = RENKLER[dersBul(b.ders)?.renk ?? 7]; x.beginPath(); x.roundRect(sx, by, 5, BLOK, [10, 0, 0, 10]); x.fill();
+          yaz(`${s.zaman[j].bas}–${s.zaman[j].bit}`, sx + 18, by + 28, '500 14px "Geist Mono"', R.metin3, SUT - 28);
+          yaz(dersBul(b.ders)?.ad ?? '', sx + 18, by + 56, '600 18px Geist', R.metin, SUT - 28);
+          if (b.konu) yaz(b.konu, sx + 18, by + 80, '400 15px Geist', R.metin2, SUT - 28);
+        });
+      });
+      yaz('stuxio.net/haftalik-calisma-plani', P, H - 44, '400 15px "Geist Mono"', R.metin3);
+      c.toBlob((blob) => { if (blob) { indir(blob, 'haftalik-calisma-plani.png'); durum('Görsel indirildi.'); } }, 'image/png');
+    });
+
+    // Takvim: her blok, seçilen hafta sayısı boyunca haftalık tekrarlanan bir etkinlik.
+    // Türkiye yıl boyu UTC+3 (yaz saati yok), VTIMEZONE bu yüzden tek STANDARD bileşen.
+    $('#takvim').addEventListener('click', () => {
+      if (bos()) return durum('Önce plana blok ekle.');
+      const hafta = +($('#hafta-sayisi') as HTMLSelectElement).value;
+      const kac = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const katla = (satir: string) => { const p: string[] = []; let s = satir; while (s.length > 60) { p.push(s.slice(0, 60)); s = ' ' + s.slice(60); } p.push(s); return p.join('\r\n'); };
+      const iki = (n: number) => String(n).padStart(2, '0');
+      const gunStr = (d: Date) => `${d.getFullYear()}${iki(d.getMonth() + 1)}${iki(d.getDate())}`;
+      const simdi = new Date(); const damga = simdi.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      const bugun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
+      const satir: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Stuxio//Haftalik plan//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VTIMEZONE', 'TZID:Europe/Istanbul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0300', 'TZOFFSETTO:+0300', 'TZNAME:+03', 'END:STANDARD', 'END:VTIMEZONE'];
+      let sayac = 0;
+      satirlar().forEach((s, gi) => {
+        // gi: 0 = Pazartesi. Bugünden itibaren o günün ilk tarihi.
+        const fark = ((gi + 1) % 7 - bugun.getDay() + 7) % 7;
+        const tarih = new Date(bugun); tarih.setDate(bugun.getDate() + fark);
+        s.bloklar.forEach((b, j) => {
+          const { bas, bit } = s.zaman[j];
+          if (bit > '24:00') return;
+          const ad = dersBul(b.ders)?.ad ?? 'Çalışma';
+          satir.push('BEGIN:VEVENT', `UID:${Date.now().toString(36)}-${sayac++}@stuxio.net`, `DTSTAMP:${damga}`,
+            `DTSTART;TZID=Europe/Istanbul:${gunStr(tarih)}T${bas.replace(':', '')}00`,
+            `DTEND;TZID=Europe/Istanbul:${gunStr(tarih)}T${bit === '24:00' ? '235900' : bit.replace(':', '') + '00'}`,
+            `RRULE:FREQ=WEEKLY;COUNT=${hafta}`, katla(`SUMMARY:${kac(b.konu ? `${ad}: ${b.konu}` : ad)}`), 'END:VEVENT');
+        });
+      });
+      satir.push('END:VCALENDAR');
+      indir(new Blob([satir.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' }), 'haftalik-calisma-plani.ics');
+      durum(`Takvim dosyası indirildi: ${sayac} blok, ${hafta} hafta boyunca her hafta tekrarlanır. Dosyayı açınca takvim uygulaman ekler.`);
+    });
+
+    ciz();
+    if (ilkMesaj) durum(ilkMesaj);
+    if (sablon && !params.has('kalsin')) history.replaceState(null, '', location.pathname);
+  </script>
+</Base>
