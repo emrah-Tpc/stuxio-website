@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import IndirKutusu from '../../components/IndirKutusu.astro';
+import YaziKarti from '../../components/YaziKarti.astro';
+import { KATEGORILER } from '../../lib/kategoriler';
+import { yayindakiYazilar, okumaSuresi, tarihYaz, isoGun } from '../../lib/yazilar';
+
+export async function getStaticPaths() {
+  const yazilar = await yayindakiYazilar();
+  return yazilar.map((yazi) => ({ params: { slug: yazi.id }, props: { yazi, yazilar } }));
+}
+
+const { yazi, yazilar } = Astro.props;
+const { title, description, date, updated, category, author, cover, coverAlt, draft } = yazi.data;
+const { Content, headings } = await render(yazi);
+const kat = KATEGORILER[category];
+const yol = `/blog/${yazi.id}`;
+const icindekiler = headings.filter((h) => h.depth === 2);
+
+// İlgili yazılar: önce aynı kategori, yetmezse en yeniler. En fazla 3.
+const ilgili = [
+  ...yazilar.filter((y) => y.id !== yazi.id && y.data.category === category),
+  ...yazilar.filter((y) => y.id !== yazi.id && y.data.category !== category),
+].slice(0, 3);
+
+// Google, şemadaki bilginin sayfada GÖRÜNEN bilgiyle eşleşmesini şart koşuyor:
+// başlık, yazar ve tarihler aşağıdaki görünür metinle aynı kaynaktan geliyor.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: isoGun(date),
+    dateModified: isoGun(updated ?? date),
+    inLanguage: 'tr',
+    mainEntityOfPage: `https://stuxio.net${yol}`,
+    image: `https://stuxio.net${cover ?? '/assets/brand/og-cover.jpg'}`,
+    author: author === 'Stuxio ekibi'
+      ? { '@type': 'Organization', name: 'Stuxio', url: 'https://stuxio.net/' }
+      : { '@type': 'Person', name: author },
+    publisher: { '@type': 'Organization', name: 'Stuxio', logo: { '@type': 'ImageObject', url: 'https://stuxio.net/assets/brand/stuxio-icon-512.png' } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Blog', item: 'https://stuxio.net/blog' },
+      { '@type': 'ListItem', position: 2, name: kat.ad, item: `https://stuxio.net/blog/kategori/${category}` },
+      { '@type': 'ListItem', position: 3, name: title },
+    ],
+  },
+];
+---
+<Base title={title} description={description} path={yol} ogType="article" ogImage={cover} noindex={draft} jsonLd={jsonLd}>
+  <article class="container yazi">
+    <header class="yazi-bas">
+      <p class="kirinti t-meta"><a href="/blog">Blog</a> <span aria-hidden="true">/</span> <a href={`/blog/kategori/${category}`}>{kat.ad}</a></p>
+      {draft && <p class="taslak-uyari">TASLAK — yayında görünmez, yalnız önizlemede.</p>}
+      <h1>{title}</h1>
+      <p class="yazi-ozet">{description}</p>
+      <p class="yazi-meta t-meta">
+        <span>{author}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={isoGun(date)}>{tarihYaz(date)}</time>
+        {updated && <><span aria-hidden="true">·</span><span>Güncellendi: <time datetime={isoGun(updated)}>{tarihYaz(updated)}</time></span></>}
+        <span aria-hidden="true">·</span>
+        <span>{okumaSuresi(yazi)} dk okuma</span>
+      </p>
+    </header>
+
+    {cover && <img class="yazi-kapak" src={cover} alt={coverAlt ?? ''} loading="eager" decoding="async" />}
+
+    {icindekiler.length >= 3 && (
+      <nav class="icindekiler" aria-label="Bu yazıda">
+        <p class="t-meta">Bu yazıda</p>
+        <ol>{icindekiler.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    )}
+
+    <div class="yazi-govde doc">
+      <Content />
+    </div>
+
+    <IndirKutusu kaynak={`blog-${yazi.id}`} />
+  </article>
+
+  {ilgili.length > 0 && (
+    <section class="container yazi-listesi ilgili" aria-labelledby="ilgili-baslik">
+      <h2 id="ilgili-baslik" class="t-meta">Şunlar da işine yarayabilir</h2>
+      {ilgili.map((y) => <YaziKarti yazi={y} />)}
+    </section>
+  )}
+</Base>

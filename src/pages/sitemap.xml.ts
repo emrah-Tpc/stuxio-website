@@ -1,0 +1,40 @@
+// sitemap.xml: eski statik sayfalar + yayındaki blog yazıları + kategoriler + araçlar.
+// <lastmod> statik sayfalarda git geçmişinden okunur (dosyanın gerçek son değişikliği);
+// git yoksa (ör. sığ klon) alan HİÇ yazılmaz — yanlış tarih, tarihsiz olmaktan kötüdür.
+// <priority> ve <changefreq> bilerek yok: Google ikisini de yok sayıyor.
+import { execFileSync } from 'node:child_process';
+import { yayindakiYazilar, isoGun } from '../lib/yazilar';
+
+const SITE = 'https://stuxio.net';
+const STATIK: [string, string][] = [
+  ['public/index.html', '/'],
+  ['public/gizlilik.html', '/gizlilik'],
+  ['public/kullanim-kosullari.html', '/kullanim-kosullari'],
+  ['public/hesap-silme.html', '/hesap-silme'],
+  ['public/destek.html', '/destek'],
+];
+
+function gitTarihi(dosya: string): string | undefined {
+  try {
+    const t = execFileSync('git', ['log', '--follow', '-1', '--format=%cs', '--', dosya], { encoding: 'utf8' }).trim();
+    return t || undefined;
+  } catch { return undefined; }
+}
+
+export async function GET() {
+  const yazilar = (await yayindakiYazilar()).filter((y) => !y.data.draft);
+  const satirlar: { loc: string; lastmod?: string }[] = [
+    ...STATIK.map(([dosya, yol]) => ({ loc: SITE + yol, lastmod: gitTarihi(dosya) })),
+  ];
+  if (yazilar.length) {
+    satirlar.push({ loc: `${SITE}/blog`, lastmod: isoGun(yazilar[0].data.updated ?? yazilar[0].data.date) });
+    for (const k of new Set(yazilar.map((y) => y.data.category))) satirlar.push({ loc: `${SITE}/blog/kategori/${k}` });
+    for (const y of yazilar) satirlar.push({ loc: `${SITE}/blog/${y.id}`, lastmod: isoGun(y.data.updated ?? y.data.date) });
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${satirlar.map((s) => `  <url>\n    <loc>${s.loc}</loc>${s.lastmod ? `\n    <lastmod>${s.lastmod}</lastmod>` : ''}\n  </url>`).join('\n')}
+</urlset>
+`;
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+}

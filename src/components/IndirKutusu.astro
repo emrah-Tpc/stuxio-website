@@ -1,0 +1,16 @@
+---
+// Yazı sonundaki tek çağrı. Bilgi veren yazının sonunda TEK bir ürün çağrısı:
+// metin yazının konusuna göre değiştirilebilir (baslik/metin), bağlantı hep /indir.
+interface Props { baslik?: string; metin?: string; kaynak?: string }
+const {
+  baslik = 'Çalıştığın süreyi ölç, gerisi kendiliğinden gelir.',
+  metin = 'Stuxio ders ders çalışma süreni tutar, internet kesilse bile kronometre durmaz. Ücretsiz başla.',
+  kaynak = 'blog',
+} = Astro.props;
+---
+<aside class="indir-kutusu" aria-label="Stuxio'yu indir">
+  <div class="ik-saat" aria-hidden="true">00:25:00</div>
+  <p class="ik-baslik">{baslik}</p>
+  <p class="ik-metin">{metin}</p>
+  <a class="btn btn-primary" href={`/indir?k=${encodeURIComponent(kaynak)}`}>Stuxio'yu indir <span class="arr">→</span></a>
+</aside>

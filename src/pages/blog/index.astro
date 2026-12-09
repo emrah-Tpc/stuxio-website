@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import YaziKarti from '../../components/YaziKarti.astro';
+import { KATEGORILER } from '../../lib/kategoriler';
+import { yayindakiYazilar } from '../../lib/yazilar';
+
+const yazilar = await yayindakiYazilar();
+const kullanilan = new Set(yazilar.map((y) => y.data.category));
+const desc = 'Sınava hazırlanırken işe yarayan çalışma teknikleri, YKS ve LGS planları, odak ve motivasyon üzerine yazılar.';
+---
+<Base title="Blog: çalışma teknikleri, YKS ve LGS hazırlığı" description={desc} path="/blog"
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'Blog', name: 'Stuxio blog', url: 'https://stuxio.net/blog', inLanguage: 'tr', publisher: { '@id': 'https://stuxio.net/#org' } }]}>
+  <section class="container blog-bas">
+    <div class="rule"><span class="t-meta rule-no">Blog</span><i class="ticks"></i><span class="t-meta rule-end">{yazilar.length} yazı</span></div>
+    <h1 class="t-h1">Çalışmanın ölçülebilen kısmı.</h1>
+    <p class="blog-lead">{desc}</p>
+    {kullanilan.size > 0 && (
+      <nav class="kategori-sec" aria-label="Kategoriler">
+        {Object.entries(KATEGORILER).filter(([k]) => kullanilan.has(k as any)).map(([k, v]) => (
+          <a href={`/blog/kategori/${k}`}>{v.ad}</a>
+        ))}
+      </nav>
+    )}
+  </section>
+  <section class="container yazi-listesi">
+    {yazilar.length === 0
+      ? <p class="bos">İlk yazılar hazırlanıyor.</p>
+      : yazilar.map((y) => <YaziKarti yazi={y} />)}
+  </section>
+</Base>

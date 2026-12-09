@@ -1,0 +1,42 @@
+# Pages CMS (app.pagescms.org) — yazar paneli. Kod bilmeden, tarayıcıdan yazı ekler.
+# Yazar yalnız bu depoya GitHub üzerinden erişir; Cloudflare'e, uygulama paneline ya da
+# başka hiçbir yere erişimi olmaz.
+#
+# AKIŞ: yazar yeni yazıyı "Taslak" işaretli kaydeder → sitede görünmez. Emrah okur,
+# Taslak işaretini kaldırıp kaydeder → bir sonraki dağıtımda yayında.
+# (İstenirse yazar ayrı bir dalda çalışır, yayın birleştirme ile olur.)
+media:
+  input: public/assets/blog
+  output: /assets/blog
+content:
+  - name: blog
+    label: Blog yazıları
+    type: collection
+    path: src/content/blog
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+    fields:
+      - { name: slug, label: "Adres (küçük harf, tire ile; ör. yks-gunde-kac-saat)", type: string, required: true, hidden: false }
+      - { name: title, label: Başlık, type: string, required: true }
+      - { name: description, label: "Özet (Google'da görünen, 70–160 karakter)", type: text, required: true }
+      - { name: date, label: Yayın tarihi, type: date, required: true }
+      - { name: updated, label: Güncelleme tarihi, type: date }
+      - name: category
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - { value: calisma-teknikleri, label: Çalışma teknikleri }
+            - { value: yks, label: YKS }
+            - { value: lgs, label: LGS }
+            - { value: odak-motivasyon, label: Odak ve motivasyon }
+            - { value: tercih, label: Tercih }
+      - { name: author, label: Yazar, type: string, default: Stuxio ekibi }
+      - { name: cover, label: Kapak görseli, type: image }
+      - { name: coverAlt, label: Kapak görseli açıklaması, type: string }
+      - { name: draft, label: "Taslak (işaretliyken yayınlanmaz)", type: boolean, default: true }
+      - { name: body, label: Yazı, type: rich-text }

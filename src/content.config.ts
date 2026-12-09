@@ -1,0 +1,25 @@
+// Blog yazıları: src/content/blog/<adres>.md
+// Dosya adı = adres (ör. yks-gunde-kac-saat.md → stuxio.net/blog/yks-gunde-kac-saat).
+// draft: true olan yazı YAYINLANMAZ (yalnız `npm run dev` önizlemesinde görünür).
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { KATEGORI_ANAHTARLARI } from './lib/kategoriler';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string().min(10).max(110),
+    // Google sonuçlarında görünen özet. 70–160 karakter arası en iyi okunuyor.
+    description: z.string().min(50).max(180),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    category: z.enum(KATEGORI_ANAHTARLARI),
+    author: z.string().default('Stuxio ekibi'),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { blog };

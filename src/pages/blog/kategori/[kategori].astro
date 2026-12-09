@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import YaziKarti from '../../../components/YaziKarti.astro';
+import { KATEGORILER, type KategoriAnahtari } from '../../../lib/kategoriler';
+import { yayindakiYazilar } from '../../../lib/yazilar';
+
+// Yalnız en az bir yazısı olan kategoriler sayfa alır: boş kategori sayfası "ince içerik"tir.
+export async function getStaticPaths() {
+  const yazilar = await yayindakiYazilar();
+  const kullanilan = [...new Set(yazilar.map((y) => y.data.category))];
+  return kullanilan.map((k) => ({ params: { kategori: k }, props: { yazilar: yazilar.filter((y) => y.data.category === k) } }));
+}
+const { kategori } = Astro.params as { kategori: KategoriAnahtari };
+const { yazilar } = Astro.props;
+const k = KATEGORILER[kategori];
+---
+<Base title={`${k.ad} yazıları`} description={k.aciklama} path={`/blog/kategori/${kategori}`}>
+  <section class="container blog-bas">
+    <p class="kirinti t-meta"><a href="/blog">Blog</a> <span aria-hidden="true">/</span> {k.ad}</p>
+    <h1 class="t-h1">{k.ad}</h1>
+    <p class="blog-lead">{k.aciklama}</p>
+  </section>
+  <section class="container yazi-listesi">
+    {yazilar.map((y) => <YaziKarti yazi={y} />)}
+  </section>
+</Base>

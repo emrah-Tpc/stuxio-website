@@ -1,0 +1,88 @@
+/* Blog, araç ve /indir sayfalarına özgü kurallar. Belirteçler (renk, yazı, aralık)
+   site.css'ten gelir; burada YENİ renk tanımlanmaz. Okuma sayfası olduğu için ölçü
+   dar (≈68 karakter), satır aralığı ana sayfadan geniş. */
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--sp-4); top: var(--sp-4); z-index: 100; background: var(--text); color: var(--bg); padding: var(--sp-2) var(--sp-3); border-radius: 6px; }
+
+/* Üst menü: ana sayfadaki dil seçicinin yerinde Blog + indir düğmesi. */
+.bnav { display: flex; align-items: center; gap: var(--sp-5); }
+.bnav > a:not(.btn) { color: var(--text-2); font-size: var(--fs-small); text-decoration: none; }
+.bnav > a:not(.btn):hover, .bnav > a[aria-current="page"] { color: var(--text); }
+
+/* ── Liste ─────────────────────────────────────────────────────────────── */
+.blog-bas { padding-top: clamp(48px, 7vw, 104px); padding-bottom: var(--sp-6); }
+.blog-bas .rule { margin-bottom: var(--sp-6); }
+.blog-bas h1 { max-width: 18ch; }
+.blog-lead { color: var(--text-2); font-size: var(--fs-lead); line-height: 1.55; max-width: 58ch; margin-top: var(--sp-4); }
+.kirinti { color: var(--text-3); margin-bottom: var(--sp-4); }
+.kirinti a { color: var(--text-2); text-decoration: none; }
+.kirinti a:hover { color: var(--text); }
+
+.kategori-sec { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-6); }
+.kategori-sec a {
+    font: 500 0.8rem/1 var(--mono); letter-spacing: 0.02em; color: var(--text-2); text-decoration: none;
+    border: 1px solid var(--line-2); border-radius: 6px; padding: 0.55rem 0.75rem;
+}
+.kategori-sec a:hover { color: var(--text); border-color: var(--line-3); }
+
+.yazi-listesi { padding-bottom: var(--section-tight); display: grid; }
+.yazi-karti { padding: var(--sp-6) 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-2); max-width: 760px; }
+.yazi-karti:last-child { border-bottom: 1px solid var(--line); }
+.yk-meta { color: var(--text-3); display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; }
+.yk-meta a { color: var(--brand-2); text-decoration: none; }
+.yk-baslik { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem); letter-spacing: -0.02em; line-height: 1.25; }
+.yk-baslik a { color: var(--text); text-decoration: none; }
+.yk-baslik a:hover { text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 4px; }
+.yk-ozet { color: var(--text-2); line-height: 1.6; max-width: 64ch; }
+.taslak { color: var(--focus); border: 1px solid var(--focus); border-radius: 4px; padding: 0.15em 0.4em; font-size: 0.68rem; }
+.bos { color: var(--text-3); padding: var(--sp-7) 0; }
+.ilgili h2 { color: var(--text-3); margin-bottom: var(--sp-2); }
+
+/* ── Yazı ──────────────────────────────────────────────────────────────── */
+.yazi { max-width: 760px; padding-top: clamp(40px, 6vw, 88px); padding-bottom: var(--sp-8); }
+.yazi-bas { margin-bottom: var(--sp-6); }
+.yazi-bas h1 { font-size: clamp(2rem, 1.35rem + 2.2vw, 2.9rem); letter-spacing: -0.035em; line-height: 1.12; }
+.yazi-ozet { color: var(--text-2); font-size: var(--fs-lead); line-height: 1.55; margin-top: var(--sp-4); }
+.yazi-meta { color: var(--text-3); display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: var(--sp-5); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--line); }
+.taslak-uyari { color: var(--focus); font: 500 0.78rem/1.4 var(--mono); margin-bottom: var(--sp-3); }
+.yazi-kapak { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-bottom: var(--sp-6); }
+
+.icindekiler { border-left: 1px solid var(--line-2); padding-left: var(--sp-4); margin-bottom: var(--sp-6); }
+.icindekiler p { color: var(--text-3); margin-bottom: var(--sp-2); }
+.icindekiler ol { list-style: decimal; margin-left: 1.1rem; display: grid; gap: 0.35rem; }
+.icindekiler a { color: var(--text-2); text-decoration: none; font-size: 0.95rem; }
+.icindekiler a:hover { color: var(--text); }
+
+/* .doc (site.css) yasal sayfalar için yazılmış; blog metni biraz daha büyük ve ferah. */
+.yazi-govde.doc { padding: 0; max-width: none; }
+.yazi-govde.doc p, .yazi-govde.doc li { font-size: 1.06rem; line-height: 1.75; color: #C9CACE; }
+.yazi-govde.doc h2 { scroll-margin-top: 90px; margin-top: 3rem; font-size: 1.45rem; }
+.yazi-govde.doc h3 { scroll-margin-top: 90px; }
+.yazi-govde a { color: var(--brand-2); text-underline-offset: 3px; }
+.yazi-govde blockquote { border-left: 2px solid var(--focus); padding: 0.2rem 0 0.2rem var(--sp-4); margin: 1.5rem 0; }
+.yazi-govde blockquote p { color: var(--text); }
+.yazi-govde img { max-width: 100%; height: auto; border-radius: 8px; }
+.yazi-govde code { font-family: var(--mono); font-size: 0.9em; background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; }
+.yazi-govde table { display: block; overflow-x: auto; }
+
+/* Yazı sonundaki tek çağrı: kehribar sayaç rakamı = uygulamadaki odak sayacı. */
+.indir-kutusu {
+    margin-top: var(--sp-8); padding: var(--sp-6); border: 1px solid var(--line-2); border-radius: 12px;
+    background: var(--surface); display: grid; gap: var(--sp-3); justify-items: start;
+}
+.ik-saat { font: 500 1.9rem/1 var(--mono); letter-spacing: 0.02em; color: var(--focus); }
+.ik-baslik { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.015em; color: var(--text); }
+.ik-metin { color: var(--text-2); line-height: 1.6; max-width: 56ch; margin-bottom: var(--sp-2); }
+
+/* ── /indir ────────────────────────────────────────────────────────────── */
+.indir-sayfa { padding-top: clamp(56px, 8vw, 120px); padding-bottom: var(--section); max-width: 760px; }
+.indir-sayfa .stores { margin-top: var(--sp-6); }
+.yonlendirme-notu { display: none; color: var(--focus); margin-bottom: var(--sp-3); }
+.yonleniyor .yonlendirme-notu { display: block; }
+
+@media (max-width: 560px) {
+    .bnav { gap: var(--sp-3); }
+    .bnav .btn { --h: 32px; padding: 0 0.7rem; font-size: 0.8rem; }
+    .indir-kutusu { padding: var(--sp-5); }
+}
