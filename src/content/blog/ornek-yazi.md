@@ -1,4 +1,5 @@
 ---
+slug: ornek-yazi
 title: "Örnek yazı: biçim rehberi (yayınlanmaz)"
 description: "Yazarlar için örnek: başlıklar, listeler, alıntı ve tablo blogda nasıl görünüyor. Bu yazı taslaktır, sitede yayınlanmaz."
 date: 2026-12-10

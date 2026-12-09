@@ -1,4 +1,5 @@
 ---
+slug: yariyil-tatili-calisma-programi
 title: "Yarıyıl tatilinde YKS ve LGS için iki haftalık çalışma programı"
 description: "Yarıyıl tatili 25 Ocak – 5 Şubat 2027. İki haftayı eksik kapatma ve deneme olarak ikiye bölen, YKS ve LGS için ayrı ayrı uyarlanabilen gün gün program."
 date: 2027-01-04

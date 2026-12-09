@@ -1,4 +1,5 @@
 ---
+slug: aralikli-tekrar
 title: "Aralıklı tekrar: konuları unutmamak için tekrar takvimi"
 description: "Konuyu tek seferde değil aralıklarla tekrar etmek, öğrendiğini daha uzun tutar. Sınav hazırlığına uyan basit bir tekrar takvimi ve nasıl tutulacağı."
 date: 2027-02-01

@@ -1,4 +1,5 @@
 ---
+slug: lgs-3-yanlis-1-dogru
 title: "LGS'de 3 yanlış 1 doğruyu götürür: işaretlemek mi, boş bırakmak mı?"
 description: "LGS'de 3 yanlış 1 doğruyu götürür. Rastgele işaretlemenin beklenen kazancı sıfır; bir şık elenince işaretlemek kazandırır. Hesabı ve katsayıların etkisi."
 date: 2027-01-06

@@ -1,4 +1,5 @@
 ---
+slug: ders-calisirken-telefon
 title: "Ders çalışırken telefon: dikkat dağınıklığını azaltmanın yolları"
 description: "Ders çalışırken telefonu yönetmenin en etkili yolu irade değil düzenlemedir: bildirimleri kapatmak, telefonu görüş alanından çıkarmak ve molaları planlamak."
 date: 2027-01-27

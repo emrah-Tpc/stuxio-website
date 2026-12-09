@@ -1,4 +1,5 @@
 ---
+slug: lgs-5-ay-kala-calisma-plani
 title: "LGS'ye 5 ay kala çalışma planı: okulla birlikte haftalık düzen"
 description: "LGS 13 Haziran 2027'de, önünde yaklaşık 22 hafta var. Süreyi ders katsayılarına göre dağıtan, okul haftasına sığan ve dönem dönem ne yapılacağını gösteren plan."
 date: 2027-01-11

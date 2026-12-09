@@ -1,4 +1,5 @@
 ---
+slug: yks-yanlis-dogruyu-goturur-mu
 title: "YKS'de yanlış doğruyu götürür mü? Ne zaman işaretlemeli, ne zaman boş bırakmalı"
 description: "YKS'de 4 yanlış 1 doğruyu götürür. Rastgele işaretlemenin beklenen kazancı sıfırdır; tek bir şıkkı bile eleyebiliyorsan işaretlemek kazandırır. Hesabıyla."
 date: 2026-12-28

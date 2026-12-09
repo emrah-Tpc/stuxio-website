@@ -11,4 +11,4 @@
 /g/* /davet/ 200
 
 # Yazar paneli kısa adresi (Pages CMS). Sitede giriş/kayıt yok; erişim Pages CMS davetiyle.
-/yazar https://app.pagescms.org 302
+/yazar https://app.pagescms.org/github/emrah-Tpc/stuxio-website/icerik 302

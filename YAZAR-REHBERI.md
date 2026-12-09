@@ -10,7 +10,7 @@ Bu sayfa yazar panelinde salt okunur görünür. Değişmesi gereken bir şey va
 
 1. **stuxio.net/yazar** adresini aç (Pages CMS'e yönlendirir).
 2. Davet e-postasının geldiği adresle giriş yap. GitHub hesabı gerekmez.
-3. Üstteki dal seçicide **icerik** dalının seçili olduğundan emin ol. Bütün yazılar bu dalda yazılır.
+3. Panel doğrudan **icerik** dalında açılır; üstteki dal seçicide icerik yazdığını kontrol et. Bütün yazılar bu dalda yazılır.
 
 ## Yazı akışı
 

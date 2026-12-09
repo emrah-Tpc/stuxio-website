@@ -1,4 +1,5 @@
 ---
+slug: kpss-2027-calisma-plani
 title: "KPSS 2027 çalışma planı: Genel Yetenek ve Genel Kültür için 33 hafta"
 description: "2027 KPSS GY-GK oturumu 12 Eylül'de. ÖSYM'nin konu ağırlıklarına göre süreyi dağıtan, işle ya da okulla birlikte yürüyen dönem dönem çalışma planı."
 date: 2027-01-25
