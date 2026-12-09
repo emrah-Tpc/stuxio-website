@@ -8,7 +8,6 @@ description: >-
   sıfırdır; tek bir şıkkı bile eleyebiliyorsan işaretlemek kazandırır.
   Hesabıyla.
 date: 2026-12-28
-updated: 2026-12-10
 category: yks
 author: Stuxio ekibi
 kapakVurgu: 4:1
