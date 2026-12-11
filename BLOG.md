@@ -18,16 +18,15 @@ AYNEN duruyor ve çıktıya olduğu gibi kopyalanıyor; adresleri değişmedi.
     npm run dev      # http://localhost:4321 — TASLAKLAR da görünür
     npm run build    # dist/ — taslaklar GİRMEZ
 
-## Yayına alma (bir kez, Cloudflare'de)
+## Yayına alma (Cloudflare Workers)
 
-Şu an Cloudflare depoyu olduğu gibi yüklüyor. Bu dal birleşmeden ÖNCE Cloudflare
-projesinin derleme ayarı değişmeli:
+Derleme ayarı DEPODA: `wrangler.jsonc` (`npm run build` → `dist/` yüklenir). Dashboard'da
+12 Ara 2026'da yapılan tek değişiklik: dal derlemelerinin komutu `npx wrangler versions upload`
+oldu — main dışındaki dallar artık yalnız ÖNİZLEME sürümü yükler, yayına çıkmaz. (Öncesinde
+`wrangler deploy` idi; dal push'ları canlıya dağıtmaya çalışıp derleme hatası yüzünden düşüyordu.)
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node sürümü: 22.23 veya üstü
-
-Ayar değişmeden birleştirilirse site boş/yanlış yayınlanır.
+Yayın = bu dalın main'e birleşmesi. main'de `wrangler.jsonc` olmadığı sürece canlı site eski
+hâliyle kalır.
 
 ## Yazar erişimi (sitede giriş/kayıt YOK)
 

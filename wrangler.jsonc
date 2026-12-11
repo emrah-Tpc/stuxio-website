@@ -1,0 +1,17 @@
+// Cloudflare Workers derleme ve dağıtım ayarı (12 Ara 2026).
+//
+// NEDEN DEPODA: bu dosya yokken `wrangler deploy` projeyi kendisi "tanıyıp" Astro'ya
+// @astrojs/cloudflare adaptörünü ekliyor, sunucu tarafı derlemeye geçiyor ve sharp yüzünden
+// düşüyordu (9–10 Ara, dal derlemelerinin hepsi). Site tamamen statik: derle, dist/ yükle.
+//
+// Dashboard'da kalanlar: Deploy command `npx wrangler deploy` (yalnız main = YAYIN),
+// Version command `npx wrangler versions upload` (diğer dallar = önizleme, YAYINA ÇIKMAZ).
+// Node sürümünü Cloudflare package.json'daki engines'ten değil kendi varsayılanından alıyor
+// (10 Ara: 24.22.1) — engines (>=22.23.4) ile uyumlu.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stuxio-website",
+  "compatibility_date": "2026-11-29",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}
