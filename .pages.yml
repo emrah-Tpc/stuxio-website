@@ -36,7 +36,7 @@ content:
         required: true
         description: "Google'da başlığın altında görünür; sorunun kısa cevabı. 70–160 karakter."
         pattern: { regex: '^[\s\S]{70,160}$', message: "Özet 70 ile 160 karakter arasında olmalı." }
-      - { name: date, label: Yayın tarihi, type: date, required: true, description: "Plandaki tarih; Emrah değiştirebilir." }
+      - { name: date, label: Yayın tarihi, type: date, required: true, description: "Yayına alındığı gün. Taslakken plandaki tarih durabilir; Taslak kutusunu kaldırırken bugünün tarihini seç." }
       - { name: updated, label: Güncelleme tarihi, type: date }
       - name: category
         label: Kategori

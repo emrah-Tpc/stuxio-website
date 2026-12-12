@@ -29,7 +29,7 @@ Bu sayfa yazar panelinde salt okunur görünür. Değişmesi gereken bir şey va
 | Adres | Yalnız küçük harf, rakam ve tire: `yks-gunde-kac-saat`. Türkçe harf yok (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Yayından sonra değişmez. |
 | Başlık | 60 karakter civarı. Okurun Google'a yazacağı soruya yakın. |
 | Özet | 70–160 karakter. Google sonuçlarında başlığın altında görünür; sorunun kısa cevabı. |
-| Yayın tarihi | Plandaki tarih. Emrah değiştirebilir. |
+| Yayın tarihi | Yazının yayına alındığı gün. Taslakken plandaki tarih durabilir; yayına alınırken o günün tarihi yapılır. İleri bir tarihle yayına alınan yazı siteyi derletmez. |
 | Kategori | Listeden seç. |
 | Kapak rakamı | İsteğe bağlı, en çok 10 karakter: `25+5`, `4:1`, `22 hafta`. Kapak görseli otomatik üretilir; görsel yüklemen gerekmez. |
 | Yazı | Metnin kendisi. |

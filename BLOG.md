@@ -28,6 +28,11 @@ oldu — main dışındaki dallar artık yalnız ÖNİZLEME sürümü yükler, y
 Yayın = bu dalın main'e birleşmesi. main'de `wrangler.jsonc` olmadığı sürece canlı site eski
 hâliyle kalır.
 
+**Yazı tarihi = yayına alındığı gün.** Taslağın `date`'i plandaki tarih olabilir; `draft: false`
+yapılırken o günün tarihi yazılır. Site gelecek tarihli yazıyı gizlemediği için yayındaki bir
+yazının tarihi ileri bir günse `npm run build` hata verir (`src/lib/yazilar.ts`). İmza:
+"Stuxio ekibi" (varsayılan).
+
 ## Yazar erişimi (sitede giriş/kayıt YOK)
 
 Yazar, Pages CMS'e **e-posta ile Collaborator** olarak davet edilir: GitHub hesabı gerekmez,
