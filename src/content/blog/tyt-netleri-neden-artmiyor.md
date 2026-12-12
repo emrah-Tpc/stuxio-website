@@ -2,11 +2,11 @@
 slug: tyt-netleri-neden-artmiyor
 title: "TYT netim neden artmıyor? Deneme netlerini yükseltmenin yolu"
 description: "Netler çoğu zaman yanlışın türü bilinmediği için artmaz. Her yanlışı dört türden birine ayıran deneme analizi ve her türün kendi çaresi."
-date: 2027-01-18
+date: 2026-12-12
 category: yks
 author: Stuxio ekibi
 kapakVurgu: "?/120"
-draft: true
+draft: false
 araclar: [yks-puan, plan]
 planSablonu: yks
 ---

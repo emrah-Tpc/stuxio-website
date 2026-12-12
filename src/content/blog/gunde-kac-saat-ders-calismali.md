@@ -2,11 +2,11 @@
 slug: gunde-kac-saat-ders-calismali
 title: "Günde kaç saat ders çalışmalı? YKS ve LGS için gerçekçi bir başlangıç"
 description: "Herkese uyan tek bir saat yok; ama doğru sayıyı bulmanın yolu var. Bir hafta ölç, gerçek ortalamandan başla, her hafta küçük adımlarla artır."
-date: 2026-12-21
+date: 2026-12-12
 category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "?:??"
-draft: true
+draft: false
 araclar: [plan]
 ---
 

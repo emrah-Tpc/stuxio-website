@@ -2,11 +2,11 @@
 slug: arkadaslarla-ders-calismak
 title: "Arkadaşlarla ders çalışmak işe yarar mı? Çalışma grubu kurmanın yolu"
 description: "Arkadaşlarla çalışmak, kurallar baştan konursa motivasyon ve düzen sağlar; kurallar yoksa sohbete döner. Küçük bir çalışma grubunu kurmanın ve yürütmenin yolu."
-date: 2027-02-08
+date: 2026-12-12
 category: odak-motivasyon
 author: Stuxio ekibi
 kapakVurgu: "3–5 kişi"
-draft: true
+draft: false
 araclar: [plan]
 ---
 

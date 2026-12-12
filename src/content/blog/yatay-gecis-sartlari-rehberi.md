@@ -2,11 +2,11 @@
 slug: yatay-gecis-sartlari-rehberi
 title: "Yatay geçiş şartları: not ortalaması kaç olmalı, hangi sınıfta yapılır?"
 description: "Kurumlar arası yatay geçişte ortalama 100 üzerinden en az 60 olmalı; düşükse puan yolu var. Ek Madde 1, kurum içi geçiş ve açıköğretim. YÖK yönetmeliğinden."
-date: 2027-01-19
+date: 2026-12-12
 category: dgs-gecis
 author: Stuxio ekibi
 kapakVurgu: "60/100"
-draft: true
+draft: false
 araclar: [yatay-gecis, dgs-puan]
 ---
 

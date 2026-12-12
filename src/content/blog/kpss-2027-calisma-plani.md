@@ -1,17 +1,17 @@
 ---
 slug: kpss-2027-calisma-plani
-title: "KPSS 2027 çalışma planı: Genel Yetenek ve Genel Kültür için 33 hafta"
+title: "KPSS 2027 çalışma planı: Genel Yetenek ve Genel Kültür için 39 hafta"
 description: "2027 KPSS GY-GK oturumu 12 Eylül'de. ÖSYM'nin konu ağırlıklarına göre süreyi dağıtan, işle ya da okulla birlikte yürüyen dönem dönem çalışma planı."
-date: 2027-01-25
+date: 2026-12-12
 category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "120 soru"
-draft: true
+draft: false
 araclar: [plan, kpss-gun]
 planSablonu: kpss
 ---
 
-2027 KPSS Lisans **Genel Yetenek – Genel Kültür** oturumu **12 Eylül 2027 Pazar** günü; Alan Bilgisi oturumları 18–19 Eylül ([ÖSYM sınav takvimi](https://www.osym.gov.tr/Sayfa/SinavTakvimi)). Ocak sonundan bakınca önünde yaklaşık **33 hafta** var. YKS ve LGS'ye göre uzun bir süre; ama KPSS'ye hazırlananların çoğu bu süreyi bir işle ya da son sınıf dersleriyle paylaşıyor. Bu yüzden planın asıl işi, sınırlı saati doğru yere koymak.
+2027 KPSS Lisans **Genel Yetenek – Genel Kültür** oturumu **12 Eylül 2027 Pazar** günü; Alan Bilgisi oturumları 18–19 Eylül ([ÖSYM sınav takvimi](https://www.osym.gov.tr/Sayfa/SinavTakvimi)). Aralık ortasından bakınca önünde yaklaşık **39 hafta** var. YKS ve LGS'ye göre uzun bir süre; ama KPSS'ye hazırlananların çoğu bu süreyi bir işle ya da son sınıf dersleriyle paylaşıyor. Bu yüzden planın asıl işi, sınırlı saati doğru yere koymak.
 
 Kalan günü her an görmek istersen: [KPSS'ye kaç gün kaldı?](/kpss-kac-gun-kaldi)
 
@@ -44,9 +44,9 @@ Buradan çıkan pratik sonuçlar:
 - **Genel Kültür'ün dörtte üçü Tarih ve Coğrafya.** Tarihin içinde en büyük pay Atatürk İlkeleri ve İnkılap Tarihi (%20) ve Osmanlı Tarihi (%15).
 - **Genel Yetenek'in yarısı sayısal.** Sayısal akıl yürütme uzun sürede ve düzenli soru çözümüyle gelişen bir beceri; son aylara bırakılacak bölüm değil.
 
-## Üç dönem: 33 hafta nasıl bölünür?
+## Üç dönem: 39 hafta nasıl bölünür?
 
-### 1. Dönem — Şubat → Mayıs: konuları bitir
+### 1. Dönem — Aralık → Mayıs: konuları bitir
 
 En uzun dönem. Hedef, Haziran başına kadar **hiç görmediğin konu kalmaması**.
 
@@ -92,7 +92,7 @@ Blokları 25+5 ya da 50+10 düzeninde kurmak için: [Pomodoro tekniği](/blog/po
 
 ## Kısaca
 
-- 2027 KPSS GY-GK 12 Eylül'de; önünde yaklaşık 33 hafta var.
+- 2027 KPSS GY-GK 12 Eylül'de; önünde yaklaşık 39 hafta var.
 - 120 soru, 130 dakika; 4 yanlış 1 doğruyu götürür; P3'te iki test eşit ağırlıkta (2026 kılavuzu).
 - Genel Kültür'ün dörtte üçü Tarih ve Coğrafya; Genel Yetenek'in yarısı sayısal.
 - Mayıs sonuna kadar konuları bitir, Haziran–Temmuz deneme, Ağustos–Eylül tekrar.

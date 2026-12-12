@@ -1,7 +1,7 @@
 // Haftalık çalışma planı aracı: ders listeleri ve örnek haftalar.
 // Örnek haftalar blog yazılarındaki şablon tablolardan alındı; tablo değişirse burayı da güncelle:
 //   yks  → src/content/blog/yks-6-ay-kala-calisma-programi.md
-//   lgs  → src/content/blog/lgs-5-ay-kala-calisma-plani.md
+//   lgs  → src/content/blog/lgs-6-ay-kala-calisma-plani.md
 //   kpss → src/content/blog/kpss-2027-calisma-plani.md
 // Başlangıç saatleri ve blok süreleri yazılarda yok; aracın varsayılanıdır, kullanıcı değiştirir.
 
@@ -56,7 +56,7 @@ export const ORNEKLER: Record<Exclude<SinavAnahtari, 'diger'>, { kaynak: string;
     ],
   },
   lgs: {
-    kaynak: '/blog/lgs-5-ay-kala-calisma-plani',
+    kaynak: '/blog/lgs-6-ay-kala-calisma-plani',
     gunler: [
       gun('17:00', b('mat', 'Konu + soru', 40), b('tr', 'Paragraf', 40), b('ink', 'Tekrar', 25)),
       gun('17:00', b('fen', 'Konu + soru', 40), b('mat', 'Soru', 40), b('dil', 'Kelime', 25)),

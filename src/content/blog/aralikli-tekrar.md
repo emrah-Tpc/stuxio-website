@@ -2,11 +2,11 @@
 slug: aralikli-tekrar
 title: "Aralıklı tekrar: konuları unutmamak için tekrar takvimi"
 description: "Konuyu tek seferde değil aralıklarla tekrar etmek, öğrendiğini daha uzun tutar. Sınav hazırlığına uyan basit bir tekrar takvimi ve nasıl tutulacağı."
-date: 2027-02-01
+date: 2026-12-12
 category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "1·3·7·21"
-draft: true
+draft: false
 araclar: [plan]
 ---
 
@@ -47,7 +47,7 @@ Her konu için ayrı tarih hatırlamak zor. İki kolay yol:
 1. **Ajanda ya da takvim:** Konuyu bitirdiğin gün, tablodaki dört tekrarı ilgili günlere tek satır olarak yaz ("Türev — 1. tekrar"). Her sabah o günün satırlarına bakarsın.
 2. **Kutu sistemi:** Konu ya da kavram kartlarını kutulara ayır: "yarın", "3 gün", "1 hafta", "3 hafta". Bir kart tekrarda doğru gelirse bir sonraki kutuya geçer, yanlış gelirse ilk kutuya döner.
 
-Haftalık programa bunun için sabit bir yer ayır: örneğin her gün ilk 20–30 dakika o günün tekrarları. Haftalık programı kurmak için: [YKS'ye 6 ay kala çalışma programı](/blog/yks-6-ay-kala-calisma-programi) ve [LGS'ye 5 ay kala çalışma planı](/blog/lgs-5-ay-kala-calisma-plani).
+Haftalık programa bunun için sabit bir yer ayır: örneğin her gün ilk 20–30 dakika o günün tekrarları. Haftalık programı kurmak için: [YKS'ye 6 ay kala çalışma programı](/blog/yks-6-ay-kala-calisma-programi) ve [LGS'ye 6 ay kala çalışma planı](/blog/lgs-6-ay-kala-calisma-plani).
 
 ## Denemeler de tekrardır
 

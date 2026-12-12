@@ -2,11 +2,11 @@
 slug: yks-6-ay-kala-calisma-programi
 title: "YKS'ye 6 ay kala çalışma programı: haftalık plan ve dönem dönem yapılacaklar"
 description: "2027 YKS'ye yaklaşık 27 hafta var. Kalan süreyi üç döneme ayıran, ÖSYM puan ağırlıklarına göre ders dağılımı yapan ve haftalık şablon veren çalışma programı."
-date: 2026-12-14
+date: 2026-12-12
 category: yks
 author: Stuxio ekibi
 kapakVurgu: "27 hafta"
-draft: true
+draft: false
 araclar: [plan, yks-gun, yks-puan]
 planSablonu: yks
 ---

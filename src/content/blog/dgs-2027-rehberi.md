@@ -2,11 +2,11 @@
 slug: dgs-2027-rehberi
 title: "DGS 2027: sınav tarihi, puan nasıl hesaplanır, ÖBP ne kadar etkiler?"
 description: "2027 DGS 18 Temmuz'da. 50 sayısal, 50 sözel soru; 4 yanlış 1 doğruyu götürür. ÖSYM kılavuzundaki formülle ÖBP'nin ve puan türü katsayılarının etkisi."
-date: 2027-01-12
+date: 2026-12-12
 category: dgs-gecis
 author: Stuxio ekibi
 kapakVurgu: "50+50"
-draft: true
+draft: false
 araclar: [dgs-puan, dgs-gun, plan]
 ---
 

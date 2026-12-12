@@ -2,11 +2,11 @@
 slug: yds-yokdil-2027-tarihleri-puanlama
 title: "YDS ve YÖKDİL 2027: sınav tarihleri, puan hesaplama ve çalışma düzeni"
 description: "2027'de YDS 28 Mart ve 21 Kasım'da, YÖKDİL 28 Şubat ve 25 Temmuz'da. İki sınav da 80 soru, yanlışlar puanı düşürmüyor. Tarihler, puanlama ve haftalık düzen."
-date: 2027-01-05
+date: 2026-12-12
 category: dil-sinavlari
 author: Stuxio ekibi
 kapakVurgu: "80 soru"
-draft: true
+draft: false
 araclar: [yds-puan, yds-gun, yokdil-gun, plan]
 ---
 

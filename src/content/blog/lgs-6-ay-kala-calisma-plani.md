@@ -1,17 +1,17 @@
 ---
-slug: lgs-5-ay-kala-calisma-plani
-title: "LGS'ye 5 ay kala çalışma planı: okulla birlikte haftalık düzen"
-description: "LGS 13 Haziran 2027'de, önünde yaklaşık 22 hafta var. Süreyi ders katsayılarına göre dağıtan, okul haftasına sığan ve dönem dönem ne yapılacağını gösteren plan."
-date: 2027-01-11
+slug: lgs-6-ay-kala-calisma-plani
+title: "LGS'ye 6 ay kala çalışma planı: okulla birlikte haftalık düzen"
+description: "LGS 13 Haziran 2027'de, önünde yaklaşık 26 hafta var. Süreyi ders katsayılarına göre dağıtan, okul haftasına sığan ve dönem dönem ne yapılacağını gösteren plan."
+date: 2026-12-12
 category: lgs
 author: Stuxio ekibi
-kapakVurgu: "22 hafta"
-draft: true
+kapakVurgu: "26 hafta"
+draft: false
 araclar: [plan, lgs-gun, lgs-puan]
 planSablonu: lgs
 ---
 
-LGS **13 Haziran 2027 Pazar** günü yapılacak ([MEB Ölçme, Değerlendirme ve Sınav Hizmetleri](https://odsgm.meb.gov.tr/)). Ocak ortasından bakınca önünde yaklaşık **22 hafta** var. Bu süreyi üç döneme bölüp her haftayı okul düzenine uyan aynı iskeletle kurarsan, hem okul derslerini hem LGS hazırlığını aynı anda taşıyabilirsin.
+LGS **13 Haziran 2027 Pazar** günü yapılacak ([MEB Ölçme, Değerlendirme ve Sınav Hizmetleri](https://odsgm.meb.gov.tr/)). Aralık ortasından bakınca önünde yaklaşık **26 hafta** var. Bu süreyi üç döneme bölüp her haftayı okul düzenine uyan aynı iskeletle kurarsan, hem okul derslerini hem LGS hazırlığını aynı anda taşıyabilirsin.
 
 Kalan günü her an görmek istersen: [LGS'ye kaç gün kaldı?](/lgs-kac-gun-kaldi)
 
@@ -41,9 +41,9 @@ Bu, diğer üç testi bırakmak demek değil: onlarda soru az ve konu kısa oldu
 
 Soru başına düşen süre sözelde 1,5 dakika, sayısalda 2 dakika. Denemelerde iki oturumu bu ayrı sürelerle çöz ki iki tempoya da alış.
 
-## Üç dönem: kalan 22 hafta nasıl bölünür?
+## Üç dönem: kalan 26 hafta nasıl bölünür?
 
-### 1. Dönem — Ocak ortası → Şubat sonu: eksikleri kapat
+### 1. Dönem — Aralık ortası → Şubat sonu: eksikleri kapat
 
 Yarıyıl tatili (25 Ocak – 5 Şubat) bu dönemin içinde. Tatili eksik kapatmaya ayırmak için: [Yarıyıl tatilinde iki haftalık program](/blog/yariyil-tatili-calisma-programi).
 
@@ -94,7 +94,7 @@ Hedef liseye göre hangi derste kaç net gerektiğini görmek için netlerini [L
 
 ## Kısaca
 
-- LGS 13 Haziran 2027'de; önünde yaklaşık 22 hafta var.
+- LGS 13 Haziran 2027'de; önünde yaklaşık 26 hafta var.
 - Ağırlıklı netin yaklaşık %89'u Türkçe, Matematik ve Fen'den geliyor; zamanın büyük kısmı bu üç derse.
 - Şubat sonuna kadar eksik kapat, Mart–Nisan deneme ve analiz, Mayıs–Haziran tekrar ve sınav provası.
 - Okul günlerinde her gün en az bir blok 4 katsayılı derslerden, kısa bloklarda 1 katsayılı dersler.
