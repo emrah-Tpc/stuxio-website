@@ -37,12 +37,17 @@ const desc = 'Sınava hazırlanırken işe yarayan çalışma teknikleri, YKS ve
     <aside class="arac-ray" aria-labelledby="arac-baslik">
       <h2 id="arac-baslik" class="t-meta">Sınav araçları</h2>
       <ul class="arac-sayac">
-        {SINAVLAR.map((s) => (
-          <li><a href={`/${s.anahtar}-kac-gun-kaldi`}>
-            <span class="as-sayi" data-hedef={s.ilkGun}>{Math.max(0, Math.ceil((Date.parse(s.ilkGun + 'T00:00:00+03:00') - Date.now()) / 864e5))}</span>
-            <span class="as-ad">gün kaldı<b>{s.ad} {s.yil}</b></span>
-          </a></li>
-        ))}
+        {SINAVLAR.map((s) => {
+          const kalan = (t: string) => Math.ceil((Date.parse(t + 'T00:00:00+03:00') - Date.now()) / 864e5);
+          const d = s.donemler?.find((x) => kalan(x.tarih) >= 0);
+          const hedef = d?.tarih ?? s.ilkGun;
+          return (
+            <li><a href={`/${s.anahtar}-kac-gun-kaldi`}>
+              <span class="as-sayi" data-hedef={hedef} data-donemler={s.donemler ? JSON.stringify(s.donemler) : undefined}>{Math.max(0, kalan(hedef))}</span>
+              <span class="as-ad">gün kaldı<b data-ad>{d?.ad ?? s.ad} {s.yil}</b></span>
+            </a></li>
+          );
+        })}
       </ul>
       <ul class="arac-link">
         {Object.values(ARACLAR).filter((a) => a.tur !== 'sayac').map((a) => <li><a href={a.yol}>{a.ad}</a></li>)}
@@ -53,8 +58,15 @@ const desc = 'Sınava hazırlanırken işe yarayan çalışma teknikleri, YKS ve
   <script is:inline>
     document.querySelectorAll('.as-sayi[data-hedef]').forEach(function (e) {
       var bugun = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
-      var g = Math.round((Date.parse(e.dataset.hedef) - Date.parse(bugun)) / 864e5);
-      e.textContent = Math.max(0, g);
+      var fark = function (h) { return Math.round((Date.parse(h) - Date.parse(bugun)) / 864e5); };
+      var hedef = e.dataset.hedef;
+      if (e.dataset.donemler) {
+        var d = JSON.parse(e.dataset.donemler), sec = d[d.length - 1];
+        for (var i = 0; i < d.length; i++) { if (fark(d[i].tarih) >= 0) { sec = d[i]; break; } }
+        hedef = sec.tarih;
+        var b = e.parentNode.querySelector('[data-ad]'); if (b) b.textContent = sec.ad + ' ' + sec.tarih.slice(0, 4);
+      }
+      e.textContent = Math.max(0, fark(hedef));
     });
   </script>
 </Base>

@@ -1,28 +1,38 @@
 ---
 // Kalan gün sayacı. Sayı derlemede hesaplanır (JS kapalıyken de doğruya yakın),
 // sayfa açılınca tarayıcı Türkiye saatine göre yeniden hesaplar — derleme eski kalsa da doğru.
-interface Props { hedef: string; kucuk?: boolean }
-const { hedef, kucuk = false } = Astro.props;
+// donemler verilirse (YDS/1, YDS/2 gibi) bugünden sonraki ilk sınav hedeflenir ve adı yazılır.
+interface Props { hedef: string; kucuk?: boolean; donemler?: { ad: string; tarih: string }[] }
+const { hedef, kucuk = false, donemler } = Astro.props;
 const gunFarki = (h: string) => {
   const bugun = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
   const b = Date.UTC(bugun.getFullYear(), bugun.getMonth(), bugun.getDate());
   return Math.round((Date.parse(h + 'T00:00:00Z') - b) / 86400000);
 };
-const g = gunFarki(hedef);
+const siradaki = donemler?.find((d) => gunFarki(d.tarih) >= 0) ?? donemler?.[donemler.length - 1];
+const h = siradaki?.tarih ?? hedef;
+const g = gunFarki(h);
 ---
-<div class:list={['sayac', { kucuk }]} data-hedef={hedef}>
+<div class:list={['sayac', { kucuk }]} data-hedef={h} data-donemler={donemler ? JSON.stringify(donemler) : undefined}>
   <span class="sayac-sayi">{Math.max(g, 0)}</span>
   <span class="sayac-birim">{g > 0 ? 'gün kaldı' : g === 0 ? 'Sınav bugün' : 'Sınav yapıldı'}</span>
-  <span class="sayac-hafta">{g > 0 ? `≈ ${Math.floor(g / 7)} hafta ${g % 7} gün` : ''}</span>
+  <span class="sayac-hafta">{g > 0 ? `≈ ${Math.floor(g / 7)} hafta ${g % 7} gün` : ''}{siradaki ? ` · ${siradaki.ad}` : ''}</span>
 </div>
 <script is:inline>
   document.querySelectorAll('.sayac[data-hedef]').forEach(function (el) {
     var s = new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' });
     var t = new Date(s);
     var b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
-    var g = Math.round((Date.parse(el.dataset.hedef + 'T00:00:00Z') - b) / 86400000);
+    var fark = function (h) { return Math.round((Date.parse(h + 'T00:00:00Z') - b) / 86400000); };
+    var hedef = el.dataset.hedef, ad = '';
+    if (el.dataset.donemler) {
+      var d = JSON.parse(el.dataset.donemler), sec = d[d.length - 1];
+      for (var i = 0; i < d.length; i++) { if (fark(d[i].tarih) >= 0) { sec = d[i]; break; } }
+      hedef = sec.tarih; ad = ' · ' + sec.ad;
+    }
+    var g = fark(hedef);
     el.querySelector('.sayac-sayi').textContent = Math.max(g, 0);
     el.querySelector('.sayac-birim').textContent = g > 0 ? 'gün kaldı' : g === 0 ? 'Sınav bugün' : 'Sınav yapıldı';
-    el.querySelector('.sayac-hafta').textContent = g > 0 ? '≈ ' + Math.floor(g / 7) + ' hafta ' + (g % 7) + ' gün' : '';
+    el.querySelector('.sayac-hafta').textContent = (g > 0 ? '≈ ' + Math.floor(g / 7) + ' hafta ' + (g % 7) + ' gün' : '') + ad;
   });
 </script>

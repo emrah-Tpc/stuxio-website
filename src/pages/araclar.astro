@@ -7,9 +7,10 @@ import { ARACLAR } from '../lib/araclar';
 const gruplar = [
   { baslik: 'Planla', tur: 'plan' },
   { baslik: 'Hesapla', tur: 'hesap' },
+  { baslik: 'Üniversitede geçiş', tur: 'gecis' },
   { baslik: 'Sınava kalan süre', tur: 'sayac' },
 ] as const;
-const desc = 'Sınava hazırlananlar için ücretsiz araçlar: haftalık çalışma planı, YKS ve LGS puan hesaplama, sınava kaç gün kaldı sayaçları. Kayıt gerekmez.';
+const desc = 'Ücretsiz sınav araçları: haftalık çalışma planı; YKS, LGS, DGS, YDS ve YÖKDİL puan hesaplama; yatay geçiş şartları; sınava kaç gün kaldı sayaçları.';
 ---
 <Base title="Ücretsiz sınav araçları: çalışma planı, puan hesaplama, sınav sayacı" description={desc} path="/araclar"
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Stuxio araçlar', url: 'https://stuxio.net/araclar', inLanguage: 'tr' }]}>

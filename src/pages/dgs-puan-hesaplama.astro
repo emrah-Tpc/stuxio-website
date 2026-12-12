@@ -1,0 +1,123 @@
+---
+// DGS net ve ÖBP hesaplama. Kaynak: ÖSYM 2026-DGS Başvuru Kılavuzu §3.1, §4.1–4.3, Tablo-A.
+//  - 50 sayısal + 50 sözel; ham puan = doğru − yanlış/4
+//  - ÖBP = ön lisans not ortalaması (100'lük; 50 altı 50 sayılır) × 0,8; önceki yıl yerleşene ÖBP × 0,45
+//  - DGS puanı = katsayılar × (sayısal std, sözel std, ÖBP); ÖBP katsayısı üç puan türünde de 0,6
+// Standart puan tüm adayların ortalaması/sapmasıyla hesaplandığı için DGS puanının KENDİSİ
+// dışarıdan kesin hesaplanamaz; sayfa bunu açıkça söyler, tahmin üretmez.
+import Base from '../layouts/Base.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+
+const kilavuz = 'https://www.osym.gov.tr/2026dgs-kilavuz-ve-basvuru-bilgileri';
+const sss = [
+  { s: 'DGS\'de kaç soru var?', c: '50 sayısal ve 50 sözel olmak üzere 100 soru. Sorular ön lisans bilgisini değil, sayısal ve sözel akıl yürütmeyi ölçer.' },
+  { s: 'DGS\'de 4 yanlış 1 doğruyu götürür mü?', c: 'Evet. ÖSYM her bölümde doğru sayısından yanlış sayısının dörtte birini çıkararak ham puanı bulur.' },
+  { s: 'ÖBP nasıl hesaplanır?', c: 'Ön lisans not ortalaman 100\'lük sisteme çevrilir (50\'nin altı 50 sayılır) ve 0,8 ile çarpılır. Böylece ÖBP 40 ile 80 arasında olur. Bir önceki yıl DGS ile bir programa yerleştiysen ÖBP\'n ayrıca 0,45 ile çarpılır.' },
+  { s: '4\'lük not ortalaması nasıl çevrilir?', c: 'ÖSYM kılavuzuna göre bütün not sistemleri doğru orantıyla 100\'lük sisteme dönüştürülür. 4\'lük sistemde bu, ortalamayı 25 ile çarpmak demektir (ör. 3,20 → 80).' },
+  { s: 'DGS puanımı neden kesin hesaplamıyorsunuz?', c: 'DGS puanı ham puanların değil standart puanların üzerine kurulur. Standart puan, o yıl sınava giren bütün adayların ortalaması ve standart sapmasıyla hesaplanır; bu değerler sınavdan sonra belli olur. Kesin puan veren her hesaplayıcı tahmin yapar.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'DGS net ve ÖBP hesaplama', url: 'https://stuxio.net/dgs-puan-hesaplama', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
+];
+const desc = 'DGS sayısal ve sözel netini, ön lisans başarı puanını (ÖBP) ve ÖBP\'nin DGS puanına katkısını ÖSYM kılavuzundaki formülle hesapla. 4 yanlış 1 doğruyu götürür.';
+---
+<Base title="DGS puan hesaplama: net, ÖBP ve puan türü katsayıları" description={desc} path="/dgs-puan-hesaplama" jsonLd={jsonLd}>
+  <section class="container hesap-sayfa">
+    <p class="kirinti t-meta">Sınav araçları <span aria-hidden="true">/</span> DGS</p>
+    <h1>DGS net ve ÖBP hesaplama</h1>
+    <p class="blog-lead">Doğru-yanlış sayılarını ve ön lisans ortalamanı gir; netlerin, ÖBP'n ve ÖBP'nin DGS puanına kattığı puan ÖSYM formülüyle hesaplanır.</p>
+    <p class="uyari">DGS puanının tamamı adayların ortalamasına bağlı standart puanlarla hesaplanır; bu değerler sınavdan önce bilinmez. Bu yüzden burada yalnız kesin olan kısımları hesaplıyoruz.</p>
+
+    <form class="hesap" id="hesap" autocomplete="off" onsubmit="return false">
+      <div class="hesap-girdi">
+        <fieldset>
+          <legend>Test</legend>
+          <div class="satir satir-bas" aria-hidden="true"><span></span><span>Doğru</span><span>Yanlış</span><span>Net</span></div>
+          <div class="satir" data-test="say">
+            <label for="d-say">Sayısal <small>50 soru</small></label>
+            <input id="d-say" type="number" inputmode="numeric" min="0" max="50" placeholder="0" aria-label="Sayısal doğru" />
+            <input id="y-say" type="number" inputmode="numeric" min="0" max="50" placeholder="0" aria-label="Sayısal yanlış" />
+            <output id="n-say">0</output>
+          </div>
+          <div class="satir" data-test="soz">
+            <label for="d-soz">Sözel <small>50 soru</small></label>
+            <input id="d-soz" type="number" inputmode="numeric" min="0" max="50" placeholder="0" aria-label="Sözel doğru" />
+            <input id="y-soz" type="number" inputmode="numeric" min="0" max="50" placeholder="0" aria-label="Sözel yanlış" />
+            <output id="n-soz">0</output>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ön lisans ortalaman</legend>
+          <div class="satir tek">
+            <label for="ort">Not ortalaması <small>4'lük ya da 100'lük</small></label>
+            <input id="ort" class="sayi-metin" type="text" inputmode="decimal" placeholder="3,10 / 78" />
+          </div>
+          <label class="kutu"><input id="gecen" type="checkbox" /> Geçen yılki DGS ile bir programa yerleştim</label>
+        </fieldset>
+      </div>
+      <aside class="hesap-sonuc" id="sonuc" aria-live="polite">
+        <p class="t-meta">Sonuç</p>
+        <dl class="lgs-sonuc">
+          <div><dt>Sayısal net</dt><dd id="say">0</dd></div>
+          <div><dt>Sözel net</dt><dd id="soz">0</dd></div>
+          <div class="ana"><dt>ÖBP <small>40–80</small></dt><dd id="obp">—</dd></div>
+          <div><dt>ÖBP'nin DGS puanına katkısı <small>× 0,6, üç puan türünde</small></dt><dd id="katki">—</dd></div>
+        </dl>
+        <p class="dipnot">Hangi puan türünde hangi bölüm ağır basar: aşağıdaki katsayı tablosu.</p>
+        <button type="reset" class="btn btn-ghost btn-sm">Temizle</button>
+      </aside>
+    </form>
+
+    <h2>DGS puanı nasıl oluşur?</h2>
+    <div class="doc">
+      <p>ÖSYM'nin <a href={kilavuz} rel="noopener" target="_blank">2026-DGS Başvuru Kılavuzu</a>'na göre önce her bölümde ham puan bulunur: doğru sayısından yanlışların dörtte biri çıkarılır. Ham puanlar, o yılki bütün adayların ortalaması 50, standart sapması 10 olacak şekilde standart puana çevrilir. Son olarak standart puanlar ve ÖBP aşağıdaki katsayılarla çarpılıp toplanır.</p>
+      <table>
+        <thead><tr><th>Puan türü</th><th>Sayısal std.</th><th>Sözel std.</th><th>ÖBP</th></tr></thead>
+        <tbody>
+          <tr><td>DGS-SAY</td><td>3</td><td>0,6</td><td>0,6</td></tr>
+          <tr><td>DGS-SÖZ</td><td>0,6</td><td>3</td><td>0,6</td></tr>
+          <tr><td>DGS-EA</td><td>1,8</td><td>1,8</td><td>0,6</td></tr>
+        </tbody>
+      </table>
+      <p class="dim">Kaynak: ÖSYM 2026-DGS Başvuru Kılavuzu, Tablo-A ve 4.1–4.3. Her iki testten de en az 1 ham puan almayanların DGS puanı hesaplanmaz.</p>
+      <p>Tablo şunu söyler: sayısal puanla öğrenci alan bir bölüm hedefliyorsan sayısal neti, sözel puanla alan bir bölüm hedefliyorsan sözel neti beş kat ağır sayılır. Eşit ağırlıkta ikisi denktir. Hazırlık süreni buna göre bölmek, en çok puanı getiren yoldur.</p>
+      <h2>Sık sorulanlar</h2>
+      {sss.map((q) => <><h3>{q.s}</h3><p>{q.c}</p></>)}
+    </div>
+
+    <IndirKutusu
+      baslik="Çalışırken sayısala mı sözele mi ne kadar zaman ayırdığını gör."
+      metin="Stuxio'da her bölüm için ayrı ders aç; kronometre süreyi derse işler, haftalık grafikte dağılımı görürsün."
+      kaynak="dgs-puan" />
+
+    <nav class="diger-sayaclar" aria-label="İlgili araçlar">
+      <a href="/dgs-kac-gun-kaldi">DGS'ye kaç gün kaldı?</a>
+      <a href="/haftalik-calisma-plani">Haftalık çalışma planı</a>
+      <a href="/yatay-gecis-sartlari">Yatay geçiş şartları</a>
+    </nav>
+  </section>
+  <script is:inline>
+    var fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+    function sayi(id) { var v = parseFloat(String(document.getElementById(id).value).replace(',', '.')); return isFinite(v) && v > 0 ? v : 0; }
+    function hesapla() {
+      ['say', 'soz'].forEach(function (t) {
+        var d = Math.min(sayi('d-' + t), 50), y = Math.min(sayi('y-' + t), 50 - d), n = d - y / 4;
+        document.getElementById('n-' + t).textContent = (d || y) ? fmt.format(n) : '0';
+        document.getElementById(t).textContent = fmt.format(n);
+        document.querySelector('[data-test="' + t + '"]').classList.toggle('asim', sayi('d-' + t) + sayi('y-' + t) > 50);
+      });
+      var o = sayi('ort');
+      if (!o) { document.getElementById('obp').textContent = '—'; document.getElementById('katki').textContent = '—'; return; }
+      var yuzluk = o <= 4 ? o * 25 : Math.min(o, 100);
+      var obp = Math.max(yuzluk, 50) * 0.8;
+      if (document.getElementById('gecen').checked) obp *= 0.45;
+      document.getElementById('obp').textContent = fmt.format(obp) + (o <= 4 ? ' (100\'lükte ' + fmt.format(yuzluk) + ')' : '');
+      document.getElementById('katki').textContent = '+' + fmt.format(obp * 0.6) + ' puan';
+    }
+    var f = document.getElementById('hesap');
+    f.addEventListener('input', hesapla); f.addEventListener('change', hesapla);
+    f.addEventListener('reset', function () { setTimeout(hesapla, 0); });
+    hesapla();
+  </script>
+</Base>

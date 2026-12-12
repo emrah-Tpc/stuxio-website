@@ -1,0 +1,92 @@
+---
+// YDS ve YÖKDİL puan hesaplama. Kural ÖSYM kılavuzlarından (2026-YDS/2 §3.8, 2026-YÖKDİL/2 §3):
+// 80 soru, yalnız doğrular sayılır, puan 100 üzerinden → doğru × 100/80. YDS seviyeleri A–E.
+import Base from '../layouts/Base.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+
+const sss = [
+  { s: 'YDS puanı nasıl hesaplanır?', c: 'Test hazırlanan dillerde YDS 80 sorudur. ÖSYM yalnız doğru cevapları sayar, yanlışlar puanı düşürmez; doğru sayısı 100 üzerinden puana çevrilir. Bu yüzden her doğru 1,25 puandır.' },
+  { s: 'YÖKDİL puanı nasıl hesaplanır?', c: 'YÖKDİL de 80 sorudur ve süresi 180 dakikadır. Yalnız doğrular sayılır, puan 100 üzerinden hesaplanır; her doğru yine 1,25 puan eder.' },
+  { s: 'YDS\'de yanlış doğruyu götürür mü?', c: 'Hayır. ÖSYM kılavuzunda değerlendirmede yalnız doğru cevapların dikkate alınacağı, yanlışların dikkate alınmayacağı yazar. Boş bırakmak ile yanlış yapmak arasında puan farkı yoktur.' },
+  { s: 'YDS seviyeleri nedir?', c: '90–100 A, 80–89 B, 70–79 C, 60–69 D, 50–59 E seviyesidir. Hangi seviyeye ne tazminat ödeneceği ilgili mevzuata göre belirlenir.' },
+  { s: 'Kaç doğru kaç puan eder?', c: '64 doğru 80 puan, 56 doğru 70 puan, 48 doğru 60 puan, 40 doğru 50 puan eder.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'YDS ve YÖKDİL puan hesaplama', url: 'https://stuxio.net/yds-puan-hesaplama', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
+];
+const desc = 'YDS ve YÖKDİL doğru sayını gir; 100 üzerinden puanını, YDS seviyeni ve hedef puan için kaç doğru gerektiğini gör. Yanlışlar puanı düşürmez.';
+const tablo = [100, 90, 80, 75, 70, 65, 60, 55, 50];
+---
+<Base title="YDS ve YÖKDİL puan hesaplama: kaç doğru kaç puan?" description={desc} path="/yds-puan-hesaplama" jsonLd={jsonLd}>
+  <section class="container hesap-sayfa">
+    <p class="kirinti t-meta">Sınav araçları <span aria-hidden="true">/</span> YDS ve YÖKDİL</p>
+    <h1>YDS ve YÖKDİL puan hesaplama</h1>
+    <p class="blog-lead">Doğru sayını gir; puanın ve YDS seviyen anında çıkar. Hesap ÖSYM kılavuzundaki kuralla yapılır, tahmin değildir.</p>
+
+    <form class="hesap" id="hesap" autocomplete="off" onsubmit="return false">
+      <div class="hesap-girdi">
+        <fieldset>
+          <legend>Sınavın</legend>
+          <div class="satir tek">
+            <label for="dogru">Doğru sayısı <small>80 soru · yanlışlar sayılmaz</small></label>
+            <input id="dogru" type="number" inputmode="numeric" min="0" max="80" placeholder="0" />
+          </div>
+          <div class="satir tek">
+            <label for="hedef">Hedef puanın <small>isteğe bağlı</small></label>
+            <input id="hedef" type="number" inputmode="numeric" min="0" max="100" placeholder="ör. 70" />
+          </div>
+        </fieldset>
+      </div>
+      <aside class="hesap-sonuc" id="sonuc" aria-live="polite">
+        <p class="t-meta">Sonuç</p>
+        <dl class="lgs-sonuc">
+          <div class="ana"><dt>Puan <small>100 üzerinden</small></dt><dd id="puan">—</dd></div>
+          <div><dt>YDS seviyesi</dt><dd id="seviye">—</dd></div>
+          <div><dt>Hedef için gereken doğru</dt><dd id="gereken">—</dd></div>
+        </dl>
+        <button type="reset" class="btn btn-ghost btn-sm">Temizle</button>
+      </aside>
+    </form>
+
+    <h2>Kaç doğru kaç puan?</h2>
+    <div class="doc"><table>
+      <thead><tr><th>Puan</th><th>Gereken doğru</th><th>YDS seviyesi</th></tr></thead>
+      <tbody>{tablo.map((p) => <tr><td>{p}</td><td>{Math.ceil(p * 0.8)}</td><td>{p >= 90 ? 'A' : p >= 80 ? 'B' : p >= 70 ? 'C' : p >= 60 ? 'D' : 'E'}</td></tr>)}</tbody>
+    </table></div>
+
+    <h2>Nasıl hesaplanıyor?</h2>
+    <div class="doc">
+      <p>ÖSYM'nin <a href="https://www.osym.gov.tr/2026-yds2-kilavuz-ve-basvuru-bilgileri" rel="noopener" target="_blank">2026-YDS/2 kılavuzuna</a> göre test hazırlanan dillerde sınav 80 çoktan seçmeli sorudur; değerlendirmede yalnız doğru cevaplar sayılır ve doğru sayısı 100 üzerinden puana çevrilir. <a href="https://www.osym.gov.tr/yokdil2-kilavuz-ve-basvuru-bilgileri-20260624105822135" rel="noopener" target="_blank">YÖKDİL kılavuzu</a> da 80 soru, 180 dakika ve aynı değerlendirmeyi öngörür.</p>
+      <p>Sınavdan sonra iptal edilen soru olursa ÖSYM kalan soruların puan değerini yeniden belirler; o durumda sonucun buradakinden biraz farklı çıkabilir.</p>
+      <h2>Sık sorulanlar</h2>
+      {sss.map((q) => <><h3>{q.s}</h3><p>{q.c}</p></>)}
+    </div>
+
+    <IndirKutusu
+      baslik="Dil sınavı, her gün biraz çalışılarak kazanılır."
+      metin="Stuxio'da kelime, okuma ve deneme için ayrı ders aç; hangisine ne kadar zaman ayırdığını haftalık grafikte gör."
+      kaynak="yds-puan" />
+
+    <nav class="diger-sayaclar" aria-label="İlgili araçlar">
+      <a href="/yds-kac-gun-kaldi">YDS'ye kaç gün kaldı?</a>
+      <a href="/yokdil-kac-gun-kaldi">YÖKDİL'e kaç gün kaldı?</a>
+      <a href="/haftalik-calisma-plani">Haftalık çalışma planı</a>
+    </nav>
+  </section>
+  <script is:inline>
+    var fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
+    function deger(id, ust) { var v = parseInt(document.getElementById(id).value, 10); return isFinite(v) && v >= 0 ? Math.min(v, ust) : null; }
+    function hesapla() {
+      var d = deger('dogru', 80), h = deger('hedef', 100);
+      var p = d === null ? null : d * 100 / 80;
+      document.getElementById('puan').textContent = p === null ? '—' : fmt.format(p);
+      document.getElementById('seviye').textContent = p === null ? '—' : p >= 90 ? 'A' : p >= 80 ? 'B' : p >= 70 ? 'C' : p >= 60 ? 'D' : p >= 50 ? 'E' : 'Seviye yok (50 altı)';
+      var g = h === null ? null : Math.ceil(h * 0.8 - 1e-9);
+      document.getElementById('gereken').textContent = g === null ? '—' : g + ' doğru' + (d !== null ? (d >= g ? ' · tuttu' : ' · ' + (g - d) + ' eksik') : '');
+    }
+    document.getElementById('hesap').addEventListener('input', hesapla);
+    document.getElementById('hesap').addEventListener('reset', function () { setTimeout(hesapla, 0); });
+    hesapla();
+  </script>
+</Base>

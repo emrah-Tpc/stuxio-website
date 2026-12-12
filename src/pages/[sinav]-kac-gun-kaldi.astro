@@ -9,8 +9,8 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Sinav };
 const yol = `/${s.anahtar}-kac-gun-kaldi`;
-const baslik = `${s.yil} ${s.ad}'ye kaç gün kaldı?`;
-const desc = `${s.yil} ${s.ad} sayacı: ${gunYaz(s.ilkGun)} tarihine kalan gün, oturum tarihleri ve sitene ekleyebileceğin ücretsiz sayaç.`;
+const baslik = `${s.yil} ${s.yonelme} kaç gün kaldı?`;
+const desc = `${s.yil} ${s.ad} sayacı: ${s.donemler ? s.donemler.map((d) => `${d.ad} ${gunYaz(d.tarih)}`).join(', ') : gunYaz(s.ilkGun)} tarihine kalan gün, oturum tarihleri ve sitene ekleyebileceğin ücretsiz sayaç.`;
 const gomuKod = `<iframe src="https://stuxio.net/gomulu/${s.anahtar}" width="320" height="150" style="border:0" title="${s.ad} sayacı" loading="lazy"></iframe>`;
 const digerleri = SINAVLAR.filter((x) => x.anahtar !== s.anahtar);
 const jsonLd = [
@@ -25,9 +25,11 @@ const jsonLd = [
   <section class="container sinav-sayfa">
     <p class="kirinti t-meta">Sınav sayaçları <span aria-hidden="true">/</span> {s.ad}</p>
     <h1>{baslik}</h1>
-    <p class="blog-lead">{s.uzunAd}: <strong>{gunYaz(s.ilkGun)}</strong></p>
+    <p class="blog-lead">{s.uzunAd}: {s.donemler
+      ? s.donemler.map((d, i) => <>{i > 0 && ' · '}{d.ad} <strong>{gunYaz(d.tarih)}</strong></>)
+      : <strong>{gunYaz(s.ilkGun)}</strong>}</p>
 
-    <Sayac hedef={s.ilkGun} />
+    <Sayac hedef={s.ilkGun} donemler={s.donemler} />
 
     <h2>Oturum tarihleri</h2>
     <div class="doc"><table>
@@ -57,7 +59,9 @@ const jsonLd = [
     <nav class="diger-sayaclar" aria-label="Diğer sayaçlar">
       {s.anahtar === 'yks' && <a href="/yks-puan-hesaplama">YKS puan hesaplama: netlerinle tahmini puanın</a>}
       {s.anahtar === 'lgs' && <a href="/lgs-puan-hesaplama">LGS puan hesaplama: netlerinle tahmini puan aralığın</a>}
-      {digerleri.map((d) => <a href={`/${d.anahtar}-kac-gun-kaldi`}>{d.yil} {d.ad}'ye kaç gün kaldı?</a>)}
+      {s.anahtar === 'dgs' && <a href="/dgs-puan-hesaplama">DGS net ve ÖBP hesaplama</a>}
+      {(s.anahtar === 'yds' || s.anahtar === 'yokdil') && <a href="/yds-puan-hesaplama">YDS ve YÖKDİL puan hesaplama</a>}
+      {digerleri.map((d) => <a href={`/${d.anahtar}-kac-gun-kaldi`}>{d.yil} {d.yonelme} kaç gün kaldı?</a>)}
     </nav>
   </section>
   <script is:inline>

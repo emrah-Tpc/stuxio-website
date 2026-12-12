@@ -1,0 +1,174 @@
+---
+// Yatay geçiş şartları kontrolü. Kurallar YÖK yönetmeliğinden (mevzuat.gov.tr, MevzuatNo 13948;
+// son değişiklik RG 28/2/2026-33182), sayfa metninden 12 Ara 2026'da okundu:
+//  Md.6/1 hazırlık, önlisansta ilk ve son yarıyıl, lisansta ilk iki ve son iki yarıyıl: geçiş yok
+//  Md.6/4 açık/uzaktan → örgün: GNO ≥ 90 (100'lük) ya da kayıt yılı puanı ≥ hedefin o yılki taban puanı
+//  Md.6/6 yabancı dille eğitim: dil yeterliği belgesi şart
+//  Md.7/4 değerlendirme: GNO + kayıt yılı YKS puanının en az %40'ı; Md.7/7 alt sınıfa başvuru yok
+//  Md.9/2 kurum içi kontenjan 2.–5. yarıyıl; Md.9/5 puan ≥ eşdeğer programların en düşük taban puanı
+//  Md.11/2-3 kurumlar arası: GNO ≥ 60 (100'lük) ya da puan ≥ hedef programın taban puanı
+//  Md.11/5-6 kurumlar arası kontenjan: önlisansta 2. ve 3. yarıyıl; lisansta 2.…(N−1). sınıf, Temmuz'da ilan
+//  Ek Md.1 merkezi puanla: kayıt yılı puanı ≥ hedefin taban puanı → hazırlık dahil başvuru
+import Base from '../layouts/Base.astro';
+import IndirKutusu from '../components/IndirKutusu.astro';
+
+const MEVZUAT = 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13948&MevzuatTur=7&MevzuatTertip=5';
+const sss = [
+  { s: 'Yatay geçiş için not ortalaması kaç olmalı?', c: 'Kurumlar arası yatay geçişte bitirdiğin dönemlerin genel not ortalaması 100 üzerinden en az 60 olmalı. Bu şartı sağlamıyorsan, kayıt olduğun yıldaki merkezi yerleştirme puanın geçmek istediğin programın taban puanına eşit ya da yüksekse yine başvurabilirsin (Yönetmelik Md. 11).' },
+  { s: '1. sınıfta yatay geçiş yapılır mı?', c: 'Not ortalamasıyla yapılan yatay geçişte hayır: lisansta ilk iki ve son iki yarıyıla, önlisansta ilk ve son yarıyıla, hazırlık sınıfına geçiş yapılamaz (Md. 6). Ancak merkezi puanla yatay geçişte (Ek Madde 1), puanın hedef programın kayıt yılındaki taban puanına eşit ya da yüksekse hazırlık sınıfı dahil başvurabilirsin.' },
+  { s: 'Merkezi puanla (Ek Madde 1) yatay geçiş nedir?', c: 'Kayıt olduğun yıldaki merkezi yerleştirme puanın, geçmek istediğin programın taban puanına eşit ya da yüksekse not ortalaması aranmadan başvurabilirsin. Başvuru takvimi ve kontenjan esaslarını Yükseköğretim Yürütme Kurulu belirler; başvuru kontenjandan fazlaysa en yüksek puandan başlanarak yerleştirilir.' },
+  { s: 'Açıköğretimden örgün öğretime geçilir mi?', c: 'Geçilebilir; ama genel not ortalamanın 100 üzerinden 90 veya üzeri olması ya da kayıt yılındaki merkezi yerleştirme puanının hedef programın o yılki taban puanına eşit veya yüksek olması gerekir (Md. 6/4).' },
+  { s: 'Başvurular nasıl değerlendirilir?', c: 'Genel not ortalaman ile kayıt olduğun yıldaki YKS puanının en az %40\'ı hesaba katılır; üniversite senatosu ek ölçüt koyabilir. Sonuçlar puan sırasıyla üniversitenin internet sayfasında ilan edilir ve asıl kadar yedek aday belirlenir (Md. 7, 8).' },
+  { s: '4\'lük ortalamamı nasıl 100\'lüğe çeviririm?', c: 'Yönetmeliğe göre dönüşümde Yükseköğretim Yürütme Kurulu\'nun belirlediği dönüştürme tabloları kullanılır (Md. 7/6). Üniversitenin öğrenci işleri sayfasında ya da not belgende 100\'lük karşılığı genelde yazar; bu araca 100\'lük değeri gir.' },
+];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Yatay geçiş şartları kontrolü', url: 'https://stuxio.net/yatay-gecis-sartlari', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
+];
+const desc = 'Yatay geçiş şartlarını sağlıyor musun? Programını, sınıfını, not ortalamanı ve puan durumunu gir; kurumlar arası, kurum içi ve Ek Madde 1 yollarından hangisinin açık olduğunu YÖK yönetmeliğine göre gör.';
+---
+<Base title="Yatay geçiş şartları 2027: not ortalaması, sınıf ve Ek Madde 1" description={desc} path="/yatay-gecis-sartlari" jsonLd={jsonLd}>
+  <section class="container hesap-sayfa">
+    <p class="kirinti t-meta">Sınav araçları <span aria-hidden="true">/</span> Yatay geçiş</p>
+    <h1>Yatay geçiş şartları</h1>
+    <p class="blog-lead">Durumunu gir; YÖK yönetmeliğine göre hangi yatay geçiş yolunun sana açık olduğunu, hangisinin neden kapalı olduğunu gör.</p>
+    <p class="uyari">Bu yönetmeliğin genel şartlarıdır. Üniversiteler senato kararıyla ek ölçüt koyabilir; başvurmadan önce hedef üniversitenin ilanını oku.</p>
+
+    <form class="hesap" id="hesap" autocomplete="off" onsubmit="return false">
+      <div class="hesap-girdi">
+        <fieldset>
+          <legend>Programın</legend>
+          <div class="satir tek">
+            <label for="sure">Program süresi</label>
+            <select id="sure">
+              <option value="2">Önlisans (2 yıl)</option>
+              <option value="4" selected>Lisans (4 yıl)</option>
+              <option value="5">Lisans (5 yıl)</option>
+              <option value="6">Lisans (6 yıl)</option>
+            </select>
+          </div>
+          <div class="satir tek">
+            <label for="tur">Şu an okuduğun program</label>
+            <select id="tur">
+              <option value="orgun">Örgün</option>
+              <option value="acik">Açık / uzaktan</option>
+            </select>
+          </div>
+          <div class="satir tek">
+            <label for="donem">Geçmek istediğin dönem</label>
+            <select id="donem"></select>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Notun ve puanın</legend>
+          <div class="satir tek">
+            <label for="gno">Genel not ortalaması <small>100'lük</small></label>
+            <input id="gno" class="sayi-metin" type="text" inputmode="decimal" placeholder="ör. 72" />
+          </div>
+          <div class="satir tek">
+            <label for="puan">Kayıt olduğun yılki puanın, hedef programın o yılki taban puanına göre <small>YÖK Atlas'tan bakabilirsin</small></label>
+            <select id="puan">
+              <option value="?">Bilmiyorum</option>
+              <option value="ust">Eşit ya da yüksek</option>
+              <option value="alt">Düşük</option>
+            </select>
+          </div>
+        </fieldset>
+      </div>
+      <aside class="hesap-sonuc" id="sonuc" aria-live="polite">
+        <p class="t-meta">Sana açık yollar</p>
+        <ul class="yol-liste" id="yollar"></ul>
+      </aside>
+    </form>
+
+    <h2>Yatay geçişin kuralları</h2>
+    <div class="doc">
+      <p>Kuralların tamamı <a href={MEVZUAT} rel="noopener" target="_blank">Yükseköğretim Kurumlarında Önlisans ve Lisans Düzeyindeki Programlar Arasında Geçiş, Çift Anadal, Yan Dal ile Kurumlar Arası Kredi Transferi Yapılması Esaslarına İlişkin Yönetmelik</a>'tedir (son değişiklik: Resmî Gazete, 28 Şubat 2026). Özetle:</p>
+      <table>
+        <thead><tr><th>Yol</th><th>Ana şart</th><th>Madde</th></tr></thead>
+        <tbody>
+          <tr><td>Kurumlar arası</td><td>GNO 100 üzerinden en az 60, ya da puan ≥ hedefin taban puanı</td><td>11</td></tr>
+          <tr><td>Kurum içi</td><td>Puan ≥ eşdeğer programların en düşük taban puanı; kontenjan 2.–5. yarıyıl</td><td>9</td></tr>
+          <tr><td>Merkezi puanla</td><td>Kayıt yılı puanı ≥ hedefin taban puanı; hazırlık dahil</td><td>Ek 1</td></tr>
+          <tr><td>Açık/uzaktan → örgün</td><td>GNO en az 90, ya da puan ≥ hedefin o yılki taban puanı</td><td>6/4</td></tr>
+        </tbody>
+      </table>
+      <p>Not ortalamasıyla yapılan geçişlerde hazırlık sınıfına, önlisansta ilk ve son yarıyıla, lisansta ilk iki ve son iki yarıyıla geçiş yapılamaz; bulunduğun sınıftan daha alt bir sınıfa da başvuramazsın. Kurumlar arası kontenjanlar ve takvim YÖK'ün internet sayfasında ilan edilir: önlisansta 2. yarıyıl için Ocak'ta, 3. yarıyıl için Temmuz'da; lisansta Temmuz'da. Yabancı dille eğitim yapan bir programa geçmek için dil yeterlik belgesi gerekir.</p>
+      <h2>Sık sorulanlar</h2>
+      {sss.map((q) => <><h3>{q.s}</h3><p>{q.c}</p></>)}
+    </div>
+
+    <IndirKutusu
+      baslik="Geçiş için not ortalaması, dönem dönem çalışılarak yükselir."
+      metin="Stuxio'da her dersi ayrı tut; vizeye ve finale kadar hangi derse ne kadar çalıştığını gör."
+      kaynak="yatay-gecis" />
+
+    <nav class="diger-sayaclar" aria-label="İlgili araçlar">
+      <a href="/dgs-puan-hesaplama">DGS net ve ÖBP hesaplama</a>
+      <a href="/yds-puan-hesaplama">YDS ve YÖKDİL puan hesaplama</a>
+      <a href="/haftalik-calisma-plani">Haftalık çalışma planı</a>
+    </nav>
+  </section>
+
+  <script is:inline>
+    var $ = function (id) { return document.getElementById(id); };
+    function donemleriKur() {
+      var n = +$('sure').value, eski = $('donem').value, sel = $('donem');
+      sel.innerHTML = '';
+      var ekle = function (v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
+      ekle('h', 'Hazırlık sınıfı');
+      if (n === 2) { for (var y = 1; y <= 4; y++) ekle('y' + y, y + '. yarıyıl'); }
+      else { for (var s = 1; s <= n; s++) ekle('s' + s, s + '. sınıf'); }
+      if ([].some.call(sel.options, function (o) { return o.value === eski; })) sel.value = eski;
+      else sel.value = n === 2 ? 'y3' : 's2';
+    }
+    function hesapla() {
+      var n = +$('sure').value, d = $('donem').value, acik = $('tur').value === 'acik';
+      var g = parseFloat(String($('gno').value).replace(',', '.')); g = isFinite(g) && g > 0 && g <= 100 ? g : null;
+      var p = $('puan').value;
+      var hazirlik = d === 'h';
+      var no = hazirlik ? 0 : parseInt(d.slice(1), 10);
+      // Md.6/1: GNO ile geçişte yasak dönemler; Md.11/5-6: kurumlar arası kontenjan dönemleri
+      var donemUygun = hazirlik ? false : n === 2 ? (no === 2 || no === 3) : (no >= 2 && no <= n - 1);
+      var donemNeden = hazirlik ? 'Hazırlık sınıfına not ortalamasıyla yatay geçiş yapılamaz (Md. 6/1).'
+        : n === 2 ? 'Önlisansta yalnız 2. ve 3. yarıyıla geçilir; ilk ve son yarıyıla geçilemez (Md. 6/1, 11/5).'
+        : 'Lisansta ilk iki ve son iki yarıyıla geçilemez; kurumlar arası kontenjan 2.–' + (n - 1) + '. sınıflar için açılır (Md. 6/1, 11/6).';
+      var yollar = [];
+      // Kurumlar arası (Md.11)
+      if (!donemUygun) yollar.push(['kapali', 'Kurumlar arası yatay geçiş', donemNeden]);
+      else if (g !== null && g >= 60) yollar.push(['acik', 'Kurumlar arası yatay geçiş', 'Not ortalaman 60 şartını sağlıyor (Md. 11/2). Değerlendirmede ortalaman ve kayıt yılı YKS puanının en az %40\'ı birlikte sayılır (Md. 7/4).']);
+      else if (p === 'ust') yollar.push(['acik', 'Kurumlar arası yatay geçiş', (g === null ? 'Ortalamanı girmedin ama p' : 'Ortalaman 60\'ın altında ama p') + 'uanın hedefin taban puanına eşit ya da yüksek; bu durumda da başvurabilirsin (Md. 11/3).']);
+      else if (g === null) yollar.push(['belki', 'Kurumlar arası yatay geçiş', 'Dönem uygun. Not ortalaman 100 üzerinden en az 60 ise ya da puanın hedefin taban puanına eşit veya yüksekse başvurabilirsin (Md. 11/2-3).']);
+      else yollar.push(['kapali', 'Kurumlar arası yatay geçiş', 'Ortalaman 60\'ın altında' + (p === 'alt' ? ' ve puanın hedefin taban puanından düşük (Md. 11/2-3).' : '. Puanın hedefin taban puanına eşit ya da yüksekse yine başvurabilirsin (Md. 11/3).')]);
+      // Ek Madde 1
+      if (p === 'ust') yollar.push(['acik', 'Merkezi puanla yatay geçiş (Ek Madde 1)', 'Kayıt yılı puanın hedefin taban puanına eşit ya da yüksek: not ortalaması aranmaz, hazırlık sınıfı dahil başvurabilirsin. Takvim ve kontenjanı YÖK Yürütme Kurulu belirler.']);
+      else if (p === 'alt') yollar.push(['kapali', 'Merkezi puanla yatay geçiş (Ek Madde 1)', 'Kayıt yılındaki puanın hedef programın taban puanından düşük.']);
+      else yollar.push(['belki', 'Merkezi puanla yatay geçiş (Ek Madde 1)', 'Kayıt olduğun yıldaki puanını, hedef programın o yılki taban puanıyla karşılaştır. Eşit ya da yüksekse bu yol açık.']);
+      // Kurum içi (Md.9)
+      var icUygun = hazirlik ? false : n === 2 ? (no === 2 || no === 3) : (no === 2 || no === 3);
+      yollar.push([icUygun ? 'belki' : 'kapali', 'Kurum içi yatay geçiş (aynı üniversitede)', icUygun
+        ? 'Kontenjan 2.–5. yarıyıllar için açılır. Puanın, geçmek istediğin programa eşdeğer programların yurt içindeki en düşük taban puanından az olmamalı (Md. 9/2, 9/5).'
+        : 'Kurum içi kontenjan yalnız 2.–5. yarıyıllar için açılır ve Md. 6/1\'deki dönem yasakları burada da geçerli (Md. 9/2).']);
+      // Açık → örgün (Md.6/4)
+      if (acik) {
+        var ok = (g !== null && g >= 90) || p === 'ust';
+        yollar.push([ok ? 'acik' : (g === null && p === '?') ? 'belki' : 'kapali', 'Açık/uzaktan öğretimden örgüne geçiş',
+          ok ? 'Ortalaman 90 ve üzeri ya da puanın hedefin taban puanına eşit veya yüksek; örgün programa başvurabilirsin (Md. 6/4).'
+             : 'Örgün programa geçmek için ortalamanın 100 üzerinden en az 90 olması ya da kayıt yılı puanının hedefin taban puanına eşit veya yüksek olması gerekir (Md. 6/4).']);
+      }
+      if (acik && yollar[0][0] === 'acik') yollar[0][2] += ' Açık/uzaktan öğretimden geçtiğin için bu yol açık ve uzaktan programlar için geçerli; örgün bir programa geçiş için aşağıdaki şart aranır.';
+      var etiket = { acik: 'AÇIK', kapali: 'KAPALI', belki: 'ŞARTA BAĞLI' };
+      $('yollar').innerHTML = '';
+      yollar.forEach(function (y) {
+        var li = document.createElement('li'); li.dataset.durum = y[0];
+        var e = document.createElement('p'); e.className = 'durum'; e.textContent = etiket[y[0]];
+        var b = document.createElement('b'); b.textContent = y[1];
+        var s = document.createElement('span'); s.textContent = y[2];
+        li.append(e, b, s); $('yollar').appendChild(li);
+      });
+    }
+    $('sure').addEventListener('change', function () { donemleriKur(); hesapla(); });
+    $('hesap').addEventListener('input', hesapla); $('hesap').addEventListener('change', hesapla);
+    donemleriKur(); hesapla();
+  </script>
+</Base>
