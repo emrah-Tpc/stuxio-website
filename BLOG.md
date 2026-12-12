@@ -64,3 +64,15 @@ Paylaşım kartında (WhatsApp, X, Instagram), Google Discover'da ve şema görs
 - `cover` verilirse otomatik kapak yerine o görsel kullanılır (gerçekten bir şey anlatan görsel için).
 - Üretici: `src/lib/kapak.ts`. Yazı tipleri sistemden değil `public/assets/fonts/` dosyalarından
   okunup vektöre çevrilir; Cloudflare derleme sunucusunda da aynı çıkar. Paketler: `sharp`, `fontkitten`.
+
+## Yayın günü Search Console (stuxio.net, Domain mülkü)
+
+1. Yayından sonra `https://stuxio.net/sitemap.xml` tarayıcıda açılır; yeni yazılar listede olmalı.
+   Site haritasını yeniden **göndermeye gerek yok**: Google onu kendisi düzenli okur ("Last read").
+2. URL Inspection → adres → **Test live URL** → "URL is available to Google" görülünce **Request indexing**.
+   Günlük kota sınırlı: yalnız yeni yazılar ve yeni araç sayfaları (ilk yayında en fazla ~10).
+   `sitemap.xml` için Request indexing'e basılmaz.
+3. Yazı sayfalarında Rich Results Test (`search.google.com/test/rich-results`): BlogPosting + BreadcrumbList,
+   araçlarda FAQPage + WebApplication, sayaçlarda Event görünmeli.
+4. "Page with redirect" satırları (http://, www., .html) normaldir; Cloudflare 301/307 atıyor.
+5. 4–6 hafta sonra Performance → Queries/Pages: hangi yazı gösterim alıyor, yayın sırası ona göre güncellenir.
