@@ -7,6 +7,7 @@ category: odak-motivasyon
 author: Stuxio ekibi
 kapakVurgu: "0 bildirim"
 draft: true
+araclar: [plan]
 ---
 
 Ders çalışırken telefonu yönetmenin en etkili yolu, her bildirimde "bakmayacağım" diye kendini zorlamak değil, **ortamı baştan düzenlemektir**: bildirimleri kapatmak, telefonu görüş alanından çıkarmak ve telefona bakmayı molalara bırakmak. İrade her seferinde yeniden harcanır; düzenleme bir kez yapılır.

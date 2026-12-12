@@ -1,0 +1,32 @@
+---
+// Bütün ücretsiz araçlar tek sayfada. Liste src/lib/araclar.ts'ten gelir.
+import Base from '../layouts/Base.astro';
+import UygulamaKarti from '../components/UygulamaKarti.astro';
+import { ARACLAR } from '../lib/araclar';
+
+const gruplar = [
+  { baslik: 'Planla', tur: 'plan' },
+  { baslik: 'Hesapla', tur: 'hesap' },
+  { baslik: 'Sınava kalan süre', tur: 'sayac' },
+] as const;
+const desc = 'Sınava hazırlananlar için ücretsiz araçlar: haftalık çalışma planı, YKS ve LGS puan hesaplama, sınava kaç gün kaldı sayaçları. Kayıt gerekmez.';
+---
+<Base title="Ücretsiz sınav araçları: çalışma planı, puan hesaplama, sınav sayacı" description={desc} path="/araclar"
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Stuxio araçlar', url: 'https://stuxio.net/araclar', inLanguage: 'tr' }]}>
+  <section class="container araclar-sayfa">
+    <p class="kirinti t-meta">Araçlar</p>
+    <h1>Ücretsiz sınav araçları</h1>
+    <p class="blog-lead">Kayıt gerekmez, tarayıcında çalışır; girdiğin bilgiler bu cihazdan çıkmaz.</p>
+    {gruplar.map((g) => (
+      <section class="arac-grup" aria-labelledby={`g-${g.tur}`}>
+        <h2 id={`g-${g.tur}`} class="t-meta">{g.baslik}</h2>
+        <ul class="arac-kartlari-liste">
+          {Object.values(ARACLAR).filter((a) => a.tur === g.tur).map((a) => (
+            <li><a href={a.yol} data-tur={a.tur}><b>{a.ad}</b><span>{a.ozet}</span><i aria-hidden="true">→</i></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <UygulamaKarti kaynak="araclar" gorunum="serit" />
+  </section>
+</Base>

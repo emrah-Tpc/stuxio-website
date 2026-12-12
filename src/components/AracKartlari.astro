@@ -1,0 +1,26 @@
+---
+// Yazıyla ilgili site araçları. iki görünüm:
+//  - serit: yazının başında, başlığın hemen altında tek satır ("ilk bakışta" görünsün)
+//  - kart:  yazının sonunda, Stuxio kutusundan önce, açıklamalı kartlar
+import { ARACLAR, aracYolu, type AracAnahtari } from '../lib/araclar';
+interface Props { araclar: AracAnahtari[]; sablon?: string; gorunum?: 'serit' | 'kart' }
+const { araclar, sablon, gorunum = 'kart' } = Astro.props;
+const liste = araclar.map((a) => ({ ...ARACLAR[a], href: aracYolu(a, sablon) }));
+---
+{liste.length > 0 && (gorunum === 'serit' ? (
+  <nav class="arac-serit" aria-label="Bu yazıyla birlikte kullan">
+    <span class="t-meta">Bu yazıyla birlikte</span>
+    {liste.map((a) => <a href={a.href} data-tur={a.tur}>{a.ad}</a>)}
+  </nav>
+) : (
+  <section class="arac-kartlari" aria-labelledby="arac-kart-baslik">
+    <h2 id="arac-kart-baslik" class="t-meta">Bu yazıdaki konuyu uygulamaya dök</h2>
+    <ul>
+      {liste.map((a) => (
+        <li><a href={a.href} data-tur={a.tur}>
+          <b>{a.ad}</b><span>{a.ozet}</span><i aria-hidden="true">→</i>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+))}

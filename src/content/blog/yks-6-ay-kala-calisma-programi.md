@@ -7,6 +7,8 @@ category: yks
 author: Stuxio ekibi
 kapakVurgu: "27 hafta"
 draft: true
+araclar: [plan, yks-gun, yks-puan]
+planSablonu: yks
 ---
 
 2027 YKS'nin ilk oturumu TYT, **19 Haziran 2027 Cumartesi**; AYT ve YDT ertesi gün, **20 Haziran 2027 Pazar** ([ÖSYM sınav takvimi](https://www.osym.gov.tr/Sayfa/SinavTakvimi)). Aralık ortasından bakınca önünde yaklaşık 27 hafta var. Bu süreyi üç döneme bölüp her haftayı aynı iskeletle kurarsan, "nereden başlasam" sorusu her sabah yeniden açılmaz.

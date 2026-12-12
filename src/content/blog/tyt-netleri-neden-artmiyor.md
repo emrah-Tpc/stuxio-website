@@ -7,6 +7,8 @@ category: yks
 author: Stuxio ekibi
 kapakVurgu: "?/120"
 draft: true
+araclar: [yks-puan, plan]
+planSablonu: yks
 ---
 
 TYT netleri çoğu zaman şu yüzden artmaz: **her yanlış aynı şekilde "konu eksiği" sayılıp konu tekrarıyla kapatılmaya çalışılır.** Oysa yanlışların bir kısmı konu eksiğinden değil; süreden, dikkatten ya da iki şık arasında verilen karardan gelir ve bunların çaresi farklıdır. Neti artırmanın ilk adımı, yanlışları türüne göre ayırmaktır.

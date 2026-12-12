@@ -1,0 +1,22 @@
+---
+// Uygulamanın varlığını "ilk bakışta" gösteren kısa kart. Yalnız doğrulanmış ürün bilgileri
+// (StudyTime .claude/skills/stuxio-social/product-facts.md): F-WHAT, F-PLATFORMS, F-FREE-PLAN,
+// F-TIMER-TO-TASK. Fiyat, puan, kullanıcı sayısı YAZILMAZ.
+interface Props { kaynak: string; gorunum?: 'ray' | 'serit' }
+const { kaynak, gorunum = 'ray' } = Astro.props;
+---
+{gorunum === 'ray' ? (
+  <aside class="uygulama-karti" aria-label="Stuxio uygulaması">
+    <img src="/assets/brand/stuxio-icon-96.png" width="36" height="36" alt="" />
+    <p class="uk-baslik">Stuxio</p>
+    <p class="uk-metin">Kronometreyi derse bağla; çalıştığın süre kendiliğinden işlenir. iPhone, Android ve Windows'ta.</p>
+    <a class="btn btn-primary btn-sm" href={`/indir?k=${encodeURIComponent(kaynak)}`}>Ücretsiz indir</a>
+  </aside>
+) : (
+  <div class="uygulama-serit">
+    <img src="/assets/brand/stuxio-icon-96.png" width="40" height="40" alt="" />
+    <p><b>Stuxio</b> ders ders ne kadar çalıştığını ölçen uygulama. iPhone, Android ve Windows'ta; ücretsiz plan süresiz.</p>
+    <a class="btn btn-primary btn-sm" href={`/indir?k=${encodeURIComponent(kaynak)}`}>Uygulamayı indir</a>
+    <a class="btn btn-ghost btn-sm" href="/araclar">Ücretsiz araçlar</a>
+  </div>
+)}

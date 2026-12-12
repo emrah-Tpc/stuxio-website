@@ -63,6 +63,7 @@ const og = ogImage.startsWith('http') ? ogImage : site + ogImage;
     <a class="brand" href="/"><img class="brand-mark" src="/assets/brand/stuxio-icon-96.png" width="32" height="32" alt=""><span>Stuxio</span></a>
     <nav class="bnav" aria-label="Ana menü">
       <a href="/blog" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+      <a href="/araclar" aria-current={path === '/araclar' ? 'page' : undefined}>Araçlar</a>
       <button class="tema-dugme" type="button" aria-label="Açık temaya geç" title="Tema">
         <svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
         <svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
@@ -81,6 +82,7 @@ const og = ogImage.startsWith('http') ? ogImage : site + ogImage;
     <nav class="footer-links" aria-label="Alt menü">
       <a href="/">Ana sayfa</a>
       <a href="/blog">Blog</a>
+      <a href="/araclar">Araçlar</a>
       <a href="/yks-puan-hesaplama">YKS puan hesaplama</a>
       <a href="/lgs-puan-hesaplama">LGS puan hesaplama</a>
       <a href="/haftalik-calisma-plani">Haftalık çalışma planı</a>

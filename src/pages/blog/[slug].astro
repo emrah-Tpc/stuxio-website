@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import { yaziHtml } from '../../lib/yazi-html';
 import Base from '../../layouts/Base.astro';
+import AracKartlari from '../../components/AracKartlari.astro';
+import UygulamaKarti from '../../components/UygulamaKarti.astro';
 import IndirKutusu from '../../components/IndirKutusu.astro';
 import YaziKarti from '../../components/YaziKarti.astro';
 import { KATEGORILER } from '../../lib/kategoriler';
@@ -13,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { yazi, yazilar } = Astro.props;
-const { title, description, date, updated, category, author, cover, coverAlt, draft } = yazi.data;
+const { title, description, date, updated, category, author, cover, coverAlt, draft, araclar, planSablonu } = yazi.data;
 const { Content, headings } = await render(yazi);
 // Derlenmiş HTML varsa (glob yükleyici üretir) yapı eklenmiş hâliyle basılır; yoksa düz Content.
 const html = yazi.rendered?.html ? yaziHtml(yazi.rendered.html) : null;
@@ -74,6 +76,7 @@ const jsonLd = [
         <span aria-hidden="true">·</span>
         <span>{okumaSuresi(yazi)} dk okuma</span>
       </p>
+      <AracKartlari araclar={araclar} sablon={planSablonu} gorunum="serit" />
     </header>
 
     {cover && <img class="yazi-kapak" src={cover} alt={coverAlt ?? ''} loading="eager" decoding="async" />}
@@ -96,10 +99,12 @@ const jsonLd = [
           <p class="t-meta">Bu yazıda</p>
           <ol>{icindekiler.map((h) => <li><a href={`#${h.slug}`} data-bolum={h.slug}>{h.text}</a></li>)}</ol>
         </nav>
+        <UygulamaKarti kaynak={`blog-ray-${yazi.id}`} />
       </aside>
     )}
 
     <div class="yazi-son">
+      <AracKartlari araclar={araclar} sablon={planSablonu} />
       <IndirKutusu kaynak={`blog-${yazi.id}`} />
     </div>
   </article>

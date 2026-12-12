@@ -5,6 +5,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { KATEGORI_ANAHTARLARI } from './lib/kategoriler';
+import { ARAC_ANAHTARLARI } from './lib/araclar';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
@@ -21,6 +22,10 @@ const blog = defineCollection({
     // Otomatik kapakta başlığın üstünde büyük kehribar yazılan kısa sayı/sembol (ör. "25+5", "4:1").
     // Boş bırakılırsa kapak yalnız başlıkla üretilir. cover verilirse otomatik kapak kullanılmaz.
     kapakVurgu: z.string().max(10).optional(),
+    // Yazıyla ilgili site araçları (src/lib/araclar.ts). Yazının başında ve sonunda kart olarak çıkar.
+    araclar: z.array(z.enum(ARAC_ANAHTARLARI)).default([]),
+    // Plan aracı bu sınavın örnek haftasıyla açılsın (yks | lgs | kpss).
+    planSablonu: z.enum(['yks', 'lgs', 'kpss']).optional(),
     draft: z.boolean().default(true),
   }),
 });

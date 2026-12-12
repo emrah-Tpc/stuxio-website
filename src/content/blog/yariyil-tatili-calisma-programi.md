@@ -7,6 +7,7 @@ category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "16 gün"
 draft: true
+araclar: [plan, yks-gun, lgs-gun]
 ---
 
 2026-2027 yarıyıl tatili **25 Ocak 2027 Pazartesi** başlıyor, **5 Şubat 2027 Cuma** bitiyor; karneler 22 Ocak Cuma günü veriliyor, ikinci dönem 8 Şubat Pazartesi başlıyor ([MEB çalışma takvimi](https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-calisma-takvimi-aciklandi/haber/41057/tr)). Hafta sonlarıyla birlikte 23 Ocak – 7 Şubat arası **16 gün** okul yok.

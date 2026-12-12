@@ -7,6 +7,8 @@ category: lgs
 author: Stuxio ekibi
 kapakVurgu: "22 hafta"
 draft: true
+araclar: [plan, lgs-gun, lgs-puan]
+planSablonu: lgs
 ---
 
 LGS **13 Haziran 2027 Pazar** günü yapılacak ([MEB Ölçme, Değerlendirme ve Sınav Hizmetleri](https://odsgm.meb.gov.tr/)). Ocak ortasından bakınca önünde yaklaşık **22 hafta** var. Bu süreyi üç döneme bölüp her haftayı okul düzenine uyan aynı iskeletle kurarsan, hem okul derslerini hem LGS hazırlığını aynı anda taşıyabilirsin.

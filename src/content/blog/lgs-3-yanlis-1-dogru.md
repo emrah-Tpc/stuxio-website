@@ -7,6 +7,7 @@ category: lgs
 author: Stuxio ekibi
 kapakVurgu: "3:1"
 draft: true
+araclar: [lgs-puan, lgs-gun]
 ---
 
 Evet: LGS'de **3 yanlış 1 doğruyu götürür**. MEB'in açıkladığı yönteme göre her testte net, doğru sayısından yanlış sayısının üçte biri çıkarılarak bulunur ([MEB 2026 Merkezî Sınav Raporu](https://www.meb.gov.tr/2026-lgs-kapsaminda-merkezi-sinav-raporu-yayimlandi/haber/41333/tr)). Boş bırakılan soru ne ekler ne götürür.

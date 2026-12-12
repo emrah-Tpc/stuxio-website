@@ -7,6 +7,7 @@ category: odak-motivasyon
 author: Stuxio ekibi
 kapakVurgu: "3–5 kişi"
 draft: true
+araclar: [plan]
 ---
 
 Arkadaşlarla ders çalışmak, **kurallar baştan konursa** işe yarar: aynı saatte oturmak düzen sağlar, birbirine konu anlatmak öğrenmeyi pekiştirir. Kurallar konmazsa çalışma kolayca sohbete dönebilir. Fark, grubun ne için ve nasıl toplandığında.

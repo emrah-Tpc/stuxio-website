@@ -7,6 +7,7 @@ category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "?:??"
 draft: true
+araclar: [plan]
 ---
 
 Herkese uyan tek bir "günde X saat" yok: okul saatlerin, sınavın (YKS mi LGS mi), hangi dönemde olduğun ve şu an gerçekte ne kadar çalışabildiğin bu sayıyı değiştirir. Doğru sayıyı bulmanın en güvenilir yolu, **bir hafta boyunca ne kadar çalıştığını ölçmek, o ortalamadan başlamak ve her hafta küçük adımlarla artırmak**.

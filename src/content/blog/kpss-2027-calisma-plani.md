@@ -7,6 +7,8 @@ category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "120 soru"
 draft: true
+araclar: [plan, kpss-gun]
+planSablonu: kpss
 ---
 
 2027 KPSS Lisans **Genel Yetenek – Genel Kültür** oturumu **12 Eylül 2027 Pazar** günü; Alan Bilgisi oturumları 18–19 Eylül ([ÖSYM sınav takvimi](https://www.osym.gov.tr/Sayfa/SinavTakvimi)). Ocak sonundan bakınca önünde yaklaşık **33 hafta** var. YKS ve LGS'ye göre uzun bir süre; ama KPSS'ye hazırlananların çoğu bu süreyi bir işle ya da son sınıf dersleriyle paylaşıyor. Bu yüzden planın asıl işi, sınırlı saati doğru yere koymak.

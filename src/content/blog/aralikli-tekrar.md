@@ -7,6 +7,7 @@ category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "1·3·7·21"
 draft: true
+araclar: [plan]
 ---
 
 Konuları unutmamanın en iyi bilinen yolu, onları **tek seferde uzun uzun değil, aralıklarla birkaç kez** tekrar etmektir. Buna aralıklı tekrar denir. Aynı toplam süreyi günlere yaymak, hepsini bir oturuma sıkıştırmaktan daha kalıcı öğrenme sağlar; bu, uzun süredir pek çok deneyde doğrulanmış bir bulgu.

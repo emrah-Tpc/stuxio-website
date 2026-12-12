@@ -12,6 +12,7 @@ category: yks
 author: Stuxio ekibi
 kapakVurgu: 4:1
 draft: true
+araclar: [yks-puan, yks-gun]
 ---
 Evet: YKS'de **4 yanlış 1 doğruyu götürür**. ÖSYM'nin kılavuzuna göre her testte ham puan, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunur ([2026-YKS Kılavuzu, 3.10.1](https://www.osym.gov.tr/2026yuksekogretim-kurumlari-sinavi-yks-kilavuzu)). Boş bırakılan soru ise ne ekler ne götürür.
 

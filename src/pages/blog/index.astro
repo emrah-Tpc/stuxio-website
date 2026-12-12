@@ -4,6 +4,8 @@ import YaziKarti from '../../components/YaziKarti.astro';
 import { KATEGORILER } from '../../lib/kategoriler';
 import { yayindakiYazilar } from '../../lib/yazilar';
 import { SINAVLAR } from '../../lib/sinavlar';
+import { ARACLAR } from '../../lib/araclar';
+import UygulamaKarti from '../../components/UygulamaKarti.astro';
 
 const yazilar = await yayindakiYazilar();
 const kullanilan = new Set(yazilar.map((y) => y.data.category));
@@ -15,6 +17,7 @@ const desc = 'Sınava hazırlanırken işe yarayan çalışma teknikleri, YKS ve
     <div class="rule"><span class="t-meta rule-no">Blog</span><i class="ticks"></i><span class="t-meta rule-end">{yazilar.length} yazı</span></div>
     <h1 class="t-h1">Çalışmanın ölçülebilen kısmı.</h1>
     <p class="blog-lead">{desc}</p>
+    <UygulamaKarti kaynak="blog-liste" gorunum="serit" />
     {kullanilan.size > 0 && (
       <nav class="kategori-sec" aria-label="Kategoriler">
         {Object.entries(KATEGORILER).filter(([k]) => kullanilan.has(k as any)).map(([k, v]) => (
@@ -42,9 +45,8 @@ const desc = 'Sınava hazırlanırken işe yarayan çalışma teknikleri, YKS ve
         ))}
       </ul>
       <ul class="arac-link">
-        <li><a href="/yks-puan-hesaplama">YKS puan hesaplama</a></li>
-        <li><a href="/lgs-puan-hesaplama">LGS puan hesaplama</a></li>
-        <li><a href="/haftalik-calisma-plani">Haftalık çalışma planı</a></li>
+        {Object.values(ARACLAR).filter((a) => a.tur !== 'sayac').map((a) => <li><a href={a.yol}>{a.ad}</a></li>)}
+        <li><a href="/araclar">Bütün araçlar</a></li>
       </ul>
     </aside>
   </div>

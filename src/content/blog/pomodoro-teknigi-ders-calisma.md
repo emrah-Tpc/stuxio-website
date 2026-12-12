@@ -7,6 +7,7 @@ category: calisma-teknikleri
 author: Stuxio ekibi
 kapakVurgu: "25+5"
 draft: true
+araclar: [plan]
 ---
 
 Pomodoro tekniği, çalışmayı **kesintisiz kısa bloklara** bölüp her bloğun arkasına kısa bir mola koymaktır. Klasik hâli: 25 dakika çalışma, 5 dakika mola; dört bloktan sonra daha uzun bir mola. Ders çalışırken işe yaramasının sebebi basit: "3 saat çalışacağım" diye başlamak zor, "25 dakika çalışacağım" diye başlamak kolaydır.
