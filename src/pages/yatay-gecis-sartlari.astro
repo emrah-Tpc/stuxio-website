@@ -25,7 +25,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Yatay geçiş şartları kontrolü', url: 'https://stuxio.net/yatay-gecis-sartlari', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: 'tr' },
 ];
-const desc = 'Yatay geçiş şartlarını sağlıyor musun? Programını, sınıfını, not ortalamanı ve puan durumunu gir; kurumlar arası, kurum içi ve Ek Madde 1 yollarından hangisinin açık olduğunu YÖK yönetmeliğine göre gör.';
+const desc = 'Yatay geçiş şartlarını sağlıyor musun? Sınıfını, not ortalamanı ve puanını gir; kurumlar arası, kurum içi ve Ek Madde 1 yollarını YÖK yönetmeliğine göre gör.';
 ---
 <Base title="Yatay geçiş şartları 2027: not ortalaması, sınıf ve Ek Madde 1" description={desc} path="/yatay-gecis-sartlari" jsonLd={jsonLd}>
   <section class="container hesap-sayfa">

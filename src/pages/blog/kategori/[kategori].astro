@@ -13,8 +13,16 @@ export async function getStaticPaths() {
 const { kategori } = Astro.params as { kategori: KategoriAnahtari };
 const { yazilar } = Astro.props;
 const k = KATEGORILER[kategori];
+const SITE = 'https://stuxio.net';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${k.ad} yazıları`, description: k.aciklama, url: `${SITE}/blog/kategori/${kategori}`, inLanguage: 'tr-TR',
+    mainEntity: { '@type': 'ItemList', itemListElement: yazilar.map((y, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/blog/${y.id}`, name: y.data.title })) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Blog', item: `${SITE}/blog` },
+    { '@type': 'ListItem', position: 2, name: k.ad, item: `${SITE}/blog/kategori/${kategori}` } ] },
+];
 ---
-<Base title={`${k.ad} yazıları`} description={k.aciklama} path={`/blog/kategori/${kategori}`}>
+<Base title={`${k.ad} yazıları`} description={k.aciklama} path={`/blog/kategori/${kategori}`} jsonLd={jsonLd}>
   <section class="container blog-bas">
     <p class="kirinti t-meta"><a href="/blog">Blog</a> <span aria-hidden="true">/</span> {k.ad}</p>
     <h1 class="t-h1">{k.ad}</h1>

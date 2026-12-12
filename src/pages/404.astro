@@ -1,0 +1,22 @@
+---
+// Bulunamayan her adres bu sayfayı 404 koduyla alır (wrangler.jsonc: not_found_handling).
+// Önceden Cloudflare boş gövdeli 404 dönüyordu: ziyaretçi çıkmaz sokakta kalıyordu.
+import Base from '../layouts/Base.astro';
+import UygulamaKarti from '../components/UygulamaKarti.astro';
+import { ARACLAR, aracYolu } from '../lib/araclar';
+const one = (['plan', 'yks-puan', 'lgs-puan', 'yks-gun'] as const).map((a) => ({ ...ARACLAR[a], yol: aracYolu(a) }));
+---
+<Base title="Sayfa bulunamadı" description="Aradığın sayfa taşınmış ya da silinmiş olabilir." path="/404" noindex>
+  <section class="container blog-bas">
+    <p class="kirinti t-meta">404</p>
+    <h1 class="t-h1">Bu adreste bir sayfa yok.</h1>
+    <p class="blog-lead">Bağlantı eskimiş ya da adres yanlış yazılmış olabilir. Aşağıdakilerden biri işine yarayabilir.</p>
+    <ul class="arac-link bulunamadi-liste">
+      {one.map((a) => <li><a href={a.yol}>{a.ad}</a></li>)}
+      <li><a href="/araclar">Bütün araçlar</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/">Ana sayfa</a></li>
+    </ul>
+    <div style="margin-top: var(--sp-6)"><UygulamaKarti kaynak="404" gorunum="serit" /></div>
+  </section>
+</Base>
