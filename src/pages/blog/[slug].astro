@@ -77,6 +77,7 @@ const jsonLd = [
         <span>{okumaSuresi(yazi)} dk okuma</span>
       </p>
       <AracKartlari araclar={araclar} sablon={planSablonu} gorunum="serit" />
+      <div class="yalniz-dar"><UygulamaKarti kaynak={`blog-ust-${yazi.id}`} gorunum="serit" /></div>
     </header>
 
     {cover && <img class="yazi-kapak" src={cover} alt={coverAlt ?? ''} loading="eager" decoding="async" />}

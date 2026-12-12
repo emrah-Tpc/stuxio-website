@@ -1081,7 +1081,7 @@ details.faq p { color: var(--text-2); font-size: 0.92rem; line-height: 1.6; padd
 .footer-brand { grid-column: 1 / span 4; }
 .footer-tagline { color: var(--text-2); font-size: 0.9rem; margin-top: var(--sp-4); max-width: 30ch; line-height: 1.55; }
 .footer-col { grid-column: span 2; display: flex; flex-direction: column; }
-.footer-col:first-of-type { grid-column: 7 / span 2; }
+.footer-col:first-of-type { grid-column: 5 / span 2; } /* 4 sütun: Ürün, Ücretsiz araçlar, Destek, Yasal */
 .footer-col h3 { margin-bottom: var(--sp-4); }
 .footer-col a { color: var(--text-2); font-size: 0.88rem; padding: 0.3rem 0; transition: color 0.18s var(--ease); width: fit-content; }
 .footer-col a:hover { color: var(--text); }
@@ -1285,3 +1285,7 @@ details.faq p { color: var(--text-2); font-size: 0.92rem; line-height: 1.6; padd
     .plat-desk { display: none; }
     .plat-phone { display: inline; }
 }
+
+/* Telefon dokunma alanı (12 Ara): logo ve düz sayfalardaki dil düğmeleri 44 px. */
+.brand { min-height: 44px; }
+[data-set-lang] { min-height: 44px; }
