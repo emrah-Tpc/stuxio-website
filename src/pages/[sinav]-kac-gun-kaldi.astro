@@ -15,7 +15,7 @@ const gomuKod = `<iframe src="https://stuxio.net/gomulu/${s.anahtar}" width="320
 const digerleri = SINAVLAR.filter((x) => x.anahtar !== s.anahtar);
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.sss.map((q) => ({ '@type': 'Question', name: q.s, acceptedAnswer: { '@type': 'Answer', text: q.c } })) },
-  { '@context': 'https://schema.org', '@type': 'Event', name: `${s.yil} ${s.ad}`, startDate: s.ilkGun, endDate: s.oturumlar[s.oturumlar.length - 1].tarih,
+  { '@context': 'https://schema.org', '@type': 'Event', name: `${s.yil} ${s.ad}`, description: desc, image: 'https://stuxio.net/assets/brand/og-cover.jpg', startDate: s.ilkGun, endDate: s.oturumlar[s.oturumlar.length - 1].tarih,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
     location: { '@type': 'Place', name: 'Türkiye geneli sınav merkezleri', address: { '@type': 'PostalAddress', addressCountry: 'TR' } },
     organizer: { '@type': 'Organization', name: s.anahtar === 'lgs' ? 'Millî Eğitim Bakanlığı' : 'ÖSYM', url: s.kaynak.url } },
