@@ -1070,6 +1070,11 @@ details.faq p { color: var(--text-2); font-size: 0.92rem; line-height: 1.6; padd
 .lang-switch button + button { border-left: 1px solid var(--line-2); }
 .lang-switch button:hover { color: var(--text); }
 .lang-switch button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+/* Üç dilli sayfalarda (TR/EN/DE) dar telefonda son düğme kırpılmasın. */
+@media (max-width: 420px) {
+    .lang-switch { flex-shrink: 0; }
+    .lang-switch button { padding: 0.6rem 0.5rem; letter-spacing: 0.02em; }
+}
 
 [data-lang] { display: none; }
 [data-lang].is-active { display: block; }
